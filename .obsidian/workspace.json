@@ -4,102 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "88ff61e047f22242",
+        "id": "51f5d24c70c4f55b",
         "type": "tabs",
         "children": [
           {
-            "id": "04e4a7272225bc8d",
+            "id": "7a6601f261485cbb",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "README.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "README"
-            }
-          },
-          {
-            "id": "b373b8b527c2e928",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Memories Of Life/Docs_History/Chuyển việc lần 3.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Chuyển việc lần 3"
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 1
-      },
-      {
-        "id": "90aa335687bc3ba1",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "79a7bbbbb4360a2d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "ưu tiên.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ưu tiên"
-            }
-          },
-          {
-            "id": "37c0b22df6d3d001",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Memories Of Life/Hưng Yên/Untitled.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Untitled"
-            }
-          },
-          {
-            "id": "fee5d9d667c52510",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Technical/Issues/Lộ Trình Phát Triển.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lộ Trình Phát Triển"
-            }
-          },
-          {
-            "id": "791e296b31540198",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "lifecycle request on internet.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "lifecycle request on internet"
-            }
-          }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -263,10 +181,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "5357cde47e4a1dcf",
+  "active": "7a6601f261485cbb",
   "lastOpenFiles": [
-    "social content management.md",
+    "Tri thức cốt lõi/CLAUDE.md",
+    "Tri thức cốt lõi/Quyển 01 Ghi nhớ và biểu diễn thông tin trước máy móc/002 Những dấu vết đầu tiên.md",
+    "Tri thức cốt lõi/Quyển 01 Ghi nhớ và biểu diễn thông tin trước máy móc/001 Trí nhớ con người có giới hạn.md",
+    "Testing/Aggregates/Testing.md",
+    "Technical/Aggregates/Page Blocking.md",
     "Memories Of Life/Docs_History/Chuyển việc lần 3.md",
+    "social content management.md",
     "Ý tưởng app.md",
     "Untitled.md",
     "README.md",
@@ -287,11 +210,6 @@
     "Technical/Issues/Untitled.md",
     "Technical/Issues/Other Issue.md",
     "Technical/Issues/Nếu có quá nhiều request và các request đó hợp lệ (người dùng truy cập nhiều cùng lúc) thì hệ thống có bị nghẽn xử lý không, nếu có xử lý thế nào.md",
-    "Technical/Issues/Làm thế nào để xử lý request đồng thời mua hàng lớn hơn số hàng trong kho.md",
-    "Technical/Issues/Làm thế nào để giảm thiểu thời gian tải trang của một website PHP.md",
-    "Technical/Issues/Làm sao migrate db này qua db khác.md",
-    "Technical/Issues/Làm sao để cập nhật đồng thời dữ liệu trên nhiều server (đồng bộ data trên nhiều server).md",
-    "Technical/Issues/Khi có nhiều xử lý đồng thời (gửi email, download, xử lý ảnh,...) bạn sẽ làm gì.md",
     "Technical/Computer History",
     "Testing/Issues",
     "Testing/Concepts",

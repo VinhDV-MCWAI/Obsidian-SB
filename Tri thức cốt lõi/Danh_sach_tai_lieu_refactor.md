@@ -3,7 +3,7 @@ loai: danh-sach
 trang_thai: dang-dung
 phien_ban: 2.0
 cap_nhat: 2026-11-10
-tong_tai_lieu: 556
+tong_tai_lieu: 559
 tong_quyen: 36
 ---
 
@@ -28,7 +28,7 @@ Danh sách này chuyển định hướng của [[Định hướng và mục ti�
 | Phần V — Trí tuệ nhân tạo và các hệ thống học máy | 1 | Nghiên cứu nền tảng và hệ thống AI |
 | Phần VI — Bộ kỹ năng nghề | 10 | Tài liệu thực hành, quy trình và năng lực nghề nghiệp |
 
-**Quy mô danh mục hiện tại:** 556 tài liệu trong 36 quyển, gồm 450 tài liệu thuộc hệ sách lịch sử và nghiên cứu công nghệ, cùng 106 tài liệu thuộc Bộ kỹ năng nghề. Có 3 tài liệu đã được đánh dấu hoàn thành từ danh sách ban đầu.
+**Quy mô danh mục hiện tại:** đã cấp đến mã 559 trong 36 quyển. Ba mã 557, 558, 559 (thêm ngày 2026-11-16) đã ngừng triển khai ngày 2026-11-17, nội dung gộp vào 007, 015 và 014. Còn 556 tài liệu đang triển khai, gồm 450 tài liệu thuộc hệ sách lịch sử và nghiên cứu công nghệ, cùng 106 tài liệu thuộc Bộ kỹ năng nghề. Không thêm chương nhánh mới; chủ đề còn thiếu được đưa vào chương chính hoặc ghi vào hồ sơ để người dùng quyết định. Chưa có tài liệu nào hoàn thành. Các mục 001–003 từng bị đánh dấu `[x]` nhưng chưa thực sự được làm, nên đã được bỏ dấu ngày 2026-11-11 và làm lại từ đầu.
 
 ### Hai trục nội dung
 
@@ -44,7 +44,7 @@ Ba hệ này có thể dẫn chiếu cho nhau, nhưng không nên trộn lẫn m
 
 1. **Mã tài liệu là định danh vĩnh viễn.** Không đánh số lại, không tái sử dụng mã đã cấp và không coi mã số là thứ tự bắt buộc phải đọc.
 2. **Vị trí trong danh sách mới thể hiện thứ tự gợi ý.** Khi chuyển một tài liệu sang quyển khác, giữ nguyên mã của tài liệu đó.
-3. **Tài liệu mới dùng mã tiếp theo chưa cấp.** Danh mục hiện tại sử dụng đến mã `556`; mục mới tiếp theo bắt đầu từ `557`, kể cả khi được chèn vào giữa một quyển.
+3. **Tài liệu mới dùng mã tiếp theo chưa cấp.** Danh mục hiện tại sử dụng đến mã `559`; mục mới tiếp theo bắt đầu từ `560`, kể cả khi được chèn vào giữa một quyển.
 4. **Mỗi mục là một đơn vị công việc, không nhất thiết tương đương một chương sách xuất bản.** Chủ đề nhỏ có thể là một chương; chủ đề lớn có thể được chia thành nhiều tài liệu liên kết.
 5. **Nếu cần tách một mục đã có**, giữ mục gốc làm chủ đề cha hoặc ghi chú điều hướng, rồi dùng hậu tố như `045a`, `045b` cho các tài liệu con. Không tự ý thay mã của các tài liệu khác.
 6. **Tên quyển có thể thay đổi; mã tài liệu không đổi.** Khi đổi quyển hoặc thư mục, cập nhật liên kết Obsidian và đường dẫn lưu trữ. Nên đặt mã ở đầu tên tệp để dễ tìm lại.
@@ -102,21 +102,24 @@ Một khái niệm có thể xuất hiện ở nhiều tài liệu nếu mỗi n
 
 ### Tài liệu
 
-- [x] **001** Trí nhớ con người có giới hạn — Vì sao truyền miệng không đủ để giữ tri thức?
-- [x] **002** Những dấu vết đầu tiên — Tranh hang động và vạch khắc trên xương nói lên điều gì?
-- [x] **003** Đếm — Con người bắt đầu đếm và ghi số lượng như thế nào?
-- [ ] **004** Chữ viết ra đời từ sổ sách — Vì sao chữ hình nêm Lưỡng Hà sinh ra từ việc ghi chép hàng hoá?
-- [ ] **005** Các hệ chữ viết khác — Ai Cập, Trung Hoa và bảng chữ cái giải bài toán ghi chữ khác nhau ra sao?
-- [ ] **006** Vật liệu ghi chép — Đá, đất sét, giấy cói, da, thẻ tre được dùng thế nào, và bền đến đâu?
-- [ ] **007** Phát minh ra giấy — Giấy ra đời ra sao và lan khắp thế giới thế nào?
-- [ ] **008** Thông tin, dữ liệu và tri thức — Ba khái niệm liên hệ và khác nhau ở đâu?
-- [ ] **009** Thư viện cổ đại — Khi đã lưu quá nhiều, làm sao tìm lại được?
-- [ ] **010** Nhà nước và sổ sách — Thuế, hộ tịch, điều tra dân số đẩy nhu cầu lưu trữ lên thế nào?
-- [ ] **011** Đo thời gian — Lịch và đồng hồ ra đời vì nhu cầu gì?
-- [ ] **012** Chuẩn hoá đo lường — Vì sao xã hội cần những quy ước chung?
-- [ ] **013** Sao chép tay và in khắc gỗ — Nhân bản sách trước Gutenberg khó đến mức nào?
-- [ ] **014** Máy in Gutenberg — Việc in hàng loạt đã thay đổi tri thức ra sao?
-- [ ] **015** Phân loại tri thức — Từ điển, bách khoa toàn thư và hệ thống phân loại sách tổ chức thông tin thế nào?
+- [ ] **001** Trí nhớ con người có giới hạn — Vì sao truyền miệng không đủ để giữ tri thức? *(Bản thảo 0.1, chờ duyệt — 2026-11-11)*
+- [ ] **002** Những dấu vết đầu tiên — Tranh hang động và vạch khắc trên xương nói lên điều gì? *(Bản thảo 0.1, chờ duyệt — 2026-11-11)*
+- [ ] **003** Đếm — Con người bắt đầu đếm và ghi số lượng như thế nào? *(Bản thảo 0.1, chờ duyệt — 2026-11-11)*
+- [ ] **004** Chữ viết ra đời từ sổ sách — Vì sao chữ hình nêm Lưỡng Hà sinh ra từ việc ghi chép hàng hoá? *(Bản thảo 0.1, chờ duyệt — 2026-11-11)*
+- [ ] **005** Các hệ chữ viết khác — Ai Cập, Trung Hoa và bảng chữ cái giải bài toán ghi chữ khác nhau ra sao? *(Bản thảo 0.1, chờ duyệt — 2026-11-11)*
+- [ ] **006** Vật liệu ghi chép — Đá, đất sét, giấy cói, da, thẻ tre được dùng thế nào, và bền đến đâu? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **007** Phát minh ra giấy — Giấy ra đời ra sao và lan khắp thế giới thế nào? *(Bản thảo 0.2, chờ duyệt — 2026-11-17; đã gộp nội dung 557 thành mục 7.6; đã đối chiếu và bỏ trùng lặp với 006; hồ sơ lập lại, xem ghi chú đầu hồ sơ)*
+- ~~**557** Giấy dó và truyền thống giấy ở Việt Nam~~ *(Ngừng triển khai 2026-11-17: theo quyết định của người dùng, nội dung gộp vào 007 mục 7.6; file đã xoá; giữ mã theo quy tắc mục 3)*
+- [ ] **008** Thông tin, dữ liệu và tri thức — Ba khái niệm liên hệ và khác nhau ở đâu? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **009** Thư viện cổ đại — Khi đã lưu quá nhiều, làm sao tìm lại được? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **010** Nhà nước và sổ sách — Thuế, hộ tịch, điều tra dân số đẩy nhu cầu lưu trữ lên thế nào? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **011** Đo thời gian — Lịch và đồng hồ ra đời vì nhu cầu gì? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **012** Chuẩn hoá đo lường — Vì sao xã hội cần những quy ước chung? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **013** Sao chép tay và in khắc gỗ — Nhân bản sách trước Gutenberg khó đến mức nào? *(Bản thảo 0.1, chờ duyệt — 2026-11-16)*
+- [ ] **014** Máy in Gutenberg — Việc in hàng loạt đã thay đổi tri thức ra sao? *(Bản thảo 0.2, chờ duyệt — 2026-11-17; đã gộp nội dung 559 thành mục 8.3)*
+- ~~**559** Chữ Quốc ngữ và nghề in chữ rời ở Việt Nam~~ *(Ngừng triển khai 2026-11-17: theo quyết định của người dùng, nội dung gộp vào 014 mục 8.3; file đã xoá; giữ mã theo quy tắc mục 3)*
+- [ ] **015** Phân loại tri thức — Từ điển, bách khoa toàn thư và hệ thống phân loại sách tổ chức thông tin thế nào? *(Bản thảo 0.2, chờ duyệt — 2026-11-17; đã gộp nội dung 558 thành mục 8 về ấn phẩm định kỳ; kết nối sang 016)*
+- ~~**558** Báo chí và tạp chí khoa học~~ *(Ngừng triển khai 2026-11-17: theo quyết định của người dùng, nội dung gộp vào 015 mục 8; file đã xoá; giữ mã theo quy tắc mục 3)*
 
 ## Quyển 02. Đếm và tính toán: từ công cụ thủ công đến máy cơ học
 
@@ -124,9 +127,9 @@ Một khái niệm có thể xuất hiện ở nhiều tài liệu nếu mỗi n
 
 ### Tài liệu
 
-- [ ] **016** Vì sao con người phải tính — Đất đai, thuế, thiên văn và đi biển đòi hỏi những phép tính gì?
-- [ ] **017** Các hệ số cổ — La Mã, Ai Cập, Babylon viết số thế nào, và vướng gì khi tính?
-- [ ] **018** Số theo vị trí và số 0 — Vì sao chúng làm thay đổi căn bản cách biểu diễn và tính toán?
+- [ ] **016** Vì sao con người phải tính — Đất đai, thuế, thiên văn và đi biển đòi hỏi những phép tính gì? *(Bản thảo 0.1, chờ duyệt — 2026-11-17)*
+- [ ] **017** Các hệ số cổ — La Mã, Ai Cập, Babylon viết số thế nào, và vướng gì khi tính? *(Bản thảo 0.1, chờ duyệt — 2026-11-17)*
+- [ ] **018** Số theo vị trí và số 0 — Vì sao chúng làm thay đổi căn bản cách biểu diễn và tính toán? *(Bản thảo 0.1, chờ duyệt — 2026-11-17)*
 - [ ] **019** Al-Khwarizmi và thuật toán — Vì sao tên một nhà toán học thành từ "thuật toán"?
 - [ ] **020** Bàn tính — Công cụ tính đầu tiên hoạt động ra sao?
 - [ ] **021** Cơ cấu Antikythera — Hiện vật này cho biết gì về cơ khí chính xác và tính toán thiên văn thời cổ đại?
