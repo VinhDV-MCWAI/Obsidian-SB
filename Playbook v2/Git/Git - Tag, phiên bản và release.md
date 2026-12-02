@@ -38,7 +38,7 @@ Theo **SemVer**: `vMAJOR.MINOR.PATCH`.
 - Biết production đang chạy bản nào qua **GitHub Deployments / Environments** (mỗi lần triển khai ghi tag + SHA), không qua một tag `live` bị dời liên tục.
 - Lý do: tag dời đi không tự cập nhật trên máy người khác khi `fetch` (git giữ tag cũ), và xung đột với luật cấm sửa tag.
 - Nhóm vẫn muốn con trỏ trong git → dùng tên ngoài mẫu `v*` (ví dụ `deployed/production`), chỉ bot triển khai dời bằng force push, ai cần thì `git fetch --tags --force`. Ghi vào bản ghi thiết lập.
-- **Quay lui** = triển khai lại tag phiên bản ổn định trước đó (ví dụ `v1.3.2`). Cách triển khai lại thuộc phần deploy.
+- **Quay lui** = triển khai lại tag phiên bản ổn định trước đó (ví dụ `v1.3.2`): [[Deploy - Kiểu triển khai và quay lui#Quay lui theo loại thay đổi]].
 
 ### Ghi chú phát hành
 

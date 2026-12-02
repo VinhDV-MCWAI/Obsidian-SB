@@ -146,6 +146,8 @@ Playbook được mang vào từng dự án / máy / tài khoản theo quy trìn
 - Cú pháp lệnh / cấu hình đối chiếu tài liệu chính thức trước khi ghi; chưa kiểm được thì ghi rõ "cần kiểm tra" và thêm vào danh sách cần kiểm trong [[Playbook common - Tiến độ]].
 - Script mẫu: chạy thử trước khi ghi khi có thể; ghi lại đã thử những trường hợp nào.
 - Mỗi dòng checklist một câu, kiểm được.
+- Trong một file, mỗi ý chỉ ở một mục: *Checklist* không chép lại *Quy ước*; *Bẫy* chỉ ghi nguyên nhân / tình huống mà *Quy ước* và *Checklist* chưa nói. Không còn gì mới → bỏ mục đó.
+- Viết tối giản, trọng tâm; bỏ câu chỉ nhắc lại ý đã có.
 - Không thông tin công ty / khách hàng / hệ thống cụ thể.
 
 ## Cách dùng

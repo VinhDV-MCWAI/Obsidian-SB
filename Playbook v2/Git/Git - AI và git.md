@@ -38,7 +38,7 @@ Mỗi dự án chọn **một** mức (tuỳ chọn #1), ghi vào bản ghi thi�
 2. Stage **từng file cụ thể**; không `git add -A` / `git add .`.
 3. Chạy kiểm tra của dự án trên phần đã đổi, để hook chạy bình thường; hook báo lỗi → sửa, không bỏ qua.
 4. Review trước khi commit ([[Git - Review và duyệt#AI review]]).
-5. Dự án dùng extension editor để quét (SonarLint…): mở các file sắp commit, chờ extension quét xong, đọc kết quả rồi mới commit (chi tiết thuộc phần công cụ AI của Playbook v2, viết sau).
+5. Dự án dùng extension editor để quét (SonarQube for IDE…): mở các file sắp commit, chờ extension quét xong, đọc kết quả rồi mới commit ([[Playbook common - Các lớp kiểm tra#Quét editor]]).
 6. Commit message theo [[Git - Commit#Định dạng]]; dòng ghi công AI theo tuỳ chọn #4.
 7. Báo lại: commit nào, file nào, kiểm tra nào đã chạy và kết quả.
 

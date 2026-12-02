@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** quy định rõ **ai, bằng tài khoản nào, được làm gì, trên nhánh / tag nào**, rồi cài luật trên GitHub để chỉ đúng những việc đó được phép. Đây là lớp **không bỏ qua được**: [[Git common - Các lớp kiểm tra]].
+**Tác dụng:** quy định rõ **ai, bằng tài khoản nào, được làm gì, trên nhánh / tag nào**, rồi cài luật trên GitHub để chỉ đúng những việc đó được phép. Đây là lớp **không bỏ qua được**: [[Playbook common - Các lớp kiểm tra]].
 
 **Dùng khi:** repo mới (sau [[Git - Khởi tạo repo]]); thêm nhánh dài hạn; thêm / bớt người; đổi luật.
 

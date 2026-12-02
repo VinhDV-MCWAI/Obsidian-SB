@@ -23,4 +23,4 @@ Git và GitHub. Bản đồ cấp trên: [[Playbook v2]]. Thiết lập cả ph�
 | [[Git - Cập nhật dependency tự động]] | Dependabot |
 | [[Git - Tag, phiên bản và release]] | Phiên bản, tag, phát hành, hotfix, kiểm trước triển khai |
 | [[Git - AI và git]] | AI được làm gì với git |
-| [[Git common]] | Thuật ngữ git; kiểm tra nào chạy ở hook / CI / review; khác biệt macOS / Linux / Windows / máy chủ |
+| [[Git common]] | Thuật ngữ git; khác biệt macOS / Linux / Windows / máy chủ |

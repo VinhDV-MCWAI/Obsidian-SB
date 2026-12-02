@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** mỗi push / PR được kiểm trong **môi trường sạch từ đầu** (cài, migrate, build, chạy) bằng đúng các lệnh dự án đã định nghĩa; kết quả là điều kiện bắt buộc để merge. CI là **nguồn sự thật** của các lớp kiểm tra: [[Git common - Các lớp kiểm tra]].
+**Tác dụng:** mỗi push / PR được kiểm trong **môi trường sạch từ đầu** (cài, migrate, build, chạy) bằng đúng các lệnh dự án đã định nghĩa; kết quả là điều kiện bắt buộc để merge. CI là **nguồn sự thật** của các lớp kiểm tra: [[Playbook common - Các lớp kiểm tra]].
 
 **Dùng khi:** viết / sửa workflow GitHub Actions; thêm job kiểm tra; CI tốn nhiều phút chạy; thiết lập quyền, secrets, môi trường triển khai cho Actions. Workflow **triển khai** (deploy) thuộc phần deploy riêng của Playbook v2, viết sau.
 
@@ -22,7 +22,7 @@ cap_nhat: 2026-12-02
 | `ci-ok` | Job tổng: xanh khi mọi job trên xanh hoặc được bỏ qua hợp lệ | Luôn chạy |
 
 - **Môi trường sạch**: runner mới mỗi lần; cài bằng lệnh theo lockfile (`npm ci`, `composer install`, `poetry install --sync`…); DB là service mới, migrate từ đầu. Không dựa vào cache để đúng, cache chỉ để nhanh.
-- **Cùng lệnh với máy**: mỗi bước gọi script của dự án ([[Git common - Các lớp kiểm tra#Quy ước]]). Thêm script tổng `ci` chạy đúng các bước của job `check` để chạy ở máy trước khi push.
+- **Cùng lệnh với máy**: mỗi bước gọi script của dự án ([[Playbook common - Các lớp kiểm tra#Không chạy trùng]]). Thêm script tổng `ci` chạy đúng các bước của job `check` để chạy ở máy trước khi push.
 - **Một required check duy nhất là `ci-ok`** (+ `pr-title`): ruleset chỉ cần trỏ tên này, thêm / bớt job không phải sửa ruleset ([[Git - Bảo vệ nhánh và quyền#R1 — Bảo vệ nhánh dài hạn]]).
 - **Đỡ tốn phút chạy**: huỷ lượt cũ khi có commit mới; PR Draft không chạy job nặng; đặt thời gian tối đa cho job; cache dependency; bỏ job nặng khi chỉ đổi tài liệu; chạy ở máy trước ([[#Chạy CI ở máy]]).
 - Đặt `LEFTHOOK=0` trong CI để không cài hook: [[Git - Hook local#Tuỳ chọn áp dụng]].

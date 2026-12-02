@@ -8,14 +8,14 @@ cap_nhat: 2026-12-02
 
 **Tác dụng:** review trên PR bắt được lỗi logic, thiết kế, rủi ro mà công cụ tự động không thấy; góp ý rõ ràng, phản hồi nhanh, duyệt đúng lúc.
 
-**Dùng khi:** được nhờ review; nhận góp ý trên PR của mình; thiết lập AI review cho repo. File này nói **cách review trên git / GitHub**. Nội dung cần soi từng mặt (bảo mật, dữ liệu, test, hiệu năng…) thuộc phần review riêng của Playbook v2, viết sau.
+**Dùng khi:** được nhờ review; nhận góp ý trên PR của mình; thiết lập AI review cho repo. File này nói **cách review trên git / GitHub**. Soi gì, lập checklist, báo cáo thế nào: [[Review]].
 
 ## Quy ước
 
 ### Thứ tự trước khi người review
 
 1. CI xanh ([[Git - CI]]).
-2. Tác giả **tự review**: đọc diff trên GitHub như người lạ; bình luận trước ở chỗ cần giải thích.
+2. Tác giả **tự review** theo [[Review - Quy trình]]; đọc diff trên GitHub như người lạ; bình luận trước ở chỗ cần giải thích.
 3. AI review xong, tác giả đã xử lý góp ý của AI ([[#AI review]]).
 4. Chuyển *Ready for review* ([[Git - Pull request#Cách dùng]]).
 
@@ -81,7 +81,7 @@ const total = applyCoupon(subtotal, coupon) + tax(subtotal);
 
 | Cách | Chạy ở | Ghi chú |
 |---|---|---|
-| Lệnh review của công cụ AI trên máy (ví dụ Claude Code `/code-review`, `/security-review`) | Máy, trước khi push / mở PR | Không cần cấu hình repo |
+| Lệnh review của dự án trên máy (skill `project-review`: [[Review - Quy trình#3. Lệnh review cho công cụ AI]]); thêm lệnh có sẵn như Claude Code `/code-review`, `/security-review` | Máy, trước khi push / mở PR | Lệnh có sẵn không cần cấu hình repo |
 | GitHub Copilot code review | PR trên GitHub | Gán Copilot làm reviewer; có thể tự gán qua ruleset. Cần gói Copilot |
 | GitHub Action của công cụ AI (ví dụ `anthropics/claude-code-action`) | CI, mỗi PR | Cần secret API key: [[Git - CI]] |
 

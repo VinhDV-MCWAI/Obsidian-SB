@@ -97,7 +97,7 @@ Lỡ commit bí mật → xoá ở commit sau **không đủ**, nó vẫn nằm 
 | 5 | Bắt buộc mã ticket ở chân | Không | Nhóm bắt mọi commit gắn ticket | Repo |
 | 6 | Dòng `Co-authored-by` cho AI | Theo nhóm; không quy định → không thêm | Nhóm muốn ghi nhận AI | Quy ước nhóm ([[Git - AI và git]]) |
 | 7 | Công cụ kiểm commit message | commitlint | Dự án không có Node → cocogitto hoặc commitizen | Repo |
-| 8 | Kiểm ở đâu | Hook `commit-msg` + CI kiểm title PR | — ([[Git common - Các lớp kiểm tra]]) | Repo |
+| 8 | Kiểm ở đâu | Hook `commit-msg` + CI kiểm title PR | — ([[Playbook common - Các lớp kiểm tra]]) | Repo |
 | 9 | Mẫu commit message trong editor | Không | Muốn có gợi ý khi `git commit` → `commit.template` | Máy |
 
 ## Thiết lập

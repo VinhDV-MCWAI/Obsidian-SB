@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** tự chạy kiểm tra nhanh trên máy ở các mốc commit, push, pull để bắt lỗi trước khi code rời máy, và nhắc việc dễ quên (thiếu biến môi trường, lockfile đổi). Hook là **lớp phụ**, tắt được; lớp bắt buộc là CI và luật repo: [[Git common - Các lớp kiểm tra]].
+**Tác dụng:** tự chạy kiểm tra nhanh trên máy ở các mốc commit, push, pull để bắt lỗi trước khi code rời máy, và nhắc việc dễ quên (thiếu biến môi trường, lockfile đổi). Hook là **lớp phụ**, tắt được; lớp bắt buộc là CI và luật repo: [[Playbook common - Các lớp kiểm tra]].
 
 **Dùng khi:** repo mới; thêm / bỏ một kiểm tra; repo đã có hook của nhóm; máy mới clone repo về.
 
@@ -33,7 +33,7 @@ Thứ tự đọc cấu hình: `lefthook.yml` → `lefthook-local.yml` (sau đè
 | `pre-push` | `git push` | Chặn push thẳng nhánh dài hạn; kiểm tên nhánh; type check; test phần bị ảnh hưởng | Có |
 | `post-merge`, `post-rewrite` | Sau `git pull` (merge / rebase) | Cảnh báo `.env` thiếu khoá so với `.env.example`; nhắc cài lại dependency khi lockfile đổi | **Không**, chỉ in cảnh báo |
 
-- Mọi lệnh kiểm tra gọi **script của dự án** (ví dụ `npm run lint`), cùng lệnh CI gọi: [[Git common - Các lớp kiểm tra#Quy ước]].
+- Mọi lệnh kiểm tra gọi **script của dự án** (ví dụ `npm run lint`), cùng lệnh CI gọi: [[Playbook common - Các lớp kiểm tra#Không chạy trùng]].
 - `pre-commit` mục tiêu vài giây. Bước chậm (test, build) để `pre-push` hoặc chỉ ở CI.
 - Hook lỗi do chính nó (công cụ chưa cài, cấu hình hỏng) → in hướng dẫn cài; hook `post-*` không bao giờ chặn.
 - Có cách bỏ qua một lần cho lúc khẩn cấp ([[#Cách dùng]]); CI vẫn chặn những gì hook bỏ qua.
