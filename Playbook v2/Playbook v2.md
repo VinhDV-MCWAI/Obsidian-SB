@@ -1,0 +1,26 @@
+---
+loai: ban-do
+cap_nhat: 2026-12-02
+---
+# Playbook v2
+
+Tri thức cá nhân về quy trình phát triển phần mềm. Là bản mặc định; quy định của công ty / nhóm / dự án thắng khi khác nhau.
+
+## Cách đọc
+
+Áp dụng cho mọi yêu cầu, ở mọi cấp thư mục:
+
+1. Xác định yêu cầu nói về **chủ đề** nào và cần **gì** (hiểu, làm, áp dụng, kiểm tra, xử lý lỗi, viết tài liệu…).
+2. Ở bản đồ đang đọc, chọn dòng có mô tả khớp chủ đề; nhiều chủ đề thì chọn từng dòng khớp, bỏ qua dòng không khớp.
+3. Mở link của dòng đã chọn:
+   - Là **bản đồ** (bảng File | Làm gì) → quay lại bước 2 với bản đồ đó.
+   - Là **file nội dung** → đọc danh sách tiêu đề mục, chỉ đọc mục có tiêu đề khớp điều yêu cầu cần.
+4. Mục đang đọc có link → chỉ mở khi thiếu thông tin để làm tiếp, và chỉ đọc đúng mục được link tới.
+5. Đủ thông tin thì dừng đọc. Không dòng nào khớp, hoặc tài liệu không đủ → hỏi, không đoán.
+
+## Bản đồ
+
+| Phần | Làm gì |
+|---|---|
+| [[Git]] | Git và GitHub: cấu hình máy, repo, nhánh, commit, hook, PR, review, merge, CI, bảo mật, dependency, phát hành |
+| [[Playbook common]] | Mang Playbook vào dự án; quy ước viết, sửa, refactor tài liệu Playbook; tiến độ viết Playbook |

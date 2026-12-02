@@ -11,10 +11,34 @@
             "id": "7a6601f261485cbb",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Playbook/01 Khởi tạo dự án/Khởi tạo dự án.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Khởi tạo dự án"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e75f622b5e05ccec",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "28bf83b207423e53",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Untitled.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Untitled"
             }
           }
         ]
@@ -102,7 +126,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Untitled"
+              "title": "Backlinks"
             }
           },
           {
@@ -181,44 +205,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "7a6601f261485cbb",
+  "active": "28bf83b207423e53",
   "lastOpenFiles": [
+    "Playbook/01 Khởi tạo dự án/Khởi tạo dự án.md",
+    "Playbook v2/sedM4ZYif",
+    "Playbook v2/git/Git - Cấu hình máy cá nhân.md",
+    "Playbook v2/git/Git.md",
+    "Playbook v2/git",
+    "Playbook v2/Playbook v2 - Tiến độ.md",
+    "Playbook v2/Playbook v2 - Quy ước viết.md",
+    "Playbook v2",
+    "Playbook/git/Git.md",
+    "Untitled.md",
+    "Playbook/git",
+    "Playbook/01 Khởi tạo dự án/Công cụ và hook của dự án.md",
+    "Playbook/01 Khởi tạo dự án/Bộ quy tắc và tài liệu tối thiểu.md",
+    "Playbook/03 Review code/Review code - quy trình.md",
+    "README.md",
+    "Playbook/03 Review code/Review - Thiết kế và quy ước.md",
+    "Playbook/03 Review code/Review - Hợp đồng và tương thích.md",
+    "Playbook/03 Review code/Review - Đúng nghiệp vụ và trường hợp biên.md",
+    "Playbook/03 Review code/Review - Dữ liệu và migration.md",
+    "Playbook/03 Review code/Review - Chọn kiểm tra theo rủi ro.md",
+    "Playbook/03 Review code/Review - Bảo mật.md",
+    "Playbook/03 Review code/Review - Báo cáo phát hiện.md",
+    "Playbook/00 Nguồn gốc/Bản nháp 1 - Dùng chung giữa FE và BE.md",
+    "Memories Of Life/Docs_History/Chuyển việc lần 3.md",
+    "Memories Of Life/Docs_History/Ở TRỌ.md",
+    "Memories Of Life/Docs_History/6-2024 nghỉ việc.md",
+    "Memories Of Life/Docs_History/6-5-2026 nghỉ việc.md",
     "Tri thức cốt lõi/CLAUDE.md",
     "Tri thức cốt lõi/Quyển 01 Ghi nhớ và biểu diễn thông tin trước máy móc/002 Những dấu vết đầu tiên.md",
-    "Tri thức cốt lõi/Quyển 01 Ghi nhớ và biểu diễn thông tin trước máy móc/001 Trí nhớ con người có giới hạn.md",
-    "Testing/Aggregates/Testing.md",
-    "Technical/Aggregates/Page Blocking.md",
-    "Memories Of Life/Docs_History/Chuyển việc lần 3.md",
-    "social content management.md",
-    "Ý tưởng app.md",
-    "Untitled.md",
-    "README.md",
-    "Page Blocking.md",
-    "lifecycle request on internet.md",
-    "ưu tiên.md",
-    "Memories Of Life/Hưng Yên/Untitled.md",
     "Memories Of Life/Hưng Yên",
-    "Technical/Aggregates/App & Request Life-Cycle.md",
-    "Job/Vấn đề tuyển dụng phía đối tác.md",
-    "Job/Vấn Đề Cá Nhân trong Câu Truyện Tuyển Dụng.md",
-    "Job/Tiêu Chí Phỏng Vấn.md",
-    "Job/Portfolio Architect.md",
-    "Technical/Issues/Lộ Trình Phát Triển.md",
-    "Technical/Aggregates/Redis.md",
-    "Technical/Issues/xử lý thao tác đồng thời thế nào.md",
-    "Technical/Issues/Session tạo ra như thế nào, làm sao sever biết session nào, cookie tạo ra như thế nào, làm sao session xác đinh cookie, làm sao server biết session đó của user nào.md",
-    "Technical/Issues/Untitled.md",
-    "Technical/Issues/Other Issue.md",
-    "Technical/Issues/Nếu có quá nhiều request và các request đó hợp lệ (người dùng truy cập nhiều cùng lúc) thì hệ thống có bị nghẽn xử lý không, nếu có xử lý thế nào.md",
     "Technical/Computer History",
     "Testing/Issues",
     "Testing/Concepts",
     "Testing/Aggregates",
     "Testing",
-    "Memories Of Life",
-    "Technical",
-    "Job",
-    "Memories Of Life/Docs_History",
     "Untitled.canvas"
   ]
 }
