@@ -30,6 +30,7 @@ cap_nhat: 2026-12-03
 | Sự kiện / hàng đợi / webhook: bên gửi và bên nhận cùng dạng dữ liệu, cùng tên sự kiện | API, Service, Bên thứ ba | Schema dùng chung hoặc test hợp đồng; AI review | Chắc chắn khi có schema / test; không thì Có căn cứ | CI; Review AI | Sự kiện, payload |
 | Key đa ngôn ngữ dùng trong code có trong từ điển của **mọi** ngôn ngữ; không còn key thừa | Web, Extension | Tự động: công cụ kiểm key của thư viện i18n (i18next-parser, vue-i18n-extract…) | Chắc chắn | CI | Chữ hiển thị, từ điển |
 | Định dạng chung giữa hai đầu thống nhất: ngày giờ (ISO 8601, múi giờ), số tiền, mã lỗi | API | AI review | Có căn cứ | Review AI | Trường ngày, tiền, lỗi |
+| Giá trị phải chép tay giữa hai đầu (không sinh được từ đặc tả) ghi nguồn gốc ngay cạnh và có test so hai bên | API | Test; AI review | Chắc chắn khi có test; không thì Có căn cứ | CI; Review AI | Enum, giới hạn, hằng dùng ở cả hai đầu |
 
 ### Bên đang dùng bản cũ
 
@@ -64,6 +65,8 @@ Lockfile khớp khai báo và CI cài theo lockfile: [[Review bảo mật - Bí 
 ## Bẫy
 
 - Đổi tên trường ở server, client vẫn đọc tên cũ → hiển thị rỗng, không lỗi nào báo, máy không bắt được nếu kiểu không dùng chung.
+- Đặc tả sinh từ code thiếu thứ bộ sinh không tự thấy: phản hồi lỗi (403, 404, 429), luật viết bằng đối tượng luật riêng → client tin đặc tả mà làm sai. Khai báo bổ sung và kiểm lại phần quan trọng.
+- Comment "tự đồng bộ" trên code thực ra chép tay → mọi người tin là đã đồng bộ.
 - Nâng bản vá (patch) tưởng an toàn nhưng thư viện đổi hành vi mặc định → giao diện / logic đổi âm thầm.
 - Sửa tay file sinh ra từ đặc tả → lần sinh sau mất sửa đổi.
 

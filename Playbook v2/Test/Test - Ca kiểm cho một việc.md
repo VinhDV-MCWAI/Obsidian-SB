@@ -19,7 +19,7 @@ cap_nhat: 2026-12-04
 3. **Danh mục review**: chọn nhóm theo thay đổi ([[Review quy trình - Các bước review#Bước 3. Lập checklist]]); dòng nào ghi "Chắc chắn khi có test" là một ca cần test.
 4. **Lỗi đã gặp** ở chỗ này (issue, sự cố) → ca hồi quy.
 
-Mỗi hành vi có đủ bốn loại ca: thành công; đầu vào sai; không có quyền / chưa đăng nhập; phần phụ thuộc lỗi (DB, dịch vụ ngoài).
+Mỗi hành vi có đủ bốn loại ca: thành công; đầu vào sai hoặc không tồn tại; chưa đăng nhập / không có quyền / bản ghi của người khác; phần phụ thuộc lỗi (DB, dịch vụ ngoài). Với API: 2xx; 422 cho từng nhóm luật validate, 404 cho id không có hoặc sai dạng; 401, 403; lỗi phụ thuộc trả đúng mã đã quy ước.
 
 ### Kỹ thuật chọn ca
 
@@ -93,6 +93,8 @@ Không test: <điều gì, vì sao>
 - Ca suy ra từ code vừa viết → test xác nhận đúng điều code đang làm, kể cả khi code hiểu sai yêu cầu.
 - Chỉ có ca thành công; ca lỗi, ca không quyền bị bỏ vì "chưa nghĩ tới".
 - Bảng quyết định không gộp cột → số ca bùng nổ, người viết bỏ dở giữa chừng.
+- Chỉ kiểm "có kết quả" → sắp xếp sai, trả nhầm bản ghi vẫn qua. Ca tìm kiếm / sắp xếp cần ít nhất hai bản ghi cạnh tranh và kiểm đúng thứ tự, đúng id.
+- Ngày thử đều ≤ 12 → nhầm ngày với tháng không lộ. Dùng ngày 13–31.
 
 ## Nguồn
 

@@ -64,14 +64,16 @@ Kết quả 2026-12-04, chờ duyệt. Chỉ thêm ý chặn được một lỗ
 
 ## Bước 3 — Test, Review, Deploy, Vận hành
 
-- [ ] `02/Kế hoạch test cho một việc.md`, `08/Mẫu - Kế hoạch test.md` → [[Test - Ca kiểm cho một việc]]
-- [ ] `04/Chiến lược kiểm thử.md` → [[Test - Chiến lược và mức kiểm thử]], [[Test - Dữ liệu test]]
-- [ ] `04/Công cụ kiểm tra tự động.md` → [[Review áp dụng - Chọn kiểm tra cho dự án]]
-- [ ] `04/Bảo mật cơ bản.md` → [[Review bảo mật]], [[Deploy - Cấu hình và bí mật]]
-- [ ] `04/Hợp đồng API giữa các phần.md` → [[Review danh mục - Hợp đồng và tương thích]]
-- [ ] `04/Dữ liệu và DB.md` → [[Review dữ liệu]]; đặt tên, ràng buộc → Coding
-- [ ] `04/Log và theo dõi.md` → [[Review danh mục - Tin cậy và vận hành]]; quy ước log → Coding
-- [ ] `02/Vận hành và sự cố.md` → sao lưu: [[Review dữ liệu - Toàn vẹn, xoá và sao lưu]]; sức khoẻ, cảnh báo, sự cố: chép ý vào [[Playbook common - Tiến độ#Phần tiếp theo]] mục Vận hành (đang chưa có ý)
+Kết quả 2026-12-04, chờ duyệt. Phần Test, Review của v2 đã có gần hết; chỉ thêm bài học thực tế còn thiếu.
+
+- [ ] `02/Kế hoạch test cho một việc.md`, `08/Mẫu - Kế hoạch test.md` → [[Test - Ca kiểm cho một việc]]: câu "bốn loại ca" thêm không tồn tại, bản ghi của người khác và mã API tương ứng (422, 404, 401, 403); Bẫy thêm "chỉ kiểm có kết quả, không kiểm thứ tự / đúng bản ghi" và "ngày thử ≤ 12". Phần xin xác nhận, mẫu kế hoạch đã có. — chờ duyệt
+- [ ] `04/Chiến lược kiểm thử.md` → [[Test - Chiến lược và mức kiểm thử]]: Bẫy thêm "cấu hình phải kiểm đúng cách production nạp". Mock quá nhiều, test không assert, DB test riêng, `E2E` đã có. — chờ duyệt
+- [ ] `04/Công cụ kiểm tra tự động.md` → [[Review áp dụng - Chọn kiểm tra cho dự án]], [[Review mã nguồn - Định dạng và chính tả]] (formatter và lint không chồng luật). Không thêm. — chờ duyệt
+- [ ] `04/Bảo mật cơ bản.md` → các file [[Review bảo mật]]. Không thêm. — chờ duyệt
+- [ ] `04/Hợp đồng API giữa các phần.md` → [[Review danh mục - Hợp đồng và tương thích]]: thêm dòng kiểm "giá trị chép tay giữa hai đầu có ghi nguồn + test so hai bên"; Bẫy thêm "đặc tả sinh từ code thiếu phản hồi lỗi / luật riêng" và "comment tự đồng bộ nhưng thật ra chép tay". Bảng mức 1–4 dùng chung kiểu / enum / validate → bước 5. — chờ duyệt
+- [ ] `04/Dữ liệu và DB.md` → [[Review dữ liệu]] đã có (ràng buộc ở DB, unique có điều kiện khi xoá mềm, giao dịch, N+1, EXPLAIN). Đặt tên, unique không phân biệt hoa thường, khoá ngoại mặc định `restrict`, tách migration dữ liệu → bước 5. — chờ duyệt
+- [ ] `04/Log và theo dõi.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm "log lỗi trùng ở hai tầng". Mức log, trường bắt buộc, đặt tên sự kiện → bước 5; truy vấn log cần làm được → [[Playbook common - Tiến độ#Vận hành]]. — chờ duyệt
+- [ ] `02/Vận hành và sự cố.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm bài học health check gọi route cũ làm sập cả trang. Cảnh báo, sao lưu, diễn tập, xử lý sự cố → [[Playbook common - Tiến độ#Vận hành]] (phần Vận hành đang tạm dừng). — chờ duyệt
 
 ## Bước 4 — Kế hoạch phần Coding
 
@@ -85,7 +87,7 @@ Kết quả 2026-12-04, chờ duyệt. Chỉ thêm ý chặn được một lỗ
 - [ ] `04/Giao dịch, lỗi và phản hồi API.md`
 - [ ] `00/Bản nháp 1 - Dùng chung giữa FE và BE.md`
 - [ ] `02/Thiết kế trước khi làm.md`
-- [ ] Phần còn lại của `04/Dữ liệu và DB.md`, `04/Log và theo dõi.md` (từ bước 3)
+- [ ] Phần còn lại của `04/Dữ liệu và DB.md`, `04/Log và theo dõi.md`, `04/Hợp đồng API giữa các phần.md` (bảng mức dùng chung), từ bước 3
 
 ## Bước 6 — Coding: validate
 

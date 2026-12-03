@@ -20,7 +20,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⏸ tạm dừng · ⬜ chưa làm.
 | [[Test]] | ✅ 2026-12-04 | Chiến lược và mức, ca kiểm, dữ liệu test, giả lập dịch vụ ngoài, đầu-cuối, chạy ở máy và CI; thuật ngữ kiểm thử ở [[Playbook common - Thuật ngữ kiểm thử]] |
 | [[Công cụ AI]] | ✅ 2026-12-04, đang thử thật | Rút gọn còn 2 file; [[#Thử thật]] |
 | Coding | ⏸ chờ thử thật | Ý ở [[#Coding]] |
-| Vận hành | ⏸ chờ thử thật | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Chưa có ý |
+| Vận hành | ⏸ chờ thử thật | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Ý ở [[#Vận hành]] |
 | Gộp Playbook cũ | 🔄 lập checklist 2026-12-04 | [[Playbook common - Gộp Playbook cũ]] |
 
 ## Phần công cụ AI
@@ -102,6 +102,20 @@ Mỗi lần AI bịa, làm thiếu, báo sai → thêm một dòng. Cuối đợ
   - Bỏ font, ảnh, code, tính năng thư viện không dùng. Giảm dung lượng media.
   - UI: màu sắc, bố cục dễ nhận biết, quen thuộc.
   - Đổi URL → giữ redirect từ URL cũ, đo lượt truy cập một thời gian rồi mới cân nhắc bỏ.
+
+### Vận hành
+
+Chép từ `Playbook/02 Quy trình một việc/Vận hành và sự cố.md` và `04 Chuẩn chung/Log và theo dõi.md` ngày 2026-12-04. Đã có trong v2: health check kiểm phụ thuộc, bẫy health check gọi route cũ ([[Review danh mục - Tin cậy và vận hành]]); sao lưu chưa thử khôi phục ([[Review dữ liệu - Toàn vẹn, xoá và sao lưu]]).
+
+- **Health check**: chuỗi "chỉ bật khi X khoẻ" → một dịch vụ phụ không khoẻ chặn cả hệ thống; cân nhắc dịch vụ nào thật sự phải chờ.
+- **Cảnh báo**: báo một lần khi vấn đề mới xuất hiện, một lần khi hết; không báo lặp mỗi phút. Tối thiểu: dịch vụ dừng / không khoẻ; việc nền chờ quá lâu, việc nền lỗi mới (worker dừng là lỗi im lặng); tỉ lệ 5xx, p95 vượt ngưỡng; không có log trong X phút; bộ canh cảnh báo tự nó không chạy. Tắt dịch vụ có chủ đích → tạm tắt cảnh báo trước.
+- **Sao lưu**: DB và kho file, gồm cả phiên bản cũ nếu thùng rác dựa vào lưu phiên bản của kho file.
+- **Diễn tập** (mỗi quý / trước phát hành lớn):
+  - Khôi phục vào DB / kho tạm bằng tài khoản riêng, không đụng dữ liệu đang dùng. So số dòng và mã băm nội dung từng bảng, file so từng byte, chạy ứng dụng thử trên bản khôi phục; ghi thời gian sao lưu / khôi phục thực tế, phần không có trong sao lưu.
+  - Hàng đợi dừng: người dùng thấy gì, có cảnh báo không, dừng bao lâu thì hỏng dữ liệu.
+  - Cache / kho phiên dừng: phần nào còn chạy, lỗi có lộ chi tiết bên trong không.
+- **Khi có sự cố**: giữ bằng chứng (trạng thái, log, cấu hình) rồi mới bật lại → khắc phục tạm, quay lui nếu do phát hành → tìm nguyên nhân gốc bằng giả thuyết + dữ liệu ("7/7 dịch vụ hỏng có điểm chung X, 3/3 còn chạy thì không") → sửa dứt điểm + thêm kiểm tra tự phát hiện → báo cáo (dòng thời gian, hỏi "tại sao" 5 lần, tốt / chưa tốt / may mắn, việc theo dõi), cập nhật runbook. Sửa tay "bật lại là chạy" nhiều lần mà không tìm nguyên nhân → lần sau lại gặp.
+- **Tra log**: phải làm được: mọi dòng của một mã request theo thời gian; đếm lỗi theo mã sự kiện trong một khoảng thời gian; mọi hành động của một người dùng / trên một bản ghi. Ghi truy vấn mẫu bằng cú pháp công cụ log thật vào runbook.
 
 ## Chưa kiểm được, phải thử khi áp dụng lần đầu
 

@@ -81,6 +81,7 @@ Không ép một tỉ lệ cố định giữa các mức (kim tự tháp, testi
 - Đưa mọi ca biên lên đầu-cuối → bộ test chậm, chập chờn, dần bị tắt.
 - Test bám chi tiết bên trong → refactor nào cũng phải sửa hàng loạt test, người sửa bắt đầu chỉnh test cho qua thay vì xem lỗi.
 - Ngưỡng độ phủ làm điều kiện merge → test không có assert, viết chỉ để chạy qua dòng.
+- Test đọc cấu hình kiểu dev (đọc `.env` trực tiếp) trong khi production nạp từ cache cấu hình / image build sẵn → lỗi cấu hình chỉ lộ khi deploy. Cấu hình quan trọng phải được kiểm đúng cách production nạp nó (ví dụ sau `php artisan config:cache`, trong image production).
 
 ## Công cụ
 

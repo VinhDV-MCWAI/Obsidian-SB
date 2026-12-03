@@ -77,6 +77,8 @@ Nơi khác:
 - Bắt lỗi dịch vụ ngoài rồi trả 422 "dữ liệu không hợp lệ" → người dùng sửa mãi dữ liệu đúng, nhóm không biết dịch vụ ngoài đang lỗi.
 - Thử lại ngay, không giãn cách, nhiều worker cùng lúc → dồn thêm tải vào dịch vụ đang quá tải.
 - Ghi log mức lỗi cho mọi lỗi đầu vào của người dùng → cảnh báo nhiễu, lỗi thật bị chìm.
+- Log lỗi ở cả tầng dưới lẫn trình xử lý lỗi chung → một lỗi thành nhiều dòng, đếm lỗi sai. Chỉ log ở nơi xử lý cuối.
+- Đổi route / chuyển trang mà health check vẫn gọi đường cũ → 404 → dịch vụ bị coi là không khoẻ → dịch vụ chờ nó (ví dụ cổng vào có `depends_on: condition: service_healthy`) không bật, cả trang sập. Container cũ vẫn giữ trạng thái khoẻ nên không ai thấy tới lần dựng lại. Health check gọi đường dẫn cố định (`/health`), không gọi `/` hay trang có thể đổi.
 
 ## Công cụ
 
