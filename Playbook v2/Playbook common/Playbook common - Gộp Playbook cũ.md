@@ -100,8 +100,10 @@ Kết quả 2026-12-04, đã duyệt. ~4.600 từ (không tính code), ~65% ngu�
 
 ## Bước 7 — Coding: giao diện, thiết kế
 
-- [ ] `Coding - Giao diện` ← 4 file `06 Giao diện/` (truy cập được: đối chiếu [[Review giao diện - Truy cập được]] để không trùng)
-- [ ] `Coding - Thiết kế trước khi làm` ← `02/Thiết kế trước khi làm.md`
+- [x] `Coding - Giao diện` ← 4 file `06 Giao diện/` (truy cập được: đối chiếu [[Review giao diện - Truy cập được]] để không trùng)
+- [x] `Coding - Thiết kế trước khi làm` ← `02/Thiết kế trước khi làm.md`
+
+Kết quả 2026-12-04, đã duyệt. ~2.800 từ (không tính code), ~80% nguồn cũ (~3.500 từ): ít trùng Review nên giữ gần hết; thêm thao tác lâu (mốc thời gian, `beforeunload`), bảng tuỳ chọn, bảng thư viện React / Vue. Truy cập được chỉ link sang Review giao diện. Thiết kế trước khi làm gắn với plan ở Quy tắc cho AI, nơi lưu là `docs/`.
 
 ## Bước 8 — Coding giải pháp (1)
 

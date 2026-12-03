@@ -201,6 +201,7 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | Chỗ gắn bộ xử lý lỗi, chạy sau commit, log JSON, `trace_id` theo từng framework (`withExceptions`, `Context::add`, `EXCEPTION_HANDLER`, `pino-http`) | [[Coding - Lỗi, log và phản hồi API#Thiết lập]] |
 | Unique bỏ qua xoá mềm trên MySQL bằng cột sinh ra; `Model::preventLazyLoading` | [[Coding - DB#Thiết lập]] |
 | Tên API thư viện validate (`email:rfc,dns`, `check_deliverability`, `z.email()`, `Password::uncompromised`) | [[Coding - Validate#Thiết lập]] |
+| Tên gói thư viện giao diện còn đúng (Reka UI, vue-sonner, TanStack Query / Table bản Vue); `<dialog>` + `showModal()` đủ khoá phần ngoài trên các trình duyệt dự án hỗ trợ | [[Coding - Giao diện#Thiết lập]] |
 | `php artisan scramble:export`; tên plugin zod của `@hey-api/openapi-ts`; bước CI `git diff --exit-code` sau khi sinh | [[Coding - Dùng chung giữa FE và BE#Thiết lập]] |
 
 ## Đối chiếu Playbook cũ
