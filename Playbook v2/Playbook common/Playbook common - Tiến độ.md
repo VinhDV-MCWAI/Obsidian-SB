@@ -202,6 +202,9 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | Unique bỏ qua xoá mềm trên MySQL bằng cột sinh ra; `Model::preventLazyLoading` | [[Coding - DB#Thiết lập]] |
 | Tên API thư viện validate (`email:rfc,dns`, `check_deliverability`, `z.email()`, `Password::uncompromised`) | [[Coding - Validate#Thiết lập]] |
 | Tên gói thư viện giao diện còn đúng (Reka UI, vue-sonner, TanStack Query / Table bản Vue); `<dialog>` + `showModal()` đủ khoá phần ngoài trên các trình duyệt dự án hỗ trợ | [[Coding - Giao diện#Thiết lập]] |
+| Tên API auth / quyền theo framework (Fortify `limiters.login`, django-axes, CASL `accessibleBy`, `logoutOtherDevices`) | [[Coding giải pháp - Đăng nhập, phiên và phân quyền#Thiết lập]] |
+| Link ký POST `content-length-range`, luật `AbortIncompleteMultipartUpload` trên MinIO / R2 | [[Coding giải pháp - Upload và kho file#Thiết lập]] |
+| `pg_bigm`, parser `ngram` của MySQL với tiếng Nhật; `unaccent` trong index | [[Coding giải pháp - Tìm kiếm#Thiết lập]] |
 | `php artisan scramble:export`; tên plugin zod của `@hey-api/openapi-ts`; bước CI `git diff --exit-code` sau khi sinh | [[Coding - Dùng chung giữa FE và BE#Thiết lập]] |
 
 ## Đối chiếu Playbook cũ

@@ -16,3 +16,4 @@ Chuẩn và cách làm khi viết code: quy ước, chia lớp, phần dùng chu
 | [[Coding - Validate]] | Nguyên tắc, chuẩn hoá, luật theo loại trường, tham số danh sách, kiểm địa chỉ ngoài |
 | [[Coding - Giao diện]] | Khung trang, token, bốn trạng thái vùng dữ liệu, form, bảng, thông báo và thứ tự xử lý lỗi, dialog và xác nhận, thao tác lâu |
 | [[Coding - Thiết kế trước khi làm]] | Việc nào cần use case, luồng, ERD, giao diện, API; mỗi loại ghi gì |
+| [[Coding giải pháp]] | Cách làm cho tính năng hay gặp: đăng nhập và phân quyền, upload, xoá và nhật ký, tìm kiếm, việc nền, cache, URL |

@@ -107,11 +107,13 @@ Kết quả 2026-12-04, đã duyệt. ~2.800 từ (không tính code), ~80% ngu�
 
 ## Bước 8 — Coding giải pháp (1)
 
-- [ ] `Coding giải pháp.md` (bản đồ)
-- [ ] `Coding giải pháp - Đăng nhập, phiên và phân quyền` ← `07/Đăng nhập và phiên.md`, `07/Phân quyền theo vai trò.md`
-- [ ] `Coding giải pháp - Upload và kho file` ← `07/Upload file và kho file.md`
-- [ ] `Coding giải pháp - Xoá, thùng rác và nhật ký thay đổi` ← `07/Thùng rác và xoá.md`, `07/Nhật ký thay đổi.md`
-- [ ] `Coding giải pháp - Tìm kiếm` ← `07/Tìm kiếm.md`
+- [x] `Coding giải pháp.md` (bản đồ)
+- [x] `Coding giải pháp - Đăng nhập, phiên và phân quyền` ← `07/Đăng nhập và phiên.md`, `07/Phân quyền theo vai trò.md`
+- [x] `Coding giải pháp - Upload và kho file` ← `07/Upload file và kho file.md`
+- [x] `Coding giải pháp - Xoá, thùng rác và nhật ký thay đổi` ← `07/Thùng rác và xoá.md`, `07/Nhật ký thay đổi.md`
+- [x] `Coding giải pháp - Tìm kiếm` ← `07/Tìm kiếm.md`
+
+Kết quả 2026-12-04, đã duyệt. Thư mục `Coding/Coding giải pháp/`. ~4.200 từ (không tính code), ~110% nguồn cũ (~3.750 từ, tính cả `Validate - File và ảnh` chuyển sang Upload): thêm ý ở Tiến độ (trạng thái chờ + quét virus, đồng nghĩa, ưu tiên trường, tiếng Nhật), bảng tuỳ chọn, bảng thiết lập theo framework / DB.
 
 ## Bước 9 — Coding giải pháp (2), rà soát
 
