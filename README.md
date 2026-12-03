@@ -4,9 +4,9 @@ Kho tri thức chung của mình.
 
 | Thư mục | Nội dung | AI ở dự án được đọc? |
 |---|---|---|
-| `Playbook/` | Chuẩn làm việc, tham khảo để khởi tạo dự án — bắt đầu ở `Playbook/Playbook.md` | Có, theo phạm vi ở `Playbook/Mục lục cho AI.md` |
-| `Technical/` | Kiến thức kỹ thuật: `Concepts/` (khái niệm), `Aggregates/` (chủ đề gom nhóm), `Issues/` (bài toán thực tế), `Computer History/` | Chỉ file được mục lục liệt kê |
-| `Testing/` | Checklist kiểm thử | Chỉ file được mục lục liệt kê |
+| `Playbook v2/` | Chuẩn làm việc: git, review, test, công cụ AI, deploy — bắt đầu ở `Playbook v2/Playbook v2.md` | Có, theo mục "Cách đọc" của `Playbook v2/Playbook v2.md` |
+| `Technical/` | Kiến thức kỹ thuật: `Concepts/` (khái niệm), `Aggregates/` (chủ đề gom nhóm), `Issues/` (bài toán thực tế), `Computer History/` | Chỉ khi mình yêu cầu |
+| `Testing/` | Checklist kiểm thử | Chỉ khi mình yêu cầu |
 | `Job/` | Tuyển dụng, phỏng vấn, định hướng nghề | Không |
 | `Memories Of Life/` | Đời sống cá nhân | Không |
 

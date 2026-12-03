@@ -3,7 +3,7 @@ cap_nhat: 2026-10-27
 ---
 # Công cụ bổ trợ cho AI lập trình
 
-Dùng ở bước 6 "Đề xuất công cụ" của [[Khởi tạo dự án]]: AI so **dấu hiệu** của dự án với bảng dưới, chỉ đề xuất công cụ khớp dấu hiệu, kèm lý do, đánh đổi và nơi đặt tệp (commit vào repo, hay chỉ nằm trong thư mục dự án và loại trừ cục bộ như `.me/`). Mình duyệt rồi mới cài.
+Dùng khi thiết lập AI cho một dự án ([[Công cụ AI - Thiết lập dự án cho AI]]): AI so **dấu hiệu** của dự án với bảng dưới, chỉ đề xuất công cụ khớp dấu hiệu, kèm lý do, đánh đổi và nơi đặt tệp (commit vào repo, hay chỉ nằm trong thư mục dự án và loại trừ cục bộ bằng `.git/info/exclude`). Mình duyệt rồi mới cài.
 
 Đánh giá ngày 2026-10-27. Công cụ AI đổi rất nhanh: quá 6 tháng thì kiểm lại phiên bản, cách cài và đánh giá độc lập trước khi đề xuất. Con số quảng cáo của nhà làm công cụ không tính là đánh giá.
 
@@ -72,7 +72,7 @@ Spec Kit và OpenSpec **chọn một**, không dùng cả hai.
 - **Làm gì:** đặc tả sống ở `openspec/specs/`; mỗi thay đổi một thư mục `openspec/changes/<tên>/` (đề xuất, **phần khác biệt** của đặc tả: thêm / sửa / bỏ yêu cầu, thiết kế, việc). Xong thì `archive` gộp phần khác biệt vào đặc tả sống. Lệnh Claude Code: `/opsx:explore`, `/opsx:propose <tên>`, `/opsx:apply`, `/opsx:archive`. Yêu cầu viết `### Requirement:` + `#### Scenario:` dạng **WHEN / THEN**.
 - **Cài:** `npm install -g @fission-ai/openspec@latest` (Node ≥ 20.19) hoặc bản chạy độc lập không cần Node → `openspec init`.
 - **Khác Spec Kit:** tài liệu là thứ dẫn đường và **luôn là hiện trạng mới nhất**; nhẹ hơn, không có cổng cứng.
-- **Bẫy:** thay đổi không đi qua `propose` (sửa vội, người khác sửa) làm đặc tả lệch → vẫn cần kiểm tra lệch tài liệu ([[Công cụ và hook của dự án]]). Tệp nằm trong repo.
+- **Bẫy:** thay đổi không đi qua `propose` (sửa vội, người khác sửa) làm đặc tả lệch → vẫn cần kiểm tra lệch tài liệu ([[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]]). Tệp nằm trong repo.
 - **Thử thật** (2026-10-27, bản 1.15.0, một đề xuất trên dự án đã có tài liệu chức năng đầy đủ):
   - `openspec init --tools claude --language vi`: tài liệu viết tiếng Việt được, đề mục và từ khoá SHALL / WHEN / THEN giữ tiếng Anh; `openspec validate --strict` kiểm được định dạng. Tạo 6 kỹ năng + 6 lệnh trong thư mục của công cụ AI (tốn thêm ngữ cảnh mỗi phiên).
   - Tốt: mỗi yêu cầu có tình huống kiểm được (= test case); mỗi việc ghi cách kiểm; tách rõ "vì sao / cái gì" với "làm thế nào"; bắt ghi điều **không** làm; bắt đọc mã trước khi viết nên lộ ra chỗ thiếu thật.

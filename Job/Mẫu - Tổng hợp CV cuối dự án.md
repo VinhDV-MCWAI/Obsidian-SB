@@ -26,6 +26,6 @@ dung_khi: ket-thuc-du-an
 - <Làm gì> bằng <cách làm / công nghệ>, <kết quả đo được>.
 - …
 
-## Điều học được (chuyển sang [[Ghi chú]] nếu chưa có)
+## Điều học được
 
 - …

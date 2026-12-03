@@ -25,27 +25,31 @@ Cách gộp mỗi file cũ:
 
 ## Bước 1 — Kiểm phần đã có, phần bỏ, link ngoài
 
-Đã có (theo bảng đối chiếu cũ trong Tiến độ):
-- [ ] `Playbook.md` → [[Playbook common - Áp dụng vào dự án]]
-- [ ] `Mục lục cho AI.md` → [[Playbook v2]]
-- [ ] `Duy trì Playbook.md` → [[Git - Commit]], [[Playbook common - Quy ước viết#Lịch sử và commit kho]]
-- [ ] `01/Khởi tạo dự án.md` → [[Playbook common - Áp dụng vào dự án]]
-- [ ] `01/Công cụ và hook của dự án.md` → [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp]], [[Công cụ AI - Thiết lập dự án cho AI]] (kiểm lệch tài liệu)
-- [ ] `02/Git và quy trình.md` → các file của [[Git]]
-- [ ] `02/Phát hành và quay lui.md` → [[Git - Tag, phiên bản và release]], [[Deploy - Kiểu triển khai và quay lui]]
-- [ ] `04/Lệnh kiểm tra và thời điểm chạy.md` → [[Review nền tảng]]
-- [ ] `08/Mẫu - Mô tả pull request.md` → [[Git - Pull request]]
-- [ ] `03 Review code/` (11 file) → [[Review]]
+Kết quả 2026-12-04, chờ duyệt: đã đọc hết các file dưới và tìm từng ý chính trong v2 theo từ khoá. Không thiếu ý nào phải thêm.
 
-Bỏ:
-- [ ] `00 Nguồn gốc/` trừ Bản nháp 1 (`Kế hoạch triển khai`, `Ý tưởng, mong đợi và đắn đo`, `Đánh giá khả thi`, `Bản nháp 2 - Đề xuất bộ chuẩn`): lịch sử hình thành bộ cũ, ý đã thành cấu trúc v2. Đọc lướt mục "Còn mở", "Điều kiện để hiệu quả thật"; ý chưa xử lý thì chép một dòng vào [[Playbook common - Tiến độ#Phần tiếp theo]].
-- [ ] `Hộp đề xuất/` (2 file, rỗng) — theo quyết định ở trên
-- [ ] `09/Ghi chú và cập nhật theo đợt.md` — theo quyết định ở trên
-- [ ] `09/Thống kê công việc cho CV.md`, `08/Mẫu - Tổng hợp CV cuối dự án.md` — theo quyết định ở trên
+Đã có (theo bảng đối chiếu cũ trong Tiến độ):
+- [ ] `Playbook.md` → [[Playbook common - Áp dụng vào dự án]]. Ý "không ghi thông tin công ty" đã có ở [[Playbook common - Quy ước viết#Quy tắc viết]]. — chờ duyệt
+- [ ] `Mục lục cho AI.md` → [[Playbook v2]]. Bỏ bảng "Kiến thức nền trong kho" (trỏ sang `Technical/`, `Testing/`): v2 tự đủ, không lấy ý từ hai thư mục đó. — chờ duyệt
+- [ ] `Duy trì Playbook.md` → [[Git - Commit]], [[Playbook common - Quy ước viết]]; "Đo hiệu quả" đã thay bằng [[Playbook common - Tiến độ#Thử thật]]. — chờ duyệt
+- [ ] `01/Khởi tạo dự án.md` → [[Playbook common - Áp dụng vào dự án]], [[Công cụ AI - Thiết lập dự án cho AI]]. Không đưa lại `.me/` và khảo sát 7 bước: v2 đã chọn cách gọn hơn. — chờ duyệt
+- [ ] `01/Công cụ và hook của dự án.md` → [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]], [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]] — chờ duyệt
+- [ ] `02/Git và quy trình.md` → các file của [[Git]] — chờ duyệt
+- [ ] `02/Phát hành và quay lui.md` → [[Git - Tag, phiên bản và release]], [[Deploy - Quy trình triển khai]], [[Deploy - Kiểu triển khai và quay lui]] — chờ duyệt
+- [ ] `04/Lệnh kiểm tra và thời điểm chạy.md` → [[Review nền tảng]], [[Review mã nguồn - Lint và kiểu]] (nợ cũ), [[Review quy trình - Checklist và báo cáo#Có sẵn từ trước]] — chờ duyệt
+- [ ] `08/Mẫu - Mô tả pull request.md` → [[Git - Pull request]] — chờ duyệt
+- [ ] `03 Review code/` (11 file) → [[Review]] — chờ duyệt
+
+Bỏ (xoá cùng `Playbook/` ở bước 9):
+- [ ] `00 Nguồn gốc/` trừ Bản nháp 1 (`Kế hoạch triển khai`, `Ý tưởng, mong đợi và đắn đo`, `Đánh giá khả thi`, `Bản nháp 2 - Đề xuất bộ chuẩn`): lịch sử hình thành bộ cũ. Đã đọc các mục Còn mở, Đắn đo, Điều kiện để hiệu quả thật: không còn ý nào chưa xử lý. Skill `playbook` cũ ở `~/.claude/skills/` đã gỡ từ trước. — chờ duyệt
+- [ ] `Hộp đề xuất/` (2 file, rỗng) — chờ duyệt
+- [ ] `09/Ghi chú và cập nhật theo đợt.md` — chờ duyệt
+
+Chuyển:
+- [ ] `09/Thống kê công việc cho CV.md`, `08/Mẫu - Tổng hợp CV cuối dự án.md` → `Job/`; bỏ link `[[Ghi chú]]` vì sẽ gãy. Còn nhắc `.me/` ở 2 dòng, giữ nguyên vì đây là ghi chú cá nhân. — chờ duyệt
 
 Link từ ngoài `Playbook/`:
-- [ ] `README.md` dòng `Playbook/` → trỏ sang `Playbook v2/`
-- [ ] `Technical/Aggregates/Công cụ bổ trợ cho AI lập trình.md`: `[[Khởi tạo dự án]]` (dòng 6), `[[Công cụ và hook của dự án]]` (dòng 75) → link file v2 tương ứng
+- [ ] `README.md`: dòng `Playbook/` → `Playbook v2/`; cột "AI ở dự án được đọc?" của `Technical/`, `Testing/` từ "Chỉ file được mục lục liệt kê" → "Chỉ khi mình yêu cầu" vì mục lục cũ sẽ không còn. — chờ duyệt
+- [ ] `Technical/Aggregates/Công cụ bổ trợ cho AI lập trình.md`: dòng 6 → [[Công cụ AI - Thiết lập dự án cho AI]] (bỏ nhắc `.me/`); dòng 75 → [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]] — chờ duyệt
 
 ## Bước 2 — Quy trình một việc, áp dụng vào dự án
 
