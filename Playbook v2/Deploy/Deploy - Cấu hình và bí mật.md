@@ -46,7 +46,7 @@ Có khoá không có nghĩa là khoá còn dùng được: key bị thu hồi, A
   - SMTP: `swaks --server <host>:587 --tls --auth-user <u> --auth-password <p> --quit-after AUTH` (chỉ đăng nhập, không gửi mail).
   - API ngoài: gọi một endpoint chỉ đọc.
 - Sau deploy, smoke test gọi endpoint sức khoẻ có kiểm kết nối tới các dịch vụ ([[Deploy - Quy trình triển khai#3. Smoke test]]).
-- Ứng dụng kiểm cấu hình khi khởi động: thiếu / sai thì dừng với thông báo rõ, không chạy với giá trị rỗng. Cách viết thuộc phần Coding.
+- Ứng dụng kiểm cấu hình khi khởi động: thiếu / sai thì dừng với thông báo rõ, không chạy với giá trị rỗng. Cách viết: [[Coding - Chia lớp và phần dùng chung#Cấu hình]].
 
 ### Lambda
 

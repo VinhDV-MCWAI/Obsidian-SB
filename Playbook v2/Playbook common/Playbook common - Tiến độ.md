@@ -197,6 +197,8 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | Lệnh Lambda: `publish-version`, canary bằng `--routing-config`, xoá trọng số bằng `{}` | [[Deploy - Kiểu triển khai và quay lui#Lambda version và alias]] |
 | `compose.sandbox.yaml` dựng được (Moto, Mailpit; ghim phiên bản image) | [[Deploy - Môi trường và sandbox#compose.sandbox.yaml]] |
 | `tf-plan.sh` chạy với Terraform thật: lọc đúng hành động `delete` / tạo lại; `terraform_wrapper: false` | [[Deploy - Hạ tầng bằng Terraform#Script plan]] |
+| Cấu hình ngưỡng ESLint + `@typescript-eslint/naming-convention`, Ruff (`max-args`, `max-complexity`), PHPStan level 6 chạy được, không báo nhầm trên code hiện có | [[Coding - Quy ước viết code#Thiết lập]] |
+| `php artisan scramble:export`; tên plugin zod của `@hey-api/openapi-ts`; bước CI `git diff --exit-code` sau khi sinh | [[Coding - Dùng chung giữa FE và BE#Thiết lập]] |
 
 ## Đối chiếu Playbook cũ
 

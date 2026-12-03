@@ -8,7 +8,7 @@ cap_nhat: 2026-12-03
 
 **Tác dụng:** code đặt đúng chỗ, dùng lại thứ đã có, không trùng logic, không quá phức tạp, tên rõ nghĩa, comment có ích. Máy đo được ngưỡng (độ dài, độ phức tạp, khối code trùng, kiểu đặt tên). Phần còn lại là phán đoán của AI và người.
 
-**Dùng khi:** thêm / sửa code, script, cấu hình. Quy ước viết code chi tiết (cấu trúc thư mục, cách đặt tên, thứ tự import) thuộc phần Coding của Playbook v2 (viết sau) và quy ước của dự án.
+**Dùng khi:** thêm / sửa code, script, cấu hình. Quy ước viết code chi tiết (cách đặt tên, thứ tự import, ngưỡng): [[Coding - Quy ước viết code]]; chia lớp, phần dùng chung: [[Coding - Chia lớp và phần dùng chung]]; dự án có quy ước riêng thì theo dự án.
 
 ## Quy ước
 

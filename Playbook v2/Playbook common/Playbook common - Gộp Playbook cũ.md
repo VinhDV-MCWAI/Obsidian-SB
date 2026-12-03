@@ -25,66 +25,70 @@ Cách gộp mỗi file cũ:
 
 ## Bước 1 — Kiểm phần đã có, phần bỏ, link ngoài
 
-Kết quả 2026-12-04, chờ duyệt: đã đọc hết các file dưới và tìm từng ý chính trong v2 theo từ khoá. Không thiếu ý nào phải thêm.
+Kết quả 2026-12-04, đã duyệt: đã đọc hết các file dưới và tìm từng ý chính trong v2 theo từ khoá. Không thiếu ý nào phải thêm.
 
 Đã có (theo bảng đối chiếu cũ trong Tiến độ):
-- [ ] `Playbook.md` → [[Playbook common - Áp dụng vào dự án]]. Ý "không ghi thông tin công ty" đã có ở [[Playbook common - Quy ước viết#Quy tắc viết]]. — chờ duyệt
-- [ ] `Mục lục cho AI.md` → [[Playbook v2]]. Bỏ bảng "Kiến thức nền trong kho" (trỏ sang `Technical/`, `Testing/`): v2 tự đủ, không lấy ý từ hai thư mục đó. — chờ duyệt
-- [ ] `Duy trì Playbook.md` → [[Git - Commit]], [[Playbook common - Quy ước viết]]; "Đo hiệu quả" đã thay bằng [[Playbook common - Tiến độ#Thử thật]]. — chờ duyệt
-- [ ] `01/Khởi tạo dự án.md` → [[Playbook common - Áp dụng vào dự án]], [[Công cụ AI - Thiết lập dự án cho AI]]. Không đưa lại `.me/` và khảo sát 7 bước: v2 đã chọn cách gọn hơn. — chờ duyệt
-- [ ] `01/Công cụ và hook của dự án.md` → [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]], [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]] — chờ duyệt
-- [ ] `02/Git và quy trình.md` → các file của [[Git]] — chờ duyệt
-- [ ] `02/Phát hành và quay lui.md` → [[Git - Tag, phiên bản và release]], [[Deploy - Quy trình triển khai]], [[Deploy - Kiểu triển khai và quay lui]] — chờ duyệt
-- [ ] `04/Lệnh kiểm tra và thời điểm chạy.md` → [[Review nền tảng]], [[Review mã nguồn - Lint và kiểu]] (nợ cũ), [[Review quy trình - Checklist và báo cáo#Có sẵn từ trước]] — chờ duyệt
-- [ ] `08/Mẫu - Mô tả pull request.md` → [[Git - Pull request]] — chờ duyệt
-- [ ] `03 Review code/` (11 file) → [[Review]] — chờ duyệt
+- [x] `Playbook.md` → [[Playbook common - Áp dụng vào dự án]]. Ý "không ghi thông tin công ty" đã có ở [[Playbook common - Quy ước viết#Quy tắc viết]].
+- [x] `Mục lục cho AI.md` → [[Playbook v2]]. Bỏ bảng "Kiến thức nền trong kho" (trỏ sang `Technical/`, `Testing/`): v2 tự đủ, không lấy ý từ hai thư mục đó.
+- [x] `Duy trì Playbook.md` → [[Git - Commit]], [[Playbook common - Quy ước viết]]; "Đo hiệu quả" đã thay bằng [[Playbook common - Tiến độ#Thử thật]].
+- [x] `01/Khởi tạo dự án.md` → [[Playbook common - Áp dụng vào dự án]], [[Công cụ AI - Thiết lập dự án cho AI]]. Không đưa lại `.me/` và khảo sát 7 bước: v2 đã chọn cách gọn hơn.
+- [x] `01/Công cụ và hook của dự án.md` → [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]], [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]]
+- [x] `02/Git và quy trình.md` → các file của [[Git]]
+- [x] `02/Phát hành và quay lui.md` → [[Git - Tag, phiên bản và release]], [[Deploy - Quy trình triển khai]], [[Deploy - Kiểu triển khai và quay lui]]
+- [x] `04/Lệnh kiểm tra và thời điểm chạy.md` → [[Review nền tảng]], [[Review mã nguồn - Lint và kiểu]] (nợ cũ), [[Review quy trình - Checklist và báo cáo#Có sẵn từ trước]]
+- [x] `08/Mẫu - Mô tả pull request.md` → [[Git - Pull request]]
+- [x] `03 Review code/` (11 file) → [[Review]]
 
 Bỏ (xoá cùng `Playbook/` ở bước 10):
-- [ ] `00 Nguồn gốc/` trừ Bản nháp 1 (`Kế hoạch triển khai`, `Ý tưởng, mong đợi và đắn đo`, `Đánh giá khả thi`, `Bản nháp 2 - Đề xuất bộ chuẩn`): lịch sử hình thành bộ cũ. Đã đọc các mục Còn mở, Đắn đo, Điều kiện để hiệu quả thật: không còn ý nào chưa xử lý. Skill `playbook` cũ ở `~/.claude/skills/` đã gỡ từ trước. — chờ duyệt
-- [ ] `Hộp đề xuất/` (2 file, rỗng) — chờ duyệt
-- [ ] `09/Ghi chú và cập nhật theo đợt.md` — chờ duyệt
+- [x] `00 Nguồn gốc/` trừ Bản nháp 1 (`Kế hoạch triển khai`, `Ý tưởng, mong đợi và đắn đo`, `Đánh giá khả thi`, `Bản nháp 2 - Đề xuất bộ chuẩn`): lịch sử hình thành bộ cũ. Đã đọc các mục Còn mở, Đắn đo, Điều kiện để hiệu quả thật: không còn ý nào chưa xử lý. Skill `playbook` cũ ở `~/.claude/skills/` đã gỡ từ trước.
+- [x] `Hộp đề xuất/` (2 file, rỗng)
+- [x] `09/Ghi chú và cập nhật theo đợt.md`
 
 Chuyển:
-- [ ] `09/Thống kê công việc cho CV.md`, `08/Mẫu - Tổng hợp CV cuối dự án.md` → `Job/`; bỏ link `[[Ghi chú]]` vì sẽ gãy. Còn nhắc `.me/` ở 2 dòng, giữ nguyên vì đây là ghi chú cá nhân. — chờ duyệt
+- [x] `09/Thống kê công việc cho CV.md`, `08/Mẫu - Tổng hợp CV cuối dự án.md` → `Job/`; bỏ link `[[Ghi chú]]` vì sẽ gãy. Còn nhắc `.me/` ở 2 dòng, giữ nguyên vì đây là ghi chú cá nhân.
 
 Link từ ngoài `Playbook/`:
-- [ ] `README.md`: dòng `Playbook/` → `Playbook v2/`; cột "AI ở dự án được đọc?" của `Technical/`, `Testing/` từ "Chỉ file được mục lục liệt kê" → "Chỉ khi mình yêu cầu" vì mục lục cũ sẽ không còn. — chờ duyệt
-- [ ] `Technical/Aggregates/Công cụ bổ trợ cho AI lập trình.md`: dòng 6 → [[Công cụ AI - Thiết lập dự án cho AI]] (bỏ nhắc `.me/`); dòng 75 → [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]] — chờ duyệt
+- [x] `README.md`: dòng `Playbook/` → `Playbook v2/`; cột "AI ở dự án được đọc?" của `Technical/`, `Testing/` từ "Chỉ file được mục lục liệt kê" → "Chỉ khi mình yêu cầu" vì mục lục cũ sẽ không còn.
+- [x] `Technical/Aggregates/Công cụ bổ trợ cho AI lập trình.md`: dòng 6 → [[Công cụ AI - Thiết lập dự án cho AI]] (bỏ nhắc `.me/`); dòng 75 → [[Công cụ AI - Thiết lập dự án cho AI#Script kiểm lệch]]
 
 ## Bước 2 — Quy trình một việc, áp dụng vào dự án
 
-Kết quả 2026-12-04, chờ duyệt. Chỉ thêm ý chặn được một lỗi thật mà v2 chưa có. Không đưa lại cỡ việc, 12 bước, 3 cổng duyệt, mẫu kế hoạch, ký hiệu ✅ ➖ ⏭ ❌, `.me/`: v2 đã bỏ có chủ ý.
+Kết quả 2026-12-04, đã duyệt. Chỉ thêm ý chặn được một lỗi thật mà v2 chưa có. Không đưa lại cỡ việc, 12 bước, 3 cổng duyệt, mẫu kế hoạch, ký hiệu ✅ ➖ ⏭ ❌, `.me/`: v2 đã bỏ có chủ ý.
 
-- [ ] `02/Quy trình một việc.md`, `02/Nhận và làm rõ yêu cầu.md`, `08/Mẫu - Kế hoạch việc.md` → [[Công cụ AI - Quy tắc cho AI]]: plan ghi thêm cách hiểu yêu cầu, giả định, điều không làm, câu hỏi gom một lần kèm đề xuất; dòng mới "sửa ngoài plan thì dừng, báo"; "hỏi trước" thêm đổi cấu trúc DB / phân quyền / API đang có nơi gọi; bảng "Vì sao" thêm dòng tương ứng. — chờ duyệt
-- [ ] `02/Đối chiếu checklist và minh chứng.md`, `08/Mẫu - Minh chứng.md` → [[Công cụ AI - Quy tắc cho AI]] (mẫu báo cáo): thêm dòng *Đã dọn*. Phần còn lại (đạt từng yêu cầu, lệnh thật, chưa kiểm) đã có. — chờ duyệt
-- [ ] `04/Môi trường phát triển và dọn dẹp.md` → [[Công cụ AI - Quy tắc cho AI]]: dòng mới "dữ liệu, file, container tự tạo để thử thì xoá khi xong". Đã có sẵn ở nơi khác: `.env.example` ([[Git - Khởi tạo repo]]), kiểm cấu hình khi khởi động ([[Deploy - Cấu hình và bí mật]]), DB test riêng ([[Test - Dữ liệu test]]). Container dev, file lệnh chung → bước 5 (Coding). — chờ duyệt
-- [ ] `01/Bộ quy tắc và tài liệu tối thiểu.md` → [[Playbook common - Áp dụng vào dự án]] (tầng ưu tiên, dự án thắng). Không thêm. — chờ duyệt
-- [ ] `08/Mẫu - Quy tắc dự án.md`, `08/Mẫu - Bản đồ dự án.md` → [[Công cụ AI - Thiết lập dự án cho AI]]: `AGENTS.md` ghi thêm thành phần dùng chung đã có (để AI không viết lại), ngôn ngữ code / chữ người dùng thấy, vùng không được sửa; mẫu `AGENTS.md` có ví dụ tương ứng. — chờ duyệt
-- [ ] `04/Tài liệu dự án.md` → [[Git - Khởi tạo repo#File nền]]: thêm dòng `docs/` (cấu trúc gợi ý) và dòng `AGENTS.md`; bảng "code đổi thì tài liệu nào đổi" đã có ở [[Review danh mục - Tài liệu]]. — chờ duyệt
+- [x] `02/Quy trình một việc.md`, `02/Nhận và làm rõ yêu cầu.md`, `08/Mẫu - Kế hoạch việc.md` → [[Công cụ AI - Quy tắc cho AI]]: plan ghi thêm cách hiểu yêu cầu, giả định, điều không làm, câu hỏi gom một lần kèm đề xuất; dòng mới "sửa ngoài plan thì dừng, báo"; "hỏi trước" thêm đổi cấu trúc DB / phân quyền / API đang có nơi gọi; bảng "Vì sao" thêm dòng tương ứng.
+- [x] `02/Đối chiếu checklist và minh chứng.md`, `08/Mẫu - Minh chứng.md` → [[Công cụ AI - Quy tắc cho AI]] (mẫu báo cáo): thêm dòng *Đã dọn*. Phần còn lại (đạt từng yêu cầu, lệnh thật, chưa kiểm) đã có.
+- [x] `04/Môi trường phát triển và dọn dẹp.md` → [[Công cụ AI - Quy tắc cho AI]]: dòng mới "dữ liệu, file, container tự tạo để thử thì xoá khi xong". Đã có sẵn ở nơi khác: `.env.example` ([[Git - Khởi tạo repo]]), kiểm cấu hình khi khởi động ([[Deploy - Cấu hình và bí mật]]), DB test riêng ([[Test - Dữ liệu test]]). Container dev, file lệnh chung → bước 5 (Coding).
+- [x] `01/Bộ quy tắc và tài liệu tối thiểu.md` → [[Playbook common - Áp dụng vào dự án]] (tầng ưu tiên, dự án thắng). Không thêm.
+- [x] `08/Mẫu - Quy tắc dự án.md`, `08/Mẫu - Bản đồ dự án.md` → [[Công cụ AI - Thiết lập dự án cho AI]]: `AGENTS.md` ghi thêm thành phần dùng chung đã có (để AI không viết lại), ngôn ngữ code / chữ người dùng thấy, vùng không được sửa; mẫu `AGENTS.md` có ví dụ tương ứng.
+- [x] `04/Tài liệu dự án.md` → [[Git - Khởi tạo repo#File nền]]: thêm dòng `docs/` (cấu trúc gợi ý) và dòng `AGENTS.md`; bảng "code đổi thì tài liệu nào đổi" đã có ở [[Review danh mục - Tài liệu]].
 
 ## Bước 3 — Test, Review, Deploy, Vận hành
 
-Kết quả 2026-12-04, chờ duyệt. Phần Test, Review của v2 đã có gần hết; chỉ thêm bài học thực tế còn thiếu.
+Kết quả 2026-12-04, đã duyệt. Phần Test, Review của v2 đã có gần hết; chỉ thêm bài học thực tế còn thiếu.
 
-- [ ] `02/Kế hoạch test cho một việc.md`, `08/Mẫu - Kế hoạch test.md` → [[Test - Ca kiểm cho một việc]]: câu "bốn loại ca" thêm không tồn tại, bản ghi của người khác và mã API tương ứng (422, 404, 401, 403); Bẫy thêm "chỉ kiểm có kết quả, không kiểm thứ tự / đúng bản ghi" và "ngày thử ≤ 12". Phần xin xác nhận, mẫu kế hoạch đã có. — chờ duyệt
-- [ ] `04/Chiến lược kiểm thử.md` → [[Test - Chiến lược và mức kiểm thử]]: Bẫy thêm "cấu hình phải kiểm đúng cách production nạp". Mock quá nhiều, test không assert, DB test riêng, `E2E` đã có. — chờ duyệt
-- [ ] `04/Công cụ kiểm tra tự động.md` → [[Review áp dụng - Chọn kiểm tra cho dự án]], [[Review mã nguồn - Định dạng và chính tả]] (formatter và lint không chồng luật). Không thêm. — chờ duyệt
-- [ ] `04/Bảo mật cơ bản.md` → các file [[Review bảo mật]]. Không thêm. — chờ duyệt
-- [ ] `04/Hợp đồng API giữa các phần.md` → [[Review danh mục - Hợp đồng và tương thích]]: thêm dòng kiểm "giá trị chép tay giữa hai đầu có ghi nguồn + test so hai bên"; Bẫy thêm "đặc tả sinh từ code thiếu phản hồi lỗi / luật riêng" và "comment tự đồng bộ nhưng thật ra chép tay". Bảng mức 1–4 dùng chung kiểu / enum / validate → bước 5. — chờ duyệt
-- [ ] `04/Dữ liệu và DB.md` → [[Review dữ liệu]] đã có (ràng buộc ở DB, unique có điều kiện khi xoá mềm, giao dịch, N+1, EXPLAIN). Đặt tên, unique không phân biệt hoa thường, khoá ngoại mặc định `restrict`, tách migration dữ liệu → bước 5. — chờ duyệt
-- [ ] `04/Log và theo dõi.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm "log lỗi trùng ở hai tầng". Mức log, trường bắt buộc, đặt tên sự kiện → bước 5; truy vấn log cần làm được → [[Playbook common - Tiến độ#Vận hành]]. — chờ duyệt
-- [ ] `02/Vận hành và sự cố.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm bài học health check gọi route cũ làm sập cả trang. Cảnh báo, sao lưu, diễn tập, xử lý sự cố → [[Playbook common - Tiến độ#Vận hành]] (phần Vận hành đang tạm dừng). — chờ duyệt
+- [x] `02/Kế hoạch test cho một việc.md`, `08/Mẫu - Kế hoạch test.md` → [[Test - Ca kiểm cho một việc]]: câu "bốn loại ca" thêm không tồn tại, bản ghi của người khác và mã API tương ứng (422, 404, 401, 403); Bẫy thêm "chỉ kiểm có kết quả, không kiểm thứ tự / đúng bản ghi" và "ngày thử ≤ 12". Phần xin xác nhận, mẫu kế hoạch đã có.
+- [x] `04/Chiến lược kiểm thử.md` → [[Test - Chiến lược và mức kiểm thử]]: Bẫy thêm "cấu hình phải kiểm đúng cách production nạp". Mock quá nhiều, test không assert, DB test riêng, `E2E` đã có.
+- [x] `04/Công cụ kiểm tra tự động.md` → [[Review áp dụng - Chọn kiểm tra cho dự án]], [[Review mã nguồn - Định dạng và chính tả]] (formatter và lint không chồng luật). Không thêm.
+- [x] `04/Bảo mật cơ bản.md` → các file [[Review bảo mật]]. Không thêm.
+- [x] `04/Hợp đồng API giữa các phần.md` → [[Review danh mục - Hợp đồng và tương thích]]: thêm dòng kiểm "giá trị chép tay giữa hai đầu có ghi nguồn + test so hai bên"; Bẫy thêm "đặc tả sinh từ code thiếu phản hồi lỗi / luật riêng" và "comment tự đồng bộ nhưng thật ra chép tay". Bảng mức 1–4 dùng chung kiểu / enum / validate → bước 5.
+- [x] `04/Dữ liệu và DB.md` → [[Review dữ liệu]] đã có (ràng buộc ở DB, unique có điều kiện khi xoá mềm, giao dịch, N+1, EXPLAIN). Đặt tên, unique không phân biệt hoa thường, khoá ngoại mặc định `restrict`, tách migration dữ liệu → bước 5.
+- [x] `04/Log và theo dõi.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm "log lỗi trùng ở hai tầng". Mức log, trường bắt buộc, đặt tên sự kiện → bước 5; truy vấn log cần làm được → [[Playbook common - Tiến độ#Vận hành]].
+- [x] `02/Vận hành và sự cố.md` → [[Review danh mục - Tin cậy và vận hành]]: Bẫy thêm bài học health check gọi route cũ làm sập cả trang. Cảnh báo, sao lưu, diễn tập, xử lý sự cố → [[Playbook common - Tiến độ#Vận hành]] (phần Vận hành đang tạm dừng).
 
 ## Bước 4 — Kế hoạch phần Coding
 
-- [ ] Kế hoạch: [[Playbook common - Tiến độ#Phần coding]] (16 file, chia 5 bước 5–9 dưới đây). — chờ duyệt
+- [x] Kế hoạch: [[Playbook common - Tiến độ#Phần coding]] (16 file, chia 5 bước 5–9 dưới đây).
 
 ## Bước 5 — Coding: quy ước và phần dùng chung
 
-- [ ] `Coding.md` (bản đồ)
-- [ ] `Coding - Quy ước viết code` ← `04/Quy ước viết code.md`
-- [ ] `Coding - Chia lớp và phần dùng chung` ← `04/Thiết kế code và chia lớp.md`, `00/Bản nháp 1` mục 7–8
-- [ ] `Coding - Dùng chung giữa FE và BE` ← `04/Hằng số, enum, thông báo.md`, `04/Hợp đồng API giữa các phần.md` (bảng mức), `00/Bản nháp 1` mục 3–4
+Kết quả 2026-12-04, đã duyệt. ~3.600 từ (không tính code), ~60% nguồn cũ (~6.000 từ): phần dôi ra là *Tuỳ chọn áp dụng*, cấu hình mẫu, bảng thư viện mà bản cũ không có.
+
+- [x] `Coding.md` (bản đồ, mới có 3 dòng; thêm dòng khi viết file tiếp)
+- [x] `Coding - Quy ước viết code` ← `04/Quy ước viết code.md`, ý "Quy ước viết code" ở Tiến độ. Bỏ: mức PHẢI / NÊN, "tối thiểu mọi phiên", bảng chủ đề quy ước (đã có ở Quy tắc cho AI, Review). Thêm: ngưỡng mặc định (Review ghi "ngưỡng của dự án" mà chưa đâu định nghĩa), mức kiểm kiểu, cấu hình mẫu.
+- [x] `Coding - Chia lớp và phần dùng chung` ← `04/Thiết kế code và chia lớp.md`, `00/Bản nháp 1` mục 7–9, ý "Phần dùng chung", "Kiểm cấu hình khi khởi động", "Dùng thư viện có sẵn" ở Tiến độ. Bỏ bảng SOLID (AI vốn biết).
+- [x] `Coding - Dùng chung giữa FE và BE` ← `04/Hằng số, enum, thông báo.md`, `04/Hợp đồng API giữa các phần.md` (bảng mức), `00/Bản nháp 1` mục 3–4, ý "FE và BE cùng công nghệ" ở Tiến độ
+- [x] Link "viết sau" trong [[Review mã nguồn - Thiết kế, đặt tên và comment]], [[Deploy - Cấu hình và bí mật]] → trỏ tới file Coding mới
+- Chưa đưa sang: ý thích cũ "mọi thứ chạy trong container dev" (`04/Môi trường phát triển và dọn dẹp.md`). v2 chưa có chỗ; hỏi người dùng.
 
 ## Bước 6 — Coding: lỗi, DB, validate
 
