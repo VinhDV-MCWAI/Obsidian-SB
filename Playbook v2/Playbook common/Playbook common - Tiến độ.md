@@ -21,6 +21,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⏸ tạm dừng · ⬜ chưa làm.
 | [[Công cụ AI]] | ✅ 2026-12-04, đang thử thật | Rút gọn còn 2 file; [[#Thử thật]] |
 | Coding | ⏸ chờ thử thật | Ý ở [[#Coding]] |
 | Vận hành | ⏸ chờ thử thật | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Chưa có ý |
+| Gộp Playbook cũ | 🔄 lập checklist 2026-12-04 | [[Playbook common - Gộp Playbook cũ]] |
 
 ## Phần công cụ AI
 
@@ -147,16 +148,4 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 
 ## Đối chiếu Playbook cũ
 
-Nơi nhận ý của từng file cũ, để người dùng đối chiếu rồi dọn `Playbook/`. Ý chưa dùng của `Untitled.md` nằm ở [[#Phần tiếp theo]].
-
-| File cũ | Đưa vào |
-|---|---|
-| `Mục lục cho AI.md` | [[Playbook v2]] |
-| `Playbook.md` (Năm nguyên tắc, Ba lớp tài liệu), `Khởi tạo dự án.md` | [[Playbook common - Áp dụng vào dự án]] |
-| `Duy trì Playbook.md` | [[Git]], [[Git - Commit]], [[Playbook common - Quy ước viết#Lịch sử và commit kho]] |
-| `Git và quy trình.md`, `Mẫu - Mô tả pull request.md` | Các file của [[Git]] |
-| `Công cụ và hook của dự án.md` | [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]]; phần còn lại chờ [[#Phần công cụ AI]] |
-| `Lệnh kiểm tra và thời điểm chạy.md` | [[Review nền tảng]] |
-| `Review code - quy trình.md`, `Review - Chọn kiểm tra theo rủi ro.md`, `Review - Báo cáo phát hiện.md`, các file `Review - <mặt>.md` | [[Review]] |
-| `Phát hành và quay lui.md` | [[Git - Tag, phiên bản và release]], [[Deploy]] |
-| `Môi trường phát triển và dọn dẹp.md` (Cấu hình) | [[Deploy - Cấu hình và bí mật]] |
+Checklist từng file cũ và các bước gộp, xoá `Playbook/`: [[Playbook common - Gộp Playbook cũ]].

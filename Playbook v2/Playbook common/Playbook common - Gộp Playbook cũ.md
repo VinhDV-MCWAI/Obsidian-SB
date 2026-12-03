@@ -1,0 +1,123 @@
+---
+loai: tien-do
+cap_nhat: 2026-12-04
+---
+# Playbook common - Gộp Playbook cũ
+
+## Mô tả
+
+Checklist đưa mọi ý còn dùng được của `Playbook/` cũ (76 file, ~59 nghìn từ) vào Playbook v2, rồi xoá `Playbook/`. File này là tạm: làm xong bước 9 thì xoá cùng `Playbook/`. Lịch sử vẫn còn trong git.
+
+Cách gộp mỗi file cũ:
+- **Đã có**: v2 đã nhận ý. Chỉ đọc lướt bản cũ, ý nào còn thiếu thì thêm vào đúng file v2.
+- **Gộp**: v2 có file đúng chủ đề. Chỉ thêm ý còn thiếu, viết theo [[Playbook common - Quy ước viết]], không chép nguyên văn, không lặp ý đã có.
+- **Coding**: chưa có chỗ trong v2, đưa vào phần Coding mới (bước 4–8).
+- **Bỏ**: không đưa sang; lý do ghi ở dòng đó.
+
+Đánh `[x]` khi file cũ đã gộp xong và người dùng đã duyệt bước đó. Khi chưa duyệt, ghi "chờ duyệt" cuối dòng.
+
+## Quyết định đã chốt (2026-12-04)
+
+- [x] **Phần Coding đang ⏸ chờ thử thật** ([[Playbook common - Tiến độ#Thử thật]], từ 2026-12-05). Muốn xoá `Playbook/` thì phải viết phần Coding (bước 4–8, ~25 file cũ, ~20 nghìn từ). Đề xuất: làm bước 1–3 ngay vì chỉ gộp vào file có sẵn; bước 4–8 viết gọn (đích ≤ 40% số từ cũ), là quy ước tra cứu khi code, không thêm lời dặn cho AI.
+- [x] **Quy trình một việc**: v2 đã bỏ có chủ ý ngày 2026-12-04. Đề xuất: chỉ thêm vào [[Công cụ AI - Quy tắc cho AI]] ý nào chặn được lỗi thật mà file đó chưa có; còn lại bỏ.
+- [x] **File CV** (`Thống kê công việc cho CV`, `Mẫu - Tổng hợp CV cuối dự án`): không thuộc quy trình phát triển → chuyển sang `Job/`.
+- [x] **Ghi chú theo đợt + Hộp đề xuất**: v2 đã có bảng [[Playbook common - Tiến độ#Thử thật]] và [[Review quy trình - Thêm vấn đề mới]]. Đề xuất: bỏ (Hộp đề xuất đang rỗng).
+
+## Bước 1 — Kiểm phần đã có, phần bỏ, link ngoài
+
+Đã có (theo bảng đối chiếu cũ trong Tiến độ):
+- [ ] `Playbook.md` → [[Playbook common - Áp dụng vào dự án]]
+- [ ] `Mục lục cho AI.md` → [[Playbook v2]]
+- [ ] `Duy trì Playbook.md` → [[Git - Commit]], [[Playbook common - Quy ước viết#Lịch sử và commit kho]]
+- [ ] `01/Khởi tạo dự án.md` → [[Playbook common - Áp dụng vào dự án]]
+- [ ] `01/Công cụ và hook của dự án.md` → [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp]], [[Công cụ AI - Thiết lập dự án cho AI]] (kiểm lệch tài liệu)
+- [ ] `02/Git và quy trình.md` → các file của [[Git]]
+- [ ] `02/Phát hành và quay lui.md` → [[Git - Tag, phiên bản và release]], [[Deploy - Kiểu triển khai và quay lui]]
+- [ ] `04/Lệnh kiểm tra và thời điểm chạy.md` → [[Review nền tảng]]
+- [ ] `08/Mẫu - Mô tả pull request.md` → [[Git - Pull request]]
+- [ ] `03 Review code/` (11 file) → [[Review]]
+
+Bỏ:
+- [ ] `00 Nguồn gốc/` trừ Bản nháp 1 (`Kế hoạch triển khai`, `Ý tưởng, mong đợi và đắn đo`, `Đánh giá khả thi`, `Bản nháp 2 - Đề xuất bộ chuẩn`): lịch sử hình thành bộ cũ, ý đã thành cấu trúc v2. Đọc lướt mục "Còn mở", "Điều kiện để hiệu quả thật"; ý chưa xử lý thì chép một dòng vào [[Playbook common - Tiến độ#Phần tiếp theo]].
+- [ ] `Hộp đề xuất/` (2 file, rỗng) — theo quyết định ở trên
+- [ ] `09/Ghi chú và cập nhật theo đợt.md` — theo quyết định ở trên
+- [ ] `09/Thống kê công việc cho CV.md`, `08/Mẫu - Tổng hợp CV cuối dự án.md` — theo quyết định ở trên
+
+Link từ ngoài `Playbook/`:
+- [ ] `README.md` dòng `Playbook/` → trỏ sang `Playbook v2/`
+- [ ] `Technical/Aggregates/Công cụ bổ trợ cho AI lập trình.md`: `[[Khởi tạo dự án]]` (dòng 6), `[[Công cụ và hook của dự án]]` (dòng 75) → link file v2 tương ứng
+
+## Bước 2 — Quy trình một việc, áp dụng vào dự án
+
+- [ ] `02/Quy trình một việc.md` → [[Công cụ AI - Quy tắc cho AI]] (theo quyết định ở trên)
+- [ ] `02/Nhận và làm rõ yêu cầu.md` → [[Công cụ AI - Quy tắc cho AI]] (phần plan)
+- [ ] `08/Mẫu - Kế hoạch việc.md` → [[Công cụ AI - Quy tắc cho AI]] (phần plan)
+- [ ] `02/Đối chiếu checklist và minh chứng.md`, `08/Mẫu - Minh chứng.md` → [[Công cụ AI - Quy tắc cho AI]] (mẫu báo cáo)
+- [ ] `04/Môi trường phát triển và dọn dẹp.md` (Dọn dẹp, Không bao giờ khi chưa hỏi) → [[Công cụ AI - Quy tắc cho AI]]
+- [ ] `01/Bộ quy tắc và tài liệu tối thiểu.md` → [[Playbook common - Áp dụng vào dự án]]
+- [ ] `08/Mẫu - Quy tắc dự án.md` → [[Công cụ AI - Thiết lập dự án cho AI]] (`AGENTS.md`)
+- [ ] `08/Mẫu - Bản đồ dự án.md`, `04/Tài liệu dự án.md` → [[Review danh mục - Tài liệu]], [[Công cụ AI - Thiết lập dự án cho AI]]
+
+## Bước 3 — Test, Review, Deploy, Vận hành
+
+- [ ] `02/Kế hoạch test cho một việc.md`, `08/Mẫu - Kế hoạch test.md` → [[Test - Ca kiểm cho một việc]]
+- [ ] `04/Chiến lược kiểm thử.md` → [[Test - Chiến lược và mức kiểm thử]], [[Test - Dữ liệu test]]
+- [ ] `04/Công cụ kiểm tra tự động.md` → [[Review áp dụng - Chọn kiểm tra cho dự án]]
+- [ ] `04/Bảo mật cơ bản.md` → [[Review bảo mật]], [[Deploy - Cấu hình và bí mật]]
+- [ ] `04/Hợp đồng API giữa các phần.md` → [[Review danh mục - Hợp đồng và tương thích]]
+- [ ] `04/Dữ liệu và DB.md` → [[Review dữ liệu]]; đặt tên, ràng buộc → Coding
+- [ ] `04/Log và theo dõi.md` → [[Review danh mục - Tin cậy và vận hành]]; quy ước log → Coding
+- [ ] `02/Vận hành và sự cố.md` → sao lưu: [[Review dữ liệu - Toàn vẹn, xoá và sao lưu]]; sức khoẻ, cảnh báo, sự cố: chép ý vào [[Playbook common - Tiến độ#Phần tiếp theo]] mục Vận hành (đang chưa có ý)
+
+## Bước 4 — Kế hoạch phần Coding
+
+- [ ] Dàn ý thư mục `Coding/`: danh sách file, mỗi file nhận file cũ nào, gộp cả ý ở [[Playbook common - Tiến độ#Coding]]. Đợi duyệt rồi mới viết.
+
+## Bước 5 — Coding: nền
+
+- [ ] `04/Quy ước viết code.md`
+- [ ] `04/Thiết kế code và chia lớp.md`
+- [ ] `04/Hằng số, enum, thông báo.md`
+- [ ] `04/Giao dịch, lỗi và phản hồi API.md`
+- [ ] `00/Bản nháp 1 - Dùng chung giữa FE và BE.md`
+- [ ] `02/Thiết kế trước khi làm.md`
+- [ ] Phần còn lại của `04/Dữ liệu và DB.md`, `04/Log và theo dõi.md` (từ bước 3)
+
+## Bước 6 — Coding: validate
+
+- [ ] `05/Validate - quy tắc chung.md`
+- [ ] `05/Validate - Chữ.md`
+- [ ] `05/Validate - Email.md`
+- [ ] `05/Validate - Mật khẩu.md`
+- [ ] `05/Validate - Số và tiền.md`
+- [ ] `05/Validate - Ngày giờ.md`
+- [ ] `05/Validate - Điện thoại, URL, mã.md`
+- [ ] `05/Validate - Lựa chọn, ID, danh sách.md`
+- [ ] `05/Validate - Tham số danh sách.md`
+- [ ] `05/Validate - File và ảnh.md`
+
+## Bước 7 — Coding: giao diện
+
+- [ ] `06/Trạng thái, form và bảng.md`
+- [ ] `06/Thông báo và hiển thị lỗi.md`
+- [ ] `06/Dialog và hộp xác nhận.md`
+- [ ] `06/Bố cục, màu và truy cập dễ dàng.md` (đối chiếu [[Review giao diện - Truy cập được]] để không trùng)
+
+## Bước 8 — Coding: giải pháp thường gặp
+
+- [ ] `07/Đăng nhập và phiên.md` (đối chiếu [[Review bảo mật - Xác thực và phiên]])
+- [ ] `07/Phân quyền theo vai trò.md` (đối chiếu [[Review bảo mật - Phân quyền]])
+- [ ] `07/Upload file và kho file.md` (đối chiếu [[Review bảo mật - File và upload]])
+- [ ] `07/Thùng rác và xoá.md`
+- [ ] `07/Tìm kiếm.md`
+- [ ] `07/Nhật ký thay đổi.md`
+- [ ] `07/Việc nền và thông báo tức thì.md`
+- [ ] `07/Hiệu năng, cache và dịch vụ ngoài.md` (đối chiếu [[Review hiệu năng]])
+
+## Bước 9 — Dọn
+
+- [ ] Tìm trong `Playbook v2/` và cả kho mọi link còn trỏ tới tên file cũ; sửa hết
+- [ ] [[Playbook common - Tiến độ]]: Coding → ✅, bỏ ý Coding đã dùng ở "Phần tiếp theo", bỏ mục "Đối chiếu Playbook cũ"
+- [ ] Xoá `Playbook/`
+- [ ] Xoá file này và dòng của nó ở [[Playbook common]]
+- [ ] Commit
