@@ -18,39 +18,59 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm.
 | [[Review]] | ✅ 2026-12-03 | Viết lại thành sách: nền tảng, áp dụng, danh mục (14 nhóm), quy trình, thuật ngữ |
 | [[Deploy]] | ✅ 2026-12-03 | |
 | [[Test]] | ✅ 2026-12-04 | Chiến lược và mức, ca kiểm, dữ liệu test, giả lập dịch vụ ngoài, đầu-cuối, chạy ở máy và CI; thuật ngữ kiểm thử ở [[Playbook common - Thuật ngữ kiểm thử]] |
-| Công cụ AI | ⬜ | Ý ở [[#Công cụ AI]] |
+| Công cụ AI | 🔄 lên kế hoạch | [[#Phần công cụ AI]] |
 | Coding | ⬜ | Ý ở [[#Coding]] |
 | Vận hành | ⬜ | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Chưa có ý |
+
+## Phần công cụ AI
+
+🔄 Kế hoạch, chờ xác nhận.
+
+Phạm vi: **làm việc với công cụ AI viết code** (Claude Code là chính) trong một dự án: quy tắc AI phải theo, quy trình làm một việc, tài liệu dự án cho AI đọc, bảo mật khi dùng AI, lệnh / skill / hook của công cụ.
+
+Đã có ở nơi khác, ở đây chỉ link tới:
+- Mức quyền git, worktree cho phiên song song, chặn lệnh git nguy hiểm: [[Git - AI và git]].
+- AI review trên PR, dịch vụ AI nào được nhận code: [[Git - Review và duyệt]].
+- Quy trình mang Playbook vào dự án (bảng tuỳ chọn → xác nhận → làm → bản ghi): [[Playbook common - Áp dụng vào dự án]].
+- Khảo sát công nghệ, đề xuất extension: [[Review áp dụng - Chọn kiểm tra cho dự án]].
+- Skill `project-review`: [[Review áp dụng - Cấu hình review của dự án#Lệnh review cho công cụ AI]]. Sửa câu "phần Công cụ AI, viết sau" thành link.
+- Kế hoạch test, ca cần xác nhận trước khi chạy: [[Test - Ca kiểm cho một việc]].
+
+### Đề xuất cần xác nhận
+
+1. **Tên phần `Công cụ AI/`**, file `Công cụ AI - <chủ đề>.md`. Phần thường, khoảng 5 file, như [[Deploy]].
+2. **Claude Code là công cụ chính**, có cấu hình mẫu đầy đủ. Công cụ khác (GitHub Copilot, Cursor, Codex) chỉ có bảng tương ứng: file hướng dẫn tên gì, đặt ở đâu, lệnh / quy tắc khai báo thế nào.
+3. **File hướng dẫn trong repo: `AGENTS.md` là gốc** (nhiều công cụ cùng đọc); `CLAUDE.md` chỉ nạp `AGENTS.md` và thêm phần riêng của Claude Code. Một nội dung, không chép cho từng công cụ.
+4. **Quy tắc cá nhân của tôi** (tiếng Việt, có bằng chứng, hỏi khi chưa rõ…) đặt ở tầng người dùng (`~/.claude/CLAUDE.md`), không commit vào repo công ty. Quy ước của dự án đặt ở tầng dự án. Theo [[Playbook common - Áp dụng vào dự án#Tầng ưu tiên]].
+5. Không đọc `Công cụ và hook của dự án.md` của Playbook cũ; người dùng tự đối chiếu sau.
+
+### Các bước
+
+Mỗi bước 2–3 file, chờ xác nhận rồi mới làm bước sau. Research tài liệu chính thức của từng công cụ trước khi ghi cấu hình.
+
+| Bước | File | Phạm vi | Trạng thái |
+|---|---|---|---|
+| 1 | `Công cụ AI` (bản đồ) | Bảng link các file; thêm dòng vào [[Playbook v2]] | ⬜ |
+| 1 | `Công cụ AI - Quy tắc cho AI` | Kết luận có bằng chứng, không đoán, không bịa; hỏi khi chưa rõ; không đọc lướt; giải pháp đơn giản nhất; chỉ làm trong phạm vi việc / dự án; ngôn ngữ trả lời; báo cáo (đã làm, chưa làm, nghi vấn); việc phải hỏi trước. Đặt quy tắc ở tầng nào | ⬜ |
+| 1 | `Công cụ AI - Quy trình làm một việc` | Câu giao việc; plan bằng markdown (mẫu); đọc bản đồ lấy đúng tài liệu; xác nhận rồi làm; đánh dấu tiến độ, ghi vấn đề; cập nhật thành phần liên quan (tài liệu, test, hook, `.env.example`); tự review, dọn; báo cáo; ghi bài học để cập nhật tài liệu / Playbook. Mỗi việc một phiên, quản lý ngữ cảnh; chọn model theo việc | ⬜ |
+| 2 | `Công cụ AI - Tài liệu dự án cho AI` | `AGENTS.md` / `CLAUDE.md`: nội dung (bản đồ README + source tree, lệnh build / test / lint, quy ước, link tài liệu theo việc), giữ ngắn, các tầng (người dùng, dự án, local không commit). Thu thập dự án: AI khảo sát repo, soạn tài liệu, xung đột thì trình bày để xác nhận, cho giữ bản riêng không commit. Kiểm tài liệu lệch code | ⬜ |
+| 2 | `Công cụ AI - Bảo mật và dữ liệu` | Không cho AI đọc bí mật (`.env`, khoá); không dán bí mật / dữ liệu khách vào prompt; nội dung ngoài (web, issue, comment PR, MCP) có thể chứa lệnh lừa AI (prompt injection); chế độ tự chạy và sandbox; quyền tối thiểu cho MCP | ⬜ |
+| 3 | `Công cụ AI - Lệnh, skill và hook` | Claude Code: skill, hook (format sau khi sửa, chặn lệnh), quyền, MCP, subagent; bộ lệnh nên có của dự án (review đã có, plan, kế hoạch test, kiểm lệch tài liệu). Bảng tương ứng cho Copilot, Cursor, Codex, gồm định dạng lệnh review | ⬜ |
+| 4 | Rà soát | Link gãy; trùng với Git / Review / Test / Playbook common; sửa link "viết sau" | ⬜ |
+
+Ý đã có từ ghi chú cũ → nơi nhận:
+
+| Ý | File |
+|---|---|
+| Quy tắc cho AI (bằng chứng, không đọc lướt, tiếng Việt, đơn giản, báo cáo khách quan) | Quy tắc cho AI |
+| Cách làm một việc (plan → bản đồ → xác nhận → tiến độ → tự review, dọn); mỗi việc một phiên; cập nhật thành phần liên quan; ghi điều hay để cập nhật Playbook | Quy trình làm một việc |
+| Tài liệu dự án cho AI (README + source tree làm bản đồ, link theo việc); thu thập dự án, xung đột thì xác nhận, bản riêng không commit | Tài liệu dự án cho AI |
+| Lệnh review cho công cụ AI khác Claude Code | Lệnh, skill và hook |
+| Kiểm lệch tài liệu, lệnh / kỹ năng của dự án (nguồn cũ `Công cụ và hook của dự án.md`) | Tài liệu dự án cho AI; Lệnh, skill và hook |
 
 ## Phần tiếp theo
 
 Ý chờ lên kế hoạch, chép từ ghi chú `Untitled.md` ngày 2026-12-03 và từ các phần đã viết.
-
-### Công cụ AI
-
-Đã có: khảo sát dự án, đề xuất extension ([[Review áp dụng - Chọn kiểm tra cho dự án#Công nghệ, công cụ và extension]]); quy trình áp dụng có xác nhận ([[Playbook common - Áp dụng vào dự án]]); lệnh review ([[Review áp dụng - Cấu hình review của dự án#Lệnh review cho công cụ AI]]). [[Git - AI và git]] link sang khi có.
-
-- **Nguồn cũ cần đối chiếu**: `Công cụ và hook của dự án.md` (kiểm lệch tài liệu, lệnh / kỹ năng của dự án).
-- **Lệnh review cho công cụ AI khác Claude Code**: định dạng tương ứng.
-- **Tài liệu dự án cho AI**:
-  - README + source tree làm bản đồ, link tới tài liệu theo từng việc (nạp ngữ cảnh, code, review, test, commit, cập nhật tài liệu, deploy).
-  - AI theo link lấy vừa đủ, lập checklist, ghi kết quả, đánh dấu tiến độ, tổng hợp vấn đề.
-- **Thu thập dự án**: gom logic, thông tin dự án thành tài liệu / rule / hook riêng. Xung đột với cái đang có → trình bày thay đổi để xác nhận; cho chọn bỏ, hoặc giữ bản tuỳ chỉnh riêng không commit.
-- **Cách làm một việc**:
-  1. Tạo plan bằng markdown.
-  2. Đọc bản đồ, lấy đúng tài liệu và công cụ cần.
-  3. Xác nhận rồi mới làm.
-  4. Làm đến đâu đánh dấu tiến độ, ghi vấn đề và sửa đến đó.
-  5. Xong thì tự review và dọn.
-- Mỗi việc một phiên riêng, nạp đủ ngữ cảnh; chỉ làm trong phạm vi dự án đó.
-- Thay đổi gì thì cập nhật thành phần liên quan: tài liệu, hook, test.
-- Gặp điều hay → ghi lại để cập nhật Playbook.
-- **Quy tắc cho AI**:
-  - Kết luận có bằng chứng, không đoán; không hiểu thì hỏi.
-  - Không đọc lướt, không bịa.
-  - Nói đơn giản, trọng tâm, bằng tiếng Việt.
-  - Không làm phức tạp, chọn giải pháp đơn giản nhất.
-  - Báo cáo khách quan, đúng phạm vi, nêu nghi vấn và việc chưa làm.
 
 ### Coding
 
@@ -159,7 +179,7 @@ Nơi nhận ý của từng file cũ, để người dùng đối chiếu rồi 
 | `Playbook.md` (Năm nguyên tắc, Ba lớp tài liệu), `Khởi tạo dự án.md` | [[Playbook common - Áp dụng vào dự án]] |
 | `Duy trì Playbook.md` | [[Git]], [[Git - Commit]], [[Playbook common - Quy ước viết#Lịch sử và commit kho]] |
 | `Git và quy trình.md`, `Mẫu - Mô tả pull request.md` | Các file của [[Git]] |
-| `Công cụ và hook của dự án.md` | [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]]; phần còn lại chờ [[#Công cụ AI]] |
+| `Công cụ và hook của dự án.md` | [[Git - Hook local]], [[Review nền tảng - Lớp tích hợp#Quét editor]]; phần còn lại chờ [[#Phần công cụ AI]] |
 | `Lệnh kiểm tra và thời điểm chạy.md` | [[Review nền tảng]] |
 | `Review code - quy trình.md`, `Review - Chọn kiểm tra theo rủi ro.md`, `Review - Báo cáo phát hiện.md`, các file `Review - <mặt>.md` | [[Review]] |
 | `Phát hành và quay lui.md` | [[Git - Tag, phiên bản và release]], [[Deploy]] |
