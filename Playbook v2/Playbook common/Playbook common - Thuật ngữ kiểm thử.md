@@ -55,8 +55,11 @@ cap_nhat: 2026-12-04
 
 | Thuật ngữ | Nghĩa | Chi tiết ở |
 |---|---|---|
-| Fixture, factory | Dữ liệu hoặc hàm tạo dữ liệu dựng sẵn cho test | [[Review danh mục - Test]] |
-| Mock | Đối tượng giả thay phần ở ngoài (dịch vụ ngoài, thời gian) trong test | [[Review danh mục - Test#Test kiểm đúng]] |
+| Fake | Bản thay chạy được nhưng đơn giản, ví dụ mail lưu vào bộ nhớ thay vì gửi (`Mail::fake`) | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
+| Fixture, factory | Dữ liệu hoặc hàm tạo dữ liệu dựng sẵn cho test | [[Test - Dữ liệu test#Dữ liệu của mỗi test]] |
+| Máy chủ giả (mock server) | Tiến trình riêng trả phản hồi định sẵn thay dịch vụ thật, ví dụ WireMock, Moto | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
+| Mock | Đối tượng giả thay phần ở ngoài, ghi lại lời gọi để test kiểm | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
+| Test double | Tên chung cho mọi thứ thay thứ thật trong test: fake, stub, mock, máy chủ giả | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
 
 ### Đo chất lượng test
 

@@ -207,6 +207,8 @@
   },
   "active": "555e33d7f7756295",
   "lastOpenFiles": [
+    "Playbook v2/Test/Test - Giả lập dịch vụ ngoài.md",
+    "Playbook v2/Test/Test - Dữ liệu test.md",
     "Playbook v2/Playbook common/sedCfjtjm",
     "Playbook v2/Playbook common/Playbook common - Thuật ngữ kiểm thử.md",
     "Playbook v2/Test/Test - Ca kiểm cho một việc.md",
@@ -233,7 +235,6 @@
     "Playbook v2/Review/Review common/Review common - Thuật ngữ.md",
     "Playbook v2/Review/Review common/Review common.md",
     "Playbook v2/Review/Review áp dụng/Review áp dụng - Chọn kiểm tra cho dự án.md",
-    "Playbook v2/Review/Review áp dụng/Review áp dụng - Cấu hình review của dự án.md",
     "Playbook v2/sedM4ZYif",
     "Playbook v2/git",
     "Playbook v2",
@@ -242,7 +243,6 @@
     "Technical/Computer History",
     "Testing/Issues",
     "Testing/Concepts",
-    "Testing/Aggregates",
     "Untitled.canvas"
   ]
 }
