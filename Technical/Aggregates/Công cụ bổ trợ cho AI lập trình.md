@@ -45,13 +45,13 @@ Spec Kit và OpenSpec **chọn một**, không dùng cả hai.
 - **Làm gì:** ghi chú là tệp Markdown thường (mở được bằng Obsidian). Nó lập chỉ mục SQLite, tìm theo từ khoá + theo nghĩa, hiểu quan hệ `- [loại] nội dung` và `- quan hệ [[Ghi chú]]`. AI có thao tác tìm / đọc / ghi / sửa ghi chú, và gom ghi chú liên quan qua liên kết. AI chỉ tìm khi được dặn (quy tắc dự án) hoặc tự thấy cần; không phải trí nhớ tự động.
 - **Cài:** cần uv. `uv tool install basic-memory --prerelease=allow` (thiếu cờ này uv có thể cài bản cũ) → `claude mcp add basic-memory -- uvx --prerelease=allow basic-memory mcp` → `basic-memory project add "<tên>" <thư mục>`. Tuỳ chọn: `bm install claude-code` (tóm tắt đầu phiên, lưu trước khi nén ngữ cảnh). Khởi động lại công cụ AI sau khi cài.
 - **Bẫy:**
-  - **Phạm vi đọc:** chỉ trỏ vào thư mục được phép (ví dụ `Playbook/`), **không trỏ cả kho Obsidian**, nếu không AI tìm được cả ghi chú cá nhân.
+  - **Phạm vi đọc:** chỉ trỏ vào thư mục được phép (ví dụ `Playbook v2/`), **không trỏ cả kho Obsidian**, nếu không AI tìm được cả ghi chú cá nhân.
   - **Quyền ghi:** AI ghi thẳng được vào ghi chú → trái quy tắc "chỉ thêm một dòng vào Ghi chú.md". Dặn rõ trong quy tắc dự án: chỉ đọc.
   - **Tiếng Việt:** mô hình mặc định `bge-small-en-v1.5` là tiếng Anh → tìm theo nghĩa bằng tiếng Việt yếu. Đổi sang `paraphrase-multilingual-MiniLM-L12-v2` rồi `bm reindex --embeddings`; tài liệu không nêu tiếng Việt → phải thử vài câu hỏi thật.
   - **Kho trên ổ Windows, AI chạy trong WSL:** việc theo dõi tệp thay đổi qua ranh giới này có thể chậm hoặc không bắt được → sửa một ghi chú bằng Obsidian rồi tìm thử ngay sau khi cài.
   - Trùng chức năng với bộ nhớ có sẵn của công cụ AI và kỹ năng đọc tri thức cá nhân: kiểm cái đã có trước khi thêm.
 - **Giữ đúng hai lớp tài liệu** (tài liệu dự án dùng hằng ngày; tri thức cá nhân chỉ khi khởi tạo / mình yêu cầu / bảng tham khảo của dự án): Basic Memory **không tự phân biệt** hai lớp. Nó chỉ có "dự án" (mỗi cái một thư mục) và AI chọn dự án nào để tìm. Cấu hình nằm ở cấp máy (`~/.basic-memory/`), dùng chung cho mọi repo trên máy đó. Muốn đúng hai lớp:
-  1. Tạo **hai** dự án Basic Memory: một cho tài liệu của dự án đang làm (thư mục tài liệu trong repo hoặc `.me/`), một cho `Playbook/`. Không dự án nào trỏ cả kho.
+  1. Tạo **hai** dự án Basic Memory: một cho tài liệu của dự án đang làm (thư mục tài liệu trong repo hoặc `.me/`), một cho `Playbook v2/`. Không dự án nào trỏ cả kho.
   2. Đặt dự án tài liệu làm **mặc định**; khi đổi sang làm repo khác thì đổi mặc định theo.
   3. Ghi vào quy tắc dự án: chỉ tìm trong dự án tài liệu; dự án `Playbook` chỉ dùng khi mình yêu cầu hoặc theo bảng "Tham khảo tri thức cá nhân", và chỉ đọc. Ranh giới này do **quy tắc** giữ, công cụ không chặn hộ.
   4. Thử: hỏi một câu chỉ Playbook có câu trả lời → AI không được tìm sang Playbook nếu chưa được phép.
