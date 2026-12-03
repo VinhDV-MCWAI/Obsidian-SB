@@ -24,5 +24,6 @@ Tri thức cá nhân về quy trình phát triển phần mềm. Là bản mặc
 |---|---|
 | [[Git]] | Git và GitHub: cấu hình máy, repo, nhánh, commit, hook, PR, review, merge, CI, bảo mật, dependency, phát hành |
 | [[Review]] | Sách về kiểm tra một thay đổi: phân loại kiểm tra, mức tin cậy, lớp tích hợp (editor, hook, CI…), vòng đời không chạy trùng; chọn kiểm tra theo hồ sơ dự án, công cụ, cấu hình review của dự án; review trước commit / PR, review PR, checklist, báo cáo; thuật ngữ |
+| [[Test]] | Viết và chạy test: chọn mức test, lập ca kiểm cho một việc |
 | [[Deploy]] | Đưa bản đã qua CI lên môi trường: quy trình và khoá deploy, cấu hình và bí mật, kiểu triển khai và quay lui, Terraform, môi trường và sandbox |
 | [[Playbook common]] | Mang Playbook vào dự án; quy ước viết, sửa, refactor tài liệu Playbook; tiến độ viết Playbook |

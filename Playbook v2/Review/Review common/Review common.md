@@ -8,4 +8,4 @@ Tra cứu dùng chung cho cả sách Review.
 
 | File | Làm gì |
 |---|---|
-| [[Review common - Thuật ngữ]] | Tra nghĩa thuật ngữ kiểm tra, kiểm thử, bảo mật, dữ liệu, hiệu năng, giao diện, hạ tầng |
+| [[Review common - Thuật ngữ]] | Tra nghĩa thuật ngữ kiểm tra, quy trình review, bảo mật, dữ liệu, hiệu năng, giao diện, hạ tầng |

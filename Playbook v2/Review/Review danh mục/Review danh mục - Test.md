@@ -8,7 +8,7 @@ cap_nhat: 2026-12-03
 
 **Tác dụng:** test chạy qua là việc của máy. Nhóm này kiểm **test viết có đúng không**: có kiểm đúng hành vi đã đổi, có bắt được lỗi khi code sai, có chạy ổn định. Test tốt là thứ biến nhiều dòng "Cần người" ở các nhóm khác thành "Chắc chắn khi có test".
 
-**Dùng khi:** thay đổi hành vi; thêm / sửa test, factory, fixture, cấu hình test. Chiến lược và mức kiểm thử thuộc phần Test của Playbook v2 (viết sau). Thuật ngữ mức test: [[Review common - Thuật ngữ#Kiểm tra và kiểm thử]].
+**Dùng khi:** thay đổi hành vi; thêm / sửa test, factory, fixture, cấu hình test. Chọn mức test, lập ca kiểm: [[Test]]. Thuật ngữ: [[Playbook common - Thuật ngữ kiểm thử]].
 
 ## Quy ước
 

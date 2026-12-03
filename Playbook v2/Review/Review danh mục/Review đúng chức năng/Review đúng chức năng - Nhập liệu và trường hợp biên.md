@@ -13,7 +13,7 @@ cap_nhat: 2026-12-03
 ## Quy ước
 
 - Mỗi đầu vào có quy tắc rõ: bắt buộc / tuỳ chọn, kiểu, độ dài tối thiểu / tối đa, định dạng, danh sách giá trị cho phép. Server kiểm đủ; client kiểm để báo sớm.
-- Dùng **phân vùng tương đương** và **giá trị biên** (ISTQB) để chọn ca: một giá trị trong mỗi vùng hợp lệ / không hợp lệ, cộng giá trị ngay tại và hai bên mỗi biên.
+- Chọn ca bằng phân vùng tương đương và giá trị biên: [[Test - Ca kiểm cho một việc#Kỹ thuật chọn ca]].
 - Lưu nguyên văn người dùng nhập. Chuẩn hoá (cắt khoảng trắng, Unicode NFKC, chữ thường) dùng cho so sánh và tìm kiếm, không âm thầm đổi dữ liệu gốc.
 
 ## Checklist

@@ -10,4 +10,5 @@ Mang Playbook vào dự án; viết, sửa, refactor tài liệu Playbook.
 |---|---|
 | [[Playbook common - Áp dụng vào dự án]] | Mang Playbook vào dự án / máy / tài khoản: tầng ưu tiên, quy trình, bản ghi thiết lập |
 | [[Playbook common - Quy ước viết]] | Viết / sửa Playbook: cấu trúc, bản đồ, khung file, quy tắc |
+| [[Playbook common - Thuật ngữ kiểm thử]] | Tra nghĩa thuật ngữ kiểm thử: mức test, loại test, kỹ thuật chọn ca, độ phủ |
 | [[Playbook common - Tiến độ]] | Phần đã xong / sẽ làm, điểm cần kiểm khi áp dụng lần đầu, đối chiếu Playbook cũ |

@@ -1,12 +1,12 @@
 ---
 chu_de: review-common-thuat-ngu
-cap_nhat: 2026-12-03
+cap_nhat: 2026-12-04
 ---
 # Review common - Thuật ngữ
 
 ## Mô tả
 
-**Tác dụng:** bảng tra nghĩa các thuật ngữ dùng trong sách Review: kiểm tra, kiểm thử, bảo mật, dữ liệu, hiệu năng, giao diện, hạ tầng. Mỗi thuật ngữ một câu định nghĩa; nội dung chi tiết nằm ở chương tương ứng.
+**Tác dụng:** bảng tra nghĩa các thuật ngữ dùng trong sách Review: kiểm tra, quy trình review, bảo mật, dữ liệu, hiệu năng, giao diện, hạ tầng. Mỗi thuật ngữ một câu định nghĩa; nội dung chi tiết nằm ở chương tương ứng.
 
 **Dùng khi:** gặp từ chưa rõ khi đọc hoặc viết sách Review. Thuật ngữ git: [[Git common - Thuật ngữ]].
 
@@ -16,35 +16,21 @@ cap_nhat: 2026-12-03
 - Thuật ngữ mới gặp khi viết → thêm vào đúng nhóm bên dưới, giữ thứ tự chữ cái trong nhóm.
 - Cột *Chi tiết ở* link tới mục dùng thuật ngữ nhiều nhất hoặc giải thích kỹ nhất. Mục đó đổi tên / chuyển chỗ → sửa link ở đây.
 
-### Kiểm tra và kiểm thử
+### Kiểm tra
+
+Thuật ngữ kiểm thử (mức test, ca kiểm, mock, độ phủ…): [[Playbook common - Thuật ngữ kiểm thử]].
 
 | Thuật ngữ | Nghĩa | Chi tiết ở |
 |---|---|---|
 | Báo sai (false positive) | Công cụ báo lỗi ở chỗ không có lỗi | [[Review nền tảng - Phân loại kiểm tra#Mức tin cậy]] |
 | Bỏ sót (false negative) | Có lỗi nhưng công cụ không báo | [[Review nền tảng - Phân loại kiểm tra#Mức tin cậy]] |
 | Cổng chất lượng (quality gate) | Bộ điều kiện phải đạt thì mới cho qua, ví dụ không có cảnh báo mới mức cao | [[Review nền tảng - Lớp tích hợp#Các lớp]] |
-| Độ phủ (coverage) | Tỉ lệ dòng / nhánh code được test chạy tới; không cho biết test có kiểm đúng hay không | [[Review danh mục - Test#Test chạy và đủ]] |
-| Fixture, factory | Dữ liệu hoặc hàm tạo dữ liệu dựng sẵn cho test | [[Review danh mục - Test]] |
 | Format | Sắp lại khoảng trắng, xuống dòng, dấu câu của code theo một chuẩn; không đổi hành vi | [[Review mã nguồn - Định dạng và chính tả#Định dạng]] |
 | Kiểm sớm (shift left) | Đưa kiểm tra lên càng sớm càng tốt trong vòng đời, vì lỗi bắt sớm rẻ hơn | [[Review nền tảng - Vòng đời kiểm tra#Các bước]] |
-| Kiểm thử hồi quy (regression testing) | Kiểm lại phần không đổi để chắc thay đổi mới không làm hỏng nó | [[Review đúng chức năng - Yêu cầu và luồng#Luồng và nơi gọi]] |
-| Kiểm thử khám phá (exploratory testing) | Người vừa dùng thử vừa nghĩ ca mới dựa trên điều vừa thấy, không theo kịch bản viết sẵn | [[Review giao diện - Hiển thị và thao tác#Thao tác]] |
-| Kiểm thử xác nhận (confirmation testing) | Chạy lại ca từng fail sau khi sửa lỗi, để xác nhận lỗi đã hết | [[Review quy trình - Các bước review#Bước 5. Sửa]] |
-| Kiểm tra động (dynamic testing) | Kiểm bằng cách chạy phần mềm rồi xem kết quả | [[Review nền tảng - Phân loại kiểm tra#Cách kiểm]] |
-| Kiểm tra tĩnh (static testing) | Kiểm code hoặc tài liệu mà không chạy: phân tích tĩnh và review | [[Review nền tảng - Phân loại kiểm tra#Cách kiểm]] |
 | Lint | Phân tích tĩnh theo bộ luật: lỗi hay gặp, cách viết nguy hiểm, quy ước | [[Review mã nguồn - Lint và kiểu#Lint]] |
-| Mock | Đối tượng giả thay phần ở ngoài (dịch vụ ngoài, thời gian) trong test | [[Review danh mục - Test#Test kiểm đúng]] |
-| Mutation testing | Công cụ cố ý sửa nhỏ code (đổi `<` thành `<=`, bỏ một dòng) rồi chạy test; test vẫn qua nghĩa là test chưa kiểm tới chỗ đó | [[Review danh mục - Test#Test kiểm đúng]] |
 | Phân tích tĩnh (static analysis) | Công cụ đọc code mà không chạy để tìm lỗi, vi phạm luật, lỗ hổng | [[Review nền tảng - Phân loại kiểm tra#Cách kiểm]] |
 | SAST | Phân tích tĩnh tìm lỗ hổng bảo mật trong code, ví dụ CodeQL | [[Review bảo mật - Bí mật, cấu hình và thư viện]] |
 | SCA | Phân tích thành phần phần mềm: tìm thư viện có lỗ hổng hoặc giấy phép không hợp, ví dụ Dependabot | [[Review bảo mật - Bí mật, cấu hình và thư viện#Thư viện]] |
-| Smoke test | Vài kiểm tra nhanh xem phần chính có chạy không, thường làm ngay sau deploy | [[Review danh mục - Hạ tầng và triển khai#Build và sau deploy]] |
-| So ảnh chụp (visual regression test) | Test chụp màn hình rồi so với ảnh mẫu đã duyệt, báo khi giao diện đổi | [[Review giao diện - Hiển thị và thao tác#Hiển thị]] |
-| Snapshot test | Test so kết quả với bản đã lưu trước; dễ bị chấp nhận thay đổi mà không đọc | [[Review danh mục - Test#Test kiểm đúng]] |
-| Test chập chờn (flaky test) | Test lúc qua lúc fail với cùng code | [[Review danh mục - Test#Test ổn định]] |
-| Test đầu-cuối (E2E) | Test đi hết một luồng như người dùng thật, qua giao diện tới DB | [[Review danh mục - Test#Test chạy và đủ]] |
-| Test đơn vị (unit test) | Test một hàm / class tách riêng | [[Review danh mục - Test#Test chạy và đủ]] |
-| Test tích hợp (integration test) | Test nhiều phần chạy cùng nhau: code với DB, hai dịch vụ | [[Review danh mục - Test#Test chạy và đủ]] |
 | Type check | Kiểm kiểu dữ liệu khai báo có khớp cách dùng không, không chạy code | [[Review mã nguồn - Lint và kiểu#Kiểu]] |
 
 ### Quy trình review
@@ -63,7 +49,6 @@ cap_nhat: 2026-12-03
 | Phạm vi review | Các file thay đổi và nơi bị ảnh hưởng (nơi gọi, nơi dùng) | [[Review quy trình - Các bước review#Bước 1. Phạm vi]] |
 | Phiên mới (AI) | Phiên làm việc của công cụ AI không mang ngữ cảnh lúc viết code, để AI review không lặp lại cách hiểu của lúc viết | [[Review quy trình - Các bước review#Bước 4. Tầng AI]] |
 | Required check | Kiểm tra CI bắt buộc đạt thì mới merge được | [[Review nền tảng - Lớp tích hợp#Các lớp]] |
-| Tiêu chí chấp nhận | Điều kiện của yêu cầu mà thay đổi phải thoả, ghi trong ticket / tài liệu tính năng | [[Review đúng chức năng - Yêu cầu và luồng#So với yêu cầu và tài liệu]] |
 
 ### Bảo mật
 
@@ -111,7 +96,6 @@ cap_nhat: 2026-12-03
 | Peer dependency | Thư viện mà một thư viện khác cần dự án tự cài, với khoảng phiên bản nó hỗ trợ | [[Review danh mục - Hợp đồng và tương thích#Nâng thư viện]] |
 | Phá tương thích (breaking change) | Thay đổi làm bên đang dùng bản cũ bị lỗi hoặc đổi hành vi | [[Review danh mục - Hợp đồng và tương thích#Bên đang dùng bản cũ]] |
 | Semantic Versioning (semver) | Số phiên bản `MAJOR.MINOR.PATCH`: tăng MAJOR khi phá tương thích, MINOR khi thêm tính năng, PATCH khi sửa lỗi | [[Review danh mục - Hợp đồng và tương thích#Nâng thư viện]] |
-| Test hợp đồng (contract test) | Test kiểm hai bên vẫn khớp hợp đồng, thường do bên dùng định nghĩa (Pact) | [[Review danh mục - Hợp đồng và tương thích#Khớp hai đầu]] |
 | Tolerant reader | Bên nhận chỉ đọc trường mình cần và bỏ qua trường lạ, để bên gửi thêm trường không làm hỏng | [[Review danh mục - Hợp đồng và tương thích#Bên đang dùng bản cũ]] |
 
 ### Hiệu năng
