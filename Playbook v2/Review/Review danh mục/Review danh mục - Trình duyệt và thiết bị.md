@@ -1,6 +1,6 @@
 ---
 chu_de: review-danh-muc-trinh-duyet-thiet-bi
-cap_nhat: 2026-12-03
+cap_nhat: 2026-12-04
 ---
 # Review danh mục - Trình duyệt và thiết bị
 

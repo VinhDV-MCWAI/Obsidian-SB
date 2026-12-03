@@ -1,6 +1,6 @@
 ---
 loai: ban-do
-cap_nhat: 2026-12-03
+cap_nhat: 2026-12-04
 ---
 # Review common
 

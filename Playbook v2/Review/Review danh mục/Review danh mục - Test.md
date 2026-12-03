@@ -1,6 +1,6 @@
 ---
 chu_de: review-danh-muc-test
-cap_nhat: 2026-12-03
+cap_nhat: 2026-12-04
 ---
 # Review danh mục - Test
 
@@ -12,9 +12,8 @@ cap_nhat: 2026-12-03
 
 ## Quy ước
 
-- Thay đổi hành vi phải có test **chứng minh hành vi mới** và **chặn lỗi quay lại**.
-- Ca cần có test lấy từ các nhóm khác, nhất là [[Review đúng chức năng]]: dòng nào ghi "Chắc chắn khi có test" mà chưa có test thì liệt kê thành ca thiếu.
-- Độ phủ (coverage) chỉ là cảnh báo dòng chưa chạy tới, không chứng minh test kiểm đúng.
+- Mức test và nguyên tắc viết test: [[Test - Chiến lược và mức kiểm thử]]. Nhóm này chỉ soi test đã viết.
+- Ca cần có test lấy từ các nhóm khác, nhất là [[Review đúng chức năng]]: dòng nào ghi "Chắc chắn khi có test" mà chưa có test thì liệt kê thành ca thiếu. So với kế hoạch test của việc khi có ([[Test - Ca kiểm cho một việc]]).
 
 ## Checklist
 
@@ -54,15 +53,11 @@ Test hợp đồng giữa hai bên: [[Review danh mục - Hợp đồng và tư�
 ## Bẫy
 
 - Test viết cùng lúc với code bởi cùng một người / cùng một AI → test lặp lại cùng hiểu sai với code, vẫn qua.
-- Mock luôn thứ đang kiểm → test qua dù code sai.
-- Tăng `retries` để CI xanh → lỗi chập chờn thật (đồng thời, thứ tự) bị che.
 
 ## Công cụ
 
-- Chạy test: Vitest / Jest, pytest, PHPUnit / Pest, Playwright.
-- Độ phủ phần thay đổi: diff-cover, Codecov patch coverage.
-- Mutation testing: Stryker (JS / TS), Infection (PHP), mutmut (Python).
-- Lint test: eslint-plugin-jest, `@vitest/eslint-plugin`, eslint-plugin-playwright.
+- Chạy test, độ phủ, mutation testing: [[Test - Chiến lược và mức kiểm thử#Công cụ]].
+- Lint file test: eslint-plugin-jest, `@vitest/eslint-plugin`, eslint-plugin-playwright.
 
 ## Nguồn
 

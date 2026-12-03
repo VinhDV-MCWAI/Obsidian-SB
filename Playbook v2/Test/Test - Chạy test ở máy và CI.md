@@ -25,6 +25,8 @@ Hook, CI, lệnh review cùng gọi script của dự án ([[Review nền tảng
 
 ### Nơi chạy
 
+Theo các bước chung ở [[Review nền tảng - Vòng đời kiểm tra#Các bước]]; riêng cho test:
+
 | Nơi | Chạy | Mục tiêu |
 |---|---|---|
 | Lúc viết | Chế độ theo dõi (watch) hoặc file đang sửa | Vài giây |
@@ -58,11 +60,10 @@ Hook, CI, lệnh review cùng gọi script của dự án ([[Review nền tảng
 
 ## Tuỳ chọn áp dụng
 
-Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Ngưỡng độ phủ, mutation testing, trình duyệt: [[Test - Chiến lược và mức kiểm thử#Tuỳ chọn áp dụng]].
+Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Ngưỡng độ phủ, mutation testing: [[Test - Chiến lược và mức kiểm thử#Tuỳ chọn áp dụng]]. Trình duyệt: [[Test - Test đầu-cuối và trình duyệt#Tuỳ chọn áp dụng]]. Test ở `pre-push`: [[Git - Hook local#Tuỳ chọn áp dụng]].
 
 | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
 |---|---|---|---|
-| Test ở `pre-push` | `test:changed` | Công cụ không hỗ trợ và bộ test chậm → chỉ CI | Repo (lefthook) |
 | Thứ tự ngẫu nhiên trên CI | Bật, in seed | — | Repo, CI |
 | Song song trong một máy | Mặc định của công cụ; Laravel / pytest bật khi cả bộ quá 2 phút | — | Repo |
 | Chia nhiều máy (shard) | Không | Test đầu-cuối trên CI quá 10 phút → 2–4 máy | CI |

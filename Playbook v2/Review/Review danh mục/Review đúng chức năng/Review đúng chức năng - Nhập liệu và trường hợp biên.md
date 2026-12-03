@@ -1,6 +1,6 @@
 ---
 chu_de: review-dung-chuc-nang-nhap-lieu-truong-hop-bien
-cap_nhat: 2026-12-03
+cap_nhat: 2026-12-04
 ---
 # Review đúng chức năng - Nhập liệu và trường hợp biên
 

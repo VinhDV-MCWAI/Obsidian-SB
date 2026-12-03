@@ -1,6 +1,6 @@
 ---
 chu_de: git-hook-local
-cap_nhat: 2026-12-02
+cap_nhat: 2026-12-04
 ---
 # Git - Hook local
 

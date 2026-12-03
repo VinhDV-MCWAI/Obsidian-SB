@@ -68,7 +68,6 @@ Không ép một tỉ lệ cố định giữa các mức (kim tự tháp, testi
 | Mức test dự án dùng | Đơn vị + tích hợp; thêm đầu-cuối cho luồng chính khi có giao diện | Thư viện: chỉ đơn vị. API không có giao diện: không đầu-cuối trình duyệt | Bản ghi thiết lập |
 | Tỉ lệ giữa các mức | Không ép; chọn theo [[#Chọn mức theo việc của code]] | Nhóm muốn quy định cứng, ví dụ mỗi endpoint ít nhất một test tích hợp | Quy ước nhóm |
 | DB của test tích hợp | DB thật, cùng loại và phiên bản production | Không chạy được container → ghi rõ rủi ro. Không thay PostgreSQL / MySQL bằng SQLite | Repo |
-| Trình duyệt cho test đầu-cuối | Chromium | Người dùng có nhiều Safari / Firefox → thêm WebKit, Firefox | Repo |
 | So ảnh chụp giao diện | Không | Giao diện là sản phẩm chính, có design system | Repo |
 | Test hợp đồng | Không; đặc tả OpenAPI + sinh kiểu là đủ | Nhiều nhóm / dịch vụ phát hành độc lập → Pact | Repo |
 | Độ phủ phần thay đổi | Đo theo nhánh, mục tiêu 80%, chỉ cảnh báo | Nhóm muốn chặn → chỉ chặn ở thư mục quan trọng (tiền, quyền) | Repo, CI |

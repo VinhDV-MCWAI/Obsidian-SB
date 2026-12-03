@@ -17,66 +17,10 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm.
 | [[Git]] | ✅ 2026-12-02 | |
 | [[Review]] | ✅ 2026-12-03 | Viết lại thành sách: nền tảng, áp dụng, danh mục (14 nhóm), quy trình, thuật ngữ |
 | [[Deploy]] | ✅ 2026-12-03 | |
-| [[Test]] | 🔄 bước 3 xong, chờ duyệt | [[#Phần test]] |
+| [[Test]] | ✅ 2026-12-04 | Chiến lược và mức, ca kiểm, dữ liệu test, giả lập dịch vụ ngoài, đầu-cuối, chạy ở máy và CI; thuật ngữ kiểm thử ở [[Playbook common - Thuật ngữ kiểm thử]] |
 | Công cụ AI | ⬜ | Ý ở [[#Công cụ AI]] |
 | Coding | ⬜ | Ý ở [[#Coding]] |
 | Vận hành | ⬜ | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Chưa có ý |
-
-## Phần test
-
-🔄 Kế hoạch đã duyệt 2026-12-04. Bước 1 ✅ (commit `fb600c4`). Bước 2 ✅ (commit `9402947`). Bước 3 xong, chờ duyệt.
-
-Phạm vi: **viết và chạy test** — chọn mức test, lập ca kiểm cho một việc, dữ liệu test, giả lập dịch vụ ngoài, test đầu-cuối, chạy ở máy và CI.
-
-Đã có ở nơi khác, ở đây chỉ link tới:
-- Soi test viết đúng chưa: [[Review danh mục - Test]]. Bỏ câu "phần Test viết sau", link sang phần mới.
-- Ca cần kiểm theo từng mặt (biên, đồng thời, trình duyệt, dịch vụ ngoài lỗi…): các nhóm của [[Review danh mục]]. Phần Test nói **cách viết** test cho các ca đó, không chép lại danh sách.
-- Job `check` của CI, hook pre-push: [[Git - CI#Nội dung CI]], [[Git - Hook local]].
-- Smoke test sau deploy: [[Deploy - Quy trình triển khai#3. Smoke test]]. Sandbox Moto / Mailpit: [[Deploy - Môi trường và sandbox#Sandbox]].
-
-### Đã chốt
-
-1. **Phần thường, không làm sách**: khoảng 6 file nối tiếp, như [[Deploy]].
-2. **Thuật ngữ kiểm thử ở [[Playbook common - Thuật ngữ kiểm thử]]**, vì Test không được tham chiếu common của Review ([[Playbook common - Quy ước viết#Không trùng lặp và nội dung chung]]).
-3. **Không ép một mô hình tỉ lệ test** (kim tự tháp / testing trophy). Chọn mức theo việc của code: logic thuần → đơn vị; qua DB / API → tích hợp; luồng người dùng → đầu-cuối. Tỉ lệ để ở *Tuỳ chọn áp dụng*.
-4. **Test tích hợp dùng DB thật cùng loại với production** (service của CI / Testcontainers), không thay bằng SQLite trong bộ nhớ.
-5. **Độ phủ phần thay đổi chỉ cảnh báo**, không chặn merge. Ngưỡng là tuỳ chọn.
-6. Viết đủ cho JS / TS (Vitest, Playwright), PHP (PHPUnit / Pest), Python (pytest). Khác biệt hệ điều hành nếu có thì để trong file, chưa tạo `Test common/`.
-
-### Các bước
-
-Mỗi bước 2–3 file, chờ xác nhận rồi mới làm bước sau. Mỗi file research tài liệu chính thức trước khi ghi lệnh / cấu hình.
-
-| Bước | File | Phạm vi | Trạng thái |
-|---|---|---|---|
-| 1 | [[Test]] (bản đồ) | Bảng link các file; thêm dòng vào [[Playbook v2]] | ✅ chờ duyệt |
-| 1 | [[Playbook common - Thuật ngữ kiểm thử]] | Chuyển nhóm thuật ngữ từ Review common, thêm từ mới của phần Test; sửa link ở Review | ✅ chờ duyệt |
-| 1 | [[Test - Chiến lược và mức kiểm thử]] | Mức test (đơn vị, tích hợp, đầu-cuối, hợp đồng, smoke) và việc của từng mức; chọn mức theo thay đổi và hồ sơ dự án; test trước khi sửa lỗi; không test gì; độ phủ, mutation testing; tuỳ chọn tỉ lệ, ngưỡng | ✅ chờ duyệt |
-| 1 | [[Test - Ca kiểm cho một việc]] | Từ yêu cầu ra ca kiểm: phân vùng tương đương, giá trị biên, bảng quyết định, chuyển trạng thái; ca lỗi, không quyền; lấy ca từ [[Review danh mục]]; test tốn kém / có tác dụng phụ xin xác nhận; mẫu kế hoạch test | ✅ chờ duyệt |
-| 2 | [[Test - Dữ liệu test]] | Factory, fixture, seed riêng cho test; DB test (service CI, Testcontainers, rollback giao dịch / làm sạch); test độc lập, chạy song song; cố định thời gian, ngẫu nhiên | ✅ chờ duyệt |
-| 2 | [[Test - Giả lập dịch vụ ngoài]] | Mock / stub / fake / máy chủ giả: chọn khi nào; MSW, WireMock, Moto, Mailpit, Toxiproxy; giả lập lỗi, chậm, dữ liệu bất thường; webhook; không mock thứ đang kiểm | ✅ chờ duyệt |
-| 3 | [[Test - Test đầu-cuối và trình duyệt]] | Playwright: cấu trúc, locator, đăng nhập dùng lại, trace khi fail; ca trình duyệt (tải lại, đóng tab, back / forward, URL sâu, mất mạng, nhiều tab); nhiều trình duyệt; so ảnh chụp | ✅ chờ duyệt |
-| 3 | [[Test - Chạy test ở máy và CI]] | Script `test` / phần bị ảnh hưởng; chạy song song, chia shard, thứ tự ngẫu nhiên; báo cáo, độ phủ trên CI; test chập chờn (ghi nhận, cách ly, sửa) | ✅ chờ duyệt |
-| 4 | Rà soát | Link gãy; trùng với Review / Git / Deploy; sửa [[Review danh mục - Test]]; thêm phần vào [[Playbook v2]] | ⬜ |
-
-Ghi chú bước 1 (2026-12-04):
-- Chuyển 18 thuật ngữ từ [[Review common - Thuật ngữ]] (nhóm cũ "Kiểm tra và kiểm thử" đổi tên thành *Kiểm tra*, còn lint, type, SAST…). Thêm: mức test, ca kiểm, 5 kỹ thuật chọn ca, độ phủ phần thay đổi.
-- Bỏ trùng: định nghĩa phân vùng tương đương / giá trị biên ở [[Review đúng chức năng - Nhập liệu và trường hợp biên]] thay bằng link sang [[Test - Ca kiểm cho một việc#Kỹ thuật chọn ca]].
-- Việc để bước sau: thuật ngữ Mock, Fixture, Test chập chờn đang trỏ về Review → trỏ sang file Test ở bước 2, 3; [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] link sang file chạy test ở CI khi viết xong (bước 3, nơi đặt cấu hình độ phủ).
-
-Ghi chú bước 2 (2026-12-04):
-- Thuật ngữ: Mock, Fixture trỏ sang file Test; thêm Fake, Máy chủ giả, Test double.
-- Không viết lại ở Test: điều code phải làm với dịch vụ ngoài (timeout, thử lại, webhook) giữ ở [[Review danh mục - Tin cậy và vận hành#Dịch vụ ngoài]]; compose Moto / Mailpit giữ ở [[Deploy - Môi trường và sandbox#compose.sandbox.yaml]]; kiểm seed giữ ở [[Review dữ liệu - Migration và seeder#Seeder]].
-- Đã đối chiếu tài liệu: `Http::fake` / `preventStrayRequests` / `failedConnection` / `sequence`, Laravel `--parallel` (`_test_N`), Moto `mock_aws` + cổng 5000, Testcontainers Node, Vitest `setSystemTime`, MSW `setupServer` / `use` / `resetHandlers` / `HttpResponse.error`.
-
-Ghi chú bước 3 (2026-12-04):
-- Chuyển cấu hình projects của Playwright từ [[Review danh mục - Trình duyệt và thiết bị]] sang [[Test - Test đầu-cuối và trình duyệt#playwright.config.ts]]; Review chỉ còn browserslist + link.
-- Sửa nơi khác: [[Git - Hook local#2. lefthook.yml]] pre-push gọi `test:changed`; [[Git - CI#Nội dung CI]] thêm job `e2e`; [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] link sang cấu hình CI.
-- Thuật ngữ: thêm nhóm *Chạy test* (chia máy, thứ tự ngẫu nhiên, trace); So ảnh chụp, Test chập chờn trỏ sang file Test.
-- Quyết định trong file (chờ duyệt): CI chạy lại test fail 1 lần để phát hiện test chập chờn; test chập chờn → issue + `test.fixme`, sửa trong một sprint; PR chạy Chromium, hằng đêm đủ trình duyệt; diff-cover ghi vào tóm tắt job thay vì dịch vụ ngoài.
-- Đã đối chiếu tài liệu: cấu hình Playwright (`forbidOnly`, `retries`, `trace`, `webServer`, setup project + `storageState`, `--shard`, `merge-reports`, `toHaveScreenshot`, `--only-changed`), Vitest `--changed` / `related` / `--sequence.shuffle.files|tests` / `--sequence.seed` / coverage, pytest-randomly, pytest-testmon, diff-cover (đọc lcov), PHPUnit `--order-by=random`. Pest không có `--dirty` → không ghi.
-
-Ý đã có từ ghi chú cũ: chiến lược, mức kiểm thử → bước 1; ca giao diện (reload, đóng tab / trình duyệt, mạng chậm / mất, back / next, vào thẳng URL) → bước 3; giả lập lỗi bên thứ ba (AWS, mail, API: lỗi, chậm, trả dữ liệu bất thường) → bước 2.
 
 ## Phần tiếp theo
 

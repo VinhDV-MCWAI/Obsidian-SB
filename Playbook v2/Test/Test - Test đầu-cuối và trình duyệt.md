@@ -50,11 +50,11 @@ Một nhóm nhỏ test luồng chính gắn tag `@smoke`, chạy vào URL vừa 
 
 ## Tuỳ chọn áp dụng
 
-Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Có test đầu-cuối không, trình duyệt nào, so ảnh chụp: [[Test - Chiến lược và mức kiểm thử#Tuỳ chọn áp dụng]].
+Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Có test đầu-cuối không, so ảnh chụp: [[Test - Chiến lược và mức kiểm thử#Tuỳ chọn áp dụng]].
 
 | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
 |---|---|---|---|
-| Trình duyệt chạy mỗi PR | Chromium | Dự án hỗ trợ nhiều trình duyệt → PR chạy Chromium, lịch hằng đêm chạy đủ các project | CI |
+| Trình duyệt | Chromium, chạy mỗi PR | Người dùng có nhiều Safari / Firefox → thêm project Firefox, WebKit, điện thoại; PR vẫn chạy Chromium, lượt hằng đêm chạy đủ | Repo, CI |
 | Số lần chạy lại khi fail trên CI | 1 (để phát hiện test chập chờn, không để che lỗi) | — | Repo |
 | Lưu trace / video | Lần chạy lại đầu tiên (`on-first-retry`); ảnh chụp khi fail | Lỗi khó tái hiện → `retain-on-failure` | Repo |
 | Smoke sau deploy bằng Playwright | Có khi có giao diện | Chỉ có API → `smoke.sh` gọi endpoint là đủ | Repo, workflow deploy |

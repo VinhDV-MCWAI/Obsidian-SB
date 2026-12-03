@@ -1,6 +1,6 @@
 ---
 loai: ban-do
-cap_nhat: 2026-12-02
+cap_nhat: 2026-12-04
 ---
 # Playbook common
 
