@@ -106,6 +106,7 @@ Script và bước CI, trích:
 Mở rộng schema sinh ra cho form (mức 3):
 
 ```ts
+import { z } from 'zod';
 import { StoreUserRequestSchema } from '@/shared/generated/schemas';
 
 export const createUserForm = StoreUserRequestSchema

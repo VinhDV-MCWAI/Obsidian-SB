@@ -78,7 +78,7 @@ Dựng trước khi viết tính năng đầu tiên; mỗi thứ một nơi, m�
 - Khi khởi động, kiểm mọi biến bắt buộc bằng schema; thiếu / sai kiểu → dừng với thông báo nêu tên biến ([[Deploy - Cấu hình và bí mật]] nêu yêu cầu):
   - TS: schema zod cho `process.env`, parse một lần lúc khởi động, export đối tượng đã parse.
   - Python: `BaseSettings` của pydantic-settings.
-  - Laravel: chỉ gọi `env()` trong `config/*.php`; kiểm khoá bắt buộc trong `AppServiceProvider::boot()`.
+  - Laravel: chỉ gọi `env()` trong `config/*.php` (sau `php artisan config:cache`, `env()` ở chỗ khác trả `null`), nơi khác đọc qua `config()`; kiểm khoá bắt buộc trong `AppServiceProvider::boot()`.
 - Giá trị mặc định là giá trị an toàn (debug tắt, cookie `Secure`); môi trường dev mới nới.
 
 ### Dùng thư viện có sẵn

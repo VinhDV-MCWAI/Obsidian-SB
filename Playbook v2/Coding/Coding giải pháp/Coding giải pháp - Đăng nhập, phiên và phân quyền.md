@@ -77,7 +77,6 @@ Tên API theo tài liệu chính thức, **chưa chạy thử** trên dự án t
 - Chỉ ẩn nút ở giao diện, quên kiểm ở server → gọi thẳng API vẫn được.
 - Kiểm quyền theo API nhưng quên quyền theo dữ liệu → đổi id xem được bản ghi phòng ban khác; tìm kiếm / xuất file lộ dữ liệu không được xem.
 - Giao diện tự hẹn giờ làm mới token → nhiều tab tranh nhau, đăng xuất ngẫu nhiên.
-- Đọc khoá bí mật bằng `env()` ngoài `config/` → hỏng sau `config:cache` ([[Coding - Quy ước viết code#Bẫy]]).
 
 ## Nguồn
 

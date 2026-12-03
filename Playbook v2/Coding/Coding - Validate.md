@@ -46,7 +46,7 @@ cap_nhat: 2026-12-04
 | Chữ dài (mô tả, ghi chú) | Luôn có giới hạn tối đa, kể cả khi yêu cầu nói "không giới hạn"; giữ xuống dòng; hiển thị bằng escape |
 | HTML / Markdown từ trình soạn thảo | Lọc ở server theo **danh sách cho phép** bằng thư viện ([[#Thiết lập]]), không tự viết regex; chặn `javascript:`, `on*=`; giới hạn dung lượng, số ảnh; ảnh base64 đổi thành file |
 | Email | Cú pháp bằng hàm có sẵn; tối đa 254 ký tự; trùng không phân biệt hoa thường; khi sửa bỏ qua chính bản ghi; kiểm MX là luật riêng, thông báo riêng ([[#Kiểm địa chỉ ngoài]]) |
-| Mật khẩu | Tối thiểu 8, tối đa 64; nhận mọi ký tự kể cả Unicode; chặn mật khẩu phổ biến / đã lộ thay cho luật "phải có chữ hoa, số, ký tự đặc biệt"; không chứa email; cho dán. Băm, phiên, đặt lại: [[Coding giải pháp - Đăng nhập, phiên và phân quyền]] |
+| Mật khẩu | Tối thiểu 15 khi mật khẩu là lớp xác thực duy nhất, 8 khi có lớp thứ hai (NIST); tối đa 64; nhận mọi ký tự kể cả Unicode; chặn mật khẩu phổ biến / đã lộ thay cho luật "phải có chữ hoa, số, ký tự đặc biệt"; không chứa email; cho dán. Băm, phiên, đặt lại: [[Coding giải pháp - Đăng nhập, phiên và phân quyền]] |
 | Số | Nguyên hay thập phân; min / max nghiệp vụ **và** giới hạn kiểu DB; âm, 0 có hợp lệ không; số chữ số thập phân; chặn `NaN`, `Infinity`, `1e308`; server nhận số thuần, không dấu phân cách |
 | Tiền | Như số; tính lại ở server, không tin số giao diện gửi; làm tròn ở bước nào ghi rõ |
 | Ngày giờ | Nhận đúng một dạng ISO 8601; parse chặt (chặn `2025-02-30`); giới hạn xa quá khứ / tương lai; khoảng: bắt đầu ≤ kết thúc, độ dài tối đa; "hôm nay" so theo giờ server và ghi rõ múi giờ của ai |
@@ -89,7 +89,7 @@ Khi nghiệp vụ cần địa chỉ **dùng được**, không chỉ đúng đ�
 | Chuẩn hoá Unicode | NFC | Có dữ liệu tiếng Nhật / full-width → NFKC cho mã, số, email, điện thoại | Luật validate dùng chung |
 | Email chữ thường | Cả chuỗi | Hệ thống cần giữ phần trước `@` nguyên văn → chỉ tên miền | Luật validate, unique index |
 | Kiểm MX | Bật ở production, tắt ở test | Form nội bộ, nhập hàng loạt → tắt | Cấu hình |
-| Mật khẩu | Tối thiểu 8, tối đa 64, chặn mật khẩu đã lộ | Không có lớp xác thực thứ hai và tài khoản quyền cao → tối thiểu 15 (NIST) | Hằng số |
+| Mật khẩu | Tối thiểu 15 khi mật khẩu là lớp xác thực duy nhất, 8 khi có lớp thứ hai (NIST SP 800-63B-4); tối đa 64; chặn mật khẩu đã lộ | Nhóm chấp nhận lệch NIST vì trải nghiệm → 8 cho mọi tài khoản, ghi lý do | Hằng số |
 | `page` sai | Về 1 | Nhóm muốn báo lỗi rõ → 422 | Luật tham số danh sách |
 | `per_page` tối đa | 100 | Xuất dữ liệu → dùng việc nền, không nới giới hạn | Hằng số |
 | Đếm độ dài | Theo điểm mã Unicode (code point) | Cần khớp đúng số ký tự người thấy (emoji ghép) → theo grapheme | Luật validate FE + BE |
@@ -102,7 +102,7 @@ Thư viện cho luật hay dùng; tên API theo tài liệu chính thức, **ch�
 |---|---|---|---|
 | Khung validate | Form Request, `Validator` | pydantic; serializer DRF | zod |
 | Email + MX | `email:rfc,dns` | `email-validator` (`check_deliverability`) | `z.email()` (zod 4); MX kiểm ở server bằng `dns.promises.resolveMx` |
-| Mật khẩu đã lộ | `Password::min(8)->uncompromised()` | `CommonPasswordValidator` (Django) | Gọi API k-anonymity của Have I Been Pwned |
+| Mật khẩu đã lộ | `Password::min(15)->uncompromised()` | `CommonPasswordValidator` (Django) | Gọi API k-anonymity của Have I Been Pwned |
 | Chuẩn hoá Unicode | `Normalizer::normalize($s, Normalizer::FORM_C)` (ext `intl`) | `unicodedata.normalize('NFC', s)` | `s.normalize('NFC')` |
 | Số điện thoại | giggsey/libphonenumber-for-php | phonenumbers | libphonenumber-js |
 | Lọc HTML | symfony/html-sanitizer, HTML Purifier | nh3 | DOMPurify |
@@ -115,6 +115,7 @@ Thư viện cho luật hay dùng; tên API theo tài liệu chính thức, **ch�
 - Ô số của trình duyệt vẫn cho gõ `e`, `-`, `+`; số > 2^53 mất chính xác khi qua JSON → id / số lớn gửi dạng chuỗi.
 - Báo "email đã tồn tại" / "mật khẩu sai" vs "email không tồn tại" ở trang công khai → lộ ai có tài khoản. Dùng câu chung.
 - Gộp kiểm cú pháp và kiểm MX một thông báo → người dùng không biết là gõ sai tên miền.
+- bcrypt chỉ dùng 72 byte đầu: 64 ký tự có dấu / emoji có thể vượt 72 byte → phần sau bị bỏ qua. Băm bằng argon2id, hoặc giới hạn mật khẩu theo byte.
 
 ## Nguồn
 

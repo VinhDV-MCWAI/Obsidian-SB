@@ -180,7 +180,7 @@ Playbook được mang vào từng dự án / máy / tài khoản theo quy trìn
 
 ### Lịch sử và commit kho
 
-Kho Obsidian là repo git → xem một file đã đổi thế nào: `git log --follow -p -- "Playbook v2/<thư mục>/<file>.md"`. Không giữ bản cũ song song trong kho (Playbook cũ là ngoại lệ tạm thời, giữ để đối chiếu rồi dọn).
+Kho Obsidian là repo git → xem một file đã đổi thế nào: `git log --follow -p -- "Playbook v2/<thư mục>/<file>.md"`. Không giữ bản cũ song song trong kho.
 
 ```
 docs(playbook-v2): <tóm tắt thay đổi>

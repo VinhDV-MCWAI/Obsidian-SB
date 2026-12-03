@@ -73,7 +73,7 @@ Xin link → Gửi file thẳng vào kho → Báo xong → Server kiểm → Qu�
 ## Thiết lập
 
 S3 và tương thích (MinIO, R2):
-- File nhỏ: link ký **POST** có điều kiện `content-length-range` → kho tự chặn file vượt cỡ. Link ký PUT không giới hạn được dung lượng nếu không ký kèm `Content-Length`.
+- File nhỏ: link ký **POST** có điều kiện `content-length-range` → kho tự chặn file vượt cỡ (S3, MinIO). R2 không có link ký POST → dùng link ký PUT có ký kèm `Content-Length`. Link ký PUT không ký `Content-Length` thì không giới hạn được dung lượng; lúc báo xong vẫn kiểm dung lượng thật.
 - File lớn: `CreateMultipartUpload` → ký link `UploadPart` cho từng phần → `CompleteMultipartUpload`; huỷ bằng `AbortMultipartUpload`.
 - Luật vòng đời dọn upload treo:
 

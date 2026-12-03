@@ -72,11 +72,8 @@ Tên API theo tài liệu chính thức, **chưa chạy thử** trên dự án t
 
 ## Bẫy
 
-- Cache thông tin quyền lâu → người bị khoá vẫn dùng được trong thời gian cache.
 - Xoá cache trước khi commit → request khác đọc DB cũ và ghi lại cache cũ.
 - Quên xoá cache khi bảng con / bảng trung gian đổi → dữ liệu cũ hiện mãi tới hết hạn.
-- Thử lại mọi lỗi kể cả 4xx → nhân lỗi, bị dịch vụ ngoài chặn.
-- Gọi dịch vụ ngoài trong giao dịch DB → giữ khoá DB trong lúc chờ mạng.
 - Kiểm phiên bản bằng `updated_at` độ chính xác giây → hai lần sửa trong cùng giây không phát hiện được; dùng cột `version` số nguyên.
 
 ## Nguồn

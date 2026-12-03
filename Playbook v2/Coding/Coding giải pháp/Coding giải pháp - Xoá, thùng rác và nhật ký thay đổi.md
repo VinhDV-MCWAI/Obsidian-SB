@@ -41,6 +41,7 @@ Kho bật lưu phiên bản: xoá chỉ đặt dấu đã xoá, khôi phục là
 
 - **Một bảng chung**: loại bản ghi, mã bản ghi, việc, giá trị cũ, giá trị mới, người làm, IP, thời điểm, nguồn.
 - Ghi tự động ở tầng dữ liệu (sự kiện thêm / sửa / xoá của model), không gọi tay từng chỗ. Thay đổi bằng truy vấn hàng loạt không qua model thì ghi tay.
+- Đăng nhập sai, thao tác lỗi cần giữ nhật ký: ghi ngoài giao dịch của request ([[Coding - Lỗi, log và phản hồi API#Giao dịch]]).
 - **Chỉ đọc**: không API nào sửa / xoá dòng nhật ký.
 
 | Việc | Ghi |
@@ -72,7 +73,6 @@ Hiển thị: màn hình nhật ký (mới nhất trước, lọc theo loại / 
 ## Bẫy
 
 - Truy vấn quên lọc bản ghi đã xoá ở một chỗ (tìm kiếm, xuất file, truy vấn viết tay) → dữ liệu "đã xoá" vẫn lộ.
-- Ghi nhật ký trong cùng giao dịch với thao tác lỗi → rollback mất nhật ký, nhất là đăng nhập sai ([[Coding - Lỗi, log và phản hồi API#Giao dịch]]).
 - Cập nhật hàng loạt bằng một câu `UPDATE` không qua model → không có dòng nhật ký nào.
 - Bảng nhật ký lớn nhanh mà thiếu index (loại, mã bản ghi, thời điểm) → màn hình lịch sử chậm.
 - Bỏ một tính năng: dòng nhật ký cũ vẫn còn → giao diện phải hiển thị được loại dữ liệu không còn tồn tại.

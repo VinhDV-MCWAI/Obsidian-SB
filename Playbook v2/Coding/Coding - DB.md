@@ -98,10 +98,7 @@ Cú pháp MySQL ở trên **chưa chạy thử**.
 ## Bẫy
 
 - Kiểm độ dài cột theo byte (`VARCHAR` của một số DB cũ) trong khi validate theo ký tự → chữ có dấu bị cắt.
-- Thêm cột `NOT NULL` không có mặc định vào bảng có dữ liệu → migration lỗi ở production, chạy được ở dev trống.
-- Thêm unique khi dữ liệu đang có đã trùng → migration lỗi; dọn dữ liệu trước.
-- Tạo index trên bảng lớn khoá ghi → dùng `CREATE INDEX CONCURRENTLY` (PostgreSQL) / `ALGORITHM=INPLACE, LOCK=NONE` (MySQL).
-- Rollback một migration xoá luôn cột vừa có dữ liệu thật.
+- Thêm cột bắt buộc, ràng buộc mới, index trên bảng lớn, quay lui làm mất dữ liệu: [[Review dữ liệu - Migration và seeder#An toàn với dữ liệu thật]].
 - Lọc "đến ngày 26" bằng `<= '2026-10-26'` trên cột có giờ → mất dữ liệu cả ngày 26. Dùng `< '2026-10-27'`.
 
 ## Nguồn

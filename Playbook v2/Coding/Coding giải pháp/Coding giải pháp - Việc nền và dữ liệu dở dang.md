@@ -83,9 +83,6 @@ Tên API theo tài liệu chính thức, **chưa chạy thử** trên dự án t
 ## Bẫy
 
 - Sửa code việc nền mà không khởi động lại worker → worker chạy code cũ trong bộ nhớ.
-- Thời hạn chạy của việc ≥ thời gian hàng đợi giữ việc → việc bị giao lại cho worker khác khi đang chạy, chạy hai lần.
-- Việc đẩy trong giao dịch, chạy trước commit → đọc dữ liệu chưa có.
-- Thử lại mọi lỗi kể cả dữ liệu sai → lặp vô ích, lấp hàng đợi.
 - Chỉ xử lý "đóng tab" ở giao diện (`beforeunload`) → tắt máy, mất mạng vẫn để lại dữ liệu dở; phải có việc dọn phía server.
 
 ## Nguồn

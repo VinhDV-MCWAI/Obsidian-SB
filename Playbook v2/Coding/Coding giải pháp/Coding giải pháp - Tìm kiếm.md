@@ -42,7 +42,6 @@ cap_nhat: 2026-12-04
 - Tự tìm sau khi ngừng gõ ~0,35 s; gõ tiếp → **huỷ lần tìm cũ**, chỉ hiện kết quả mới nhất. `Enter` → trang kết quả; `Esc` / bấm ra ngoài → đóng.
 - Gợi ý dưới ô và trang kết quả dùng **cùng một nguồn**.
 - Từ khoá giữ trên URL. Tô đậm từ khớp bằng cùng cách chuẩn hoá như server.
-- Bộ gõ tiếng Nhật / Telex: không tìm khi đang ghép chữ (`isComposing`).
 
 ## Tuỳ chọn áp dụng
 

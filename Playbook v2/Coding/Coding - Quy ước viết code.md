@@ -76,6 +76,7 @@ rules: {
   complexity: ['warn', 10],
   '@typescript-eslint/naming-convention': ['error',
     { selector: 'variableLike', format: ['camelCase'] },
+    { selector: 'variable', modifiers: ['destructured'], format: null }, // trường lấy từ API (created_at)
     { selector: 'variable', modifiers: ['const', 'global'], format: ['camelCase', 'UPPER_CASE'] },
     { selector: 'function', format: ['camelCase', 'PascalCase'] }, // component React
     { selector: 'typeLike', format: ['PascalCase'] },
@@ -113,8 +114,7 @@ Cấu hình trên **chưa chạy thử** trên dự án thật; đối chiếu t
 ## Bẫy
 
 - Viết cả trăm quy tắc ngày đầu → không ai đọc, không máy nào kiểm. Bắt đầu với ít luật ảnh hưởng tới đúng, bảo mật, bảo trì; thêm khi thực tế cần.
-- Laravel: gọi `env()` ngoài file `config/` → sau `php artisan config:cache` trả `null`. Chỉ đọc cấu hình qua `config()` ([[Coding - Chia lớp và phần dùng chung#Cấu hình]]).
-- `naming-convention` với `selector: 'default'` chặn cả tên thuộc tính lấy từ API (`created_at`) → chỉ áp cho biến / hàm / kiểu của mình như cấu hình ở trên.
+- `naming-convention` với `selector: 'default'` chặn cả tên thuộc tính lấy từ API (`created_at`) → chỉ áp cho biến / hàm / kiểu của mình, bỏ qua biến lấy ra bằng destructuring như cấu hình ở trên.
 
 ## Nguồn
 

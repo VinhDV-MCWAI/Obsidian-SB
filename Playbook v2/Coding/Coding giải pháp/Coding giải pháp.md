@@ -4,7 +4,7 @@ cap_nhat: 2026-12-04
 ---
 # Coding giải pháp
 
-Cách làm cho tính năng hay gặp ở nhiều dự án: luồng, trạng thái, giới hạn, bẫy đã gặp. Chuẩn chung khi viết code ở [[Coding]].
+Cách làm cho tính năng hay gặp ở nhiều dự án: luồng, trạng thái, giới hạn, bẫy đã gặp.
 
 | File | Làm gì |
 |---|---|

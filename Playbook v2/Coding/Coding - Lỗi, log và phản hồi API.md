@@ -42,6 +42,8 @@ Một lớp dùng chung bọc mọi phản hồi, kể cả lỗi framework tự
 | `error.fields` | **Luôn** là object → mảng `{code, message, params}`; không lúc chuỗi lúc mảng |
 | `error.trace_id` | Trùng mã request trong log |
 
+Hai loại mã: `error.code` là loại lỗi của cả request (viết hoa, client rẽ nhánh theo nó); `fields[].code` là khoá thông báo của từng trường (`validation.max`, client dịch theo nó). Lỗi nghiệp vụ không gắn trường chỉ có `error.code` + `error.message`.
+
 Đặc tả API mô tả đúng khung này, kể cả phản hồi lỗi; client dùng kiểu sinh từ đặc tả ([[Coding - Dùng chung giữa FE và BE#Sinh từ đặc tả API]]).
 
 ### Mã HTTP và phân loại lỗi
@@ -96,7 +98,7 @@ Log có cấu trúc (JSON), gom về một nơi tra cứu. Mã request sinh ở 
 Trường mỗi dòng: `timestamp` (UTC, ISO 8601), `level`, `event`, `message`, `trace_id`, `user_id` (id, không email), `entity` + `entity_id` khi có; thêm `duration_ms` cho gọi ngoài / việc nền / truy vấn chậm, `error.class` + `error.code` cho lỗi.
 
 - `event` là mã ổn định `<cụm>.<hành động>[_<kết quả>]` (`order.created`, `auth.login_failed`), nằm trong danh sách hằng như mã lỗi → lọc, đếm được.
-- Lớp cắt ngang: một dòng mỗi request (route, mã HTTP, thời gian). Gọi ngoài: đích, thời gian, kết quả, số lần thử. Việc nền: bắt đầu, xong, thất bại. 4xx không log, trừ 403.
+- Lớp cắt ngang: một dòng mỗi request (route, mã HTTP, thời gian). Gọi ngoài: đích, thời gian, kết quả, số lần thử. Việc nền: bắt đầu, xong, thất bại. Lỗi 4xx log theo cột Log của bảng phân loại.
 - **Không bao giờ log** mật khẩu, token, cookie phiên, khoá API, số thẻ, body upload; dữ liệu cá nhân che bớt (`a***@gmail.com`). Lọc tự động các khoá `password`, `token`, `secret`, `authorization`, `cookie` trước khi ghi.
 
 ## Tuỳ chọn áp dụng
