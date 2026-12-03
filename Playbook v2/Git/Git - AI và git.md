@@ -1,6 +1,6 @@
 ---
 chu_de: git-ai
-cap_nhat: 2026-12-02
+cap_nhat: 2026-12-04
 ---
 # Git - AI và git
 
@@ -105,7 +105,7 @@ Mỗi công cụ AI có cách riêng. Ví dụ Claude Code, file `.claude/settin
 
 ### Câu giao việc
 
-> *Làm việc `<mã-việc>` theo quy trình của dự án. Git theo `Playbook v2/Git/Git - AI và git.md`, mức quyền `<0–3>`.*
+Câu giao việc (gồm mức quyền git): [[Công cụ AI - Quy trình làm một việc#Câu giao việc]].
 
 ## Checklist
 

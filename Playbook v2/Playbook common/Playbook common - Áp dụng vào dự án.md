@@ -1,6 +1,6 @@
 ---
 chu_de: common-ap-dung-vao-du-an
-cap_nhat: 2026-12-02
+cap_nhat: 2026-12-04
 ---
 # Playbook common - Áp dụng vào dự án
 
@@ -54,7 +54,7 @@ Kiểm quyền của tài khoản đang dùng trên repo: `gh api repos/<org>/<r
 
 Dán vào phiên làm việc của dự án:
 
-> *Áp dụng `<đường dẫn>/Playbook v2/<phần>/<file>.md` cho dự án này, theo `<đường dẫn>/Playbook v2/common/Playbook common - Áp dụng vào dự án.md`.*
+> *Áp dụng `<đường dẫn>/Playbook v2/<phần>/<file>.md` cho dự án này, theo `<đường dẫn>/Playbook v2/Playbook common/Playbook common - Áp dụng vào dự án.md`.*
 
 Có thể giao nhiều file một lần, hoặc cả phần (`Git/Git.md` → AI đi theo bản đồ).
 
