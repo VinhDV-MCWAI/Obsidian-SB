@@ -6,8 +6,6 @@ cap_nhat: 2026-12-03
 
 Sách về kiểm tra một thay đổi: hiểu → chọn → tra → làm. Đọc chương theo thứ tự; tra cứu ở cuối.
 
-Kế hoạch và lịch sử viết lại: [[Playbook common - Tiến độ#Làm lại phần review thành sách]].
-
 | Chương | Làm gì |
 |---|---|
 | [[Review nền tảng]] | Hiểu: phân loại kiểm tra, mức tin cậy, lớp tích hợp, vòng đời và cách gạch bớt việc qua từng bước |
