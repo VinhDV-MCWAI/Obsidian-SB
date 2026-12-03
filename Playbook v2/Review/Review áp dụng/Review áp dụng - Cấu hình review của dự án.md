@@ -116,7 +116,7 @@ Review theo docs/review.md, đúng thứ tự, không bỏ bước:
 
 - Bước quét editor phải ghi rõ như bước 3, nếu không AI bỏ qua và báo "0 cảnh báo" ([[Review nền tảng - Lớp tích hợp#Quét editor]]).
 - Bước 5 theo [[Review nền tảng - Phân loại kiểm tra#Mức tin cậy]] và [[Review nền tảng - Phân loại kiểm tra#Luôn cần người]].
-- Công cụ AI khác: cùng các bước, theo định dạng lệnh của công cụ đó (phần Công cụ AI, viết sau).
+- Công cụ AI khác: cùng các bước, theo định dạng lệnh của công cụ đó. Chưa có mẫu cho từng công cụ; viết khi thật sự dùng công cụ đó.
 
 ## Nguồn
 

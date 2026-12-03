@@ -8,7 +8,7 @@ cap_nhat: 2026-12-02
 
 **Tác dụng:** mỗi lần phát hành có số phiên bản rõ ràng, tag không đổi được trỏ đúng commit đã qua kiểm tra, ghi chú phát hành tự sinh; luôn biết production đang chạy bản nào và quay lui về bản nào; trạng thái git đúng trước khi triển khai.
 
-**Dùng khi:** phát hành; sửa gấp production; chuẩn bị triển khai. Cách triển khai, khoá triển khai, kiểm biến môi trường thuộc phần deploy riêng của Playbook v2, viết sau.
+**Dùng khi:** phát hành; sửa gấp production; chuẩn bị triển khai. Cách triển khai, khoá triển khai, kiểm biến môi trường thuộc [[Deploy]].
 
 ## Quy ước
 

@@ -4,9 +4,9 @@ cap_nhat: 2026-12-04
 ---
 # Công cụ AI
 
-Làm việc với công cụ AI viết code (Claude Code là chính) trong một dự án.
+Làm việc với công cụ AI viết code (Claude Code là chính).
 
 | File | Làm gì |
 |---|---|
-| [[Công cụ AI - Quy tắc cho AI]] | Quy tắc AI phải theo ở mọi việc: có căn cứ, hỏi khi chưa rõ, đúng phạm vi, báo cáo thật; đặt quy tắc ở tầng cá nhân hay dự án |
-| [[Công cụ AI - Quy trình làm một việc]] | Giao một việc cho AI: câu giao việc, plan, xác nhận, làm có tiến độ, cập nhật thành phần liên quan, tự kiểm, dọn, báo cáo, ghi bài học; quản lý phiên và ngữ cảnh; chọn model |
+| [[Công cụ AI - Quy tắc cho AI]] | Thiết lập quy tắc cá nhân cho AI (plan, không đoán, hỏi trước, báo cáo thật); câu giao việc; đọc báo cáo của AI |
+| [[Công cụ AI - Thiết lập dự án cho AI]] | Đưa AI vào một dự án: `AGENTS.md` / `CLAUDE.md`, chặn đọc bí mật, script kiểm tài liệu AI lệch code |

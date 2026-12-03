@@ -105,7 +105,7 @@ Mỗi công cụ AI có cách riêng. Ví dụ Claude Code, file `.claude/settin
 
 ### Câu giao việc
 
-Câu giao việc (gồm mức quyền git): [[Công cụ AI - Quy trình làm một việc#Câu giao việc]].
+Câu giao việc (gồm mức quyền git): [[Công cụ AI - Quy tắc cho AI#Câu giao việc]].
 
 ## Checklist
 

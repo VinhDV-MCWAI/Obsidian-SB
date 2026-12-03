@@ -8,7 +8,7 @@ cap_nhat: 2026-12-04
 
 **Tác dụng:** mỗi push / PR được kiểm trong **môi trường sạch từ đầu** (cài, migrate, build, chạy) bằng đúng các lệnh dự án đã định nghĩa; kết quả là điều kiện bắt buộc để merge. CI là **nguồn sự thật** của các lớp kiểm tra: [[Review nền tảng - Lớp tích hợp#Các lớp]].
 
-**Dùng khi:** viết / sửa workflow GitHub Actions; thêm job kiểm tra; CI tốn nhiều phút chạy; thiết lập quyền, secrets, môi trường triển khai cho Actions. Workflow **triển khai** (deploy) thuộc phần deploy riêng của Playbook v2, viết sau.
+**Dùng khi:** viết / sửa workflow GitHub Actions; thêm job kiểm tra; CI tốn nhiều phút chạy; thiết lập quyền, secrets, môi trường triển khai cho Actions. Workflow **triển khai** (deploy) thuộc [[Deploy]].
 
 ## Quy ước
 
