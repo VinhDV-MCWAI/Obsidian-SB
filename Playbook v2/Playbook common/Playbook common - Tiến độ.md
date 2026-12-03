@@ -19,7 +19,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⏸ tạm dừng · ⬜ chưa làm.
 | [[Deploy]] | ✅ 2026-12-03 | |
 | [[Test]] | ✅ 2026-12-04 | Chiến lược và mức, ca kiểm, dữ liệu test, giả lập dịch vụ ngoài, đầu-cuối, chạy ở máy và CI; thuật ngữ kiểm thử ở [[Playbook common - Thuật ngữ kiểm thử]] |
 | [[Công cụ AI]] | ✅ 2026-12-04, đang thử thật | Rút gọn còn 2 file; [[#Thử thật]] |
-| Coding | ⏸ chờ thử thật | Ý ở [[#Coding]] |
+| Coding | 🔄 lên kế hoạch 2026-12-04, để gộp Playbook cũ | [[#Phần coding]]; ý ở [[#Coding]] |
 | Vận hành | ⏸ chờ thử thật | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Ý ở [[#Vận hành]] |
 | Gộp Playbook cũ | 🔄 lập checklist 2026-12-04 | [[Playbook common - Gộp Playbook cũ]] |
 
@@ -43,6 +43,44 @@ Mỗi lần AI bịa, làm thiếu, báo sai → thêm một dòng. Cuối đợ
 | Ngày | Việc | Lỗi (bịa / thiếu phạm vi / báo sai / khác) | Đã có quy tắc chặn? | Xử lý (giữ / bỏ / thêm cơ chế) |
 |---|---|---|---|---|
 
+
+## Phần coding
+
+Kế hoạch 2026-12-04, chờ duyệt. Viết để gộp `Playbook/` cũ ([[Playbook common - Gộp Playbook cũ]]) và các ý ở [[#Coding]].
+
+**Phạm vi:** chuẩn và cách làm khi viết code. Phần Review chỉ *soi* những chuẩn này: dòng kiểm đã có ở Review thì Coding link tới, không chép lại. Đích: tổng ≤ 40% số từ của các file cũ (~20 nghìn → ≤ 8 nghìn từ).
+
+**Cách viết:**
+- Theo [[Playbook common - Quy ước viết]]: bộ tiêu đề chuẩn; có mục *Tuỳ chọn áp dụng* khi có lựa chọn.
+- Bảng công cụ / ví dụ theo JS / TS, PHP, Python như phần Test. Ví dụ code chỉ khi chữ không đủ rõ.
+- Cú pháp lệnh / cấu hình đối chiếu tài liệu chính thức; không research rộng.
+
+| File | Làm gì | Nhận từ Playbook cũ | Ý ở [[#Coding]] | Không lặp với |
+|---|---|---|---|---|
+| `Coding.md` | Bản đồ | — | — | — |
+| `Coding - Quy ước viết code` | Đặt tên, thứ tự trong file, hàm, comment, kiểu, độ dài, format, phạm vi truy cập | `04/Quy ước viết code` | Quy ước viết code | [[Review mã nguồn - Thiết kế, đặt tên và comment]], [[Review mã nguồn - Định dạng và chính tả]] |
+| `Coding - Chia lớp và phần dùng chung` | Lớp server / giao diện, phạm vi thư mục, danh mục thành phần dùng chung BE / FE, lớp cấu hình, dùng thư viện có sẵn | `04/Thiết kế code và chia lớp`, `00/Bản nháp 1` mục 7–8 | Phần dùng chung, kiểm cấu hình khi khởi động, dùng thư viện có sẵn | [[Deploy - Cấu hình và bí mật]] |
+| `Coding - Dùng chung giữa FE và BE` | Hằng, enum, thông báo, đa ngôn ngữ; kiểu sinh từ đặc tả; mức dùng chung validate (1–4) | `04/Hằng số, enum, thông báo`, `04/Hợp đồng API giữa các phần` (bảng mức), `00/Bản nháp 1` mục 3–4 | FE và BE cùng công nghệ | [[Review danh mục - Hợp đồng và tương thích]] |
+| `Coding - Lỗi, log và phản hồi API` | Khung phản hồi, mã HTTP, phân loại lỗi, giao dịch DB, xử lý phía client; mức log, trường log, đặt tên sự kiện | `04/Giao dịch, lỗi và phản hồi API`, `04/Log và theo dõi`, `00/Bản nháp 1` mục 5–6 | Xử lý lỗi | [[Review danh mục - Tin cậy và vận hành]] |
+| `Coding - DB` | Đặt tên bảng / cột / index, ràng buộc, migration, truy vấn | `04/Dữ liệu và DB` (phần còn lại) | Xoá mềm + partial index | [[Review dữ liệu]] |
+| `Coding - Validate` | Nguyên tắc, chia việc FE / BE, chuẩn hoá; bảng luật theo loại trường (chữ, email, mật khẩu, số và tiền, ngày giờ, điện thoại / URL / mã, lựa chọn / ID, tham số danh sách, file) | 10 file `05 Validate/` | Kiểm địa chỉ ngoài; chuẩn hoá NFKC | [[Review đúng chức năng - Nhập liệu và trường hợp biên]] |
+| `Coding - Giao diện` | Bốn trạng thái vùng dữ liệu, form, bảng, thông báo và hiển thị lỗi, dialog và xác nhận, bố cục / token màu, thao tác lâu | 4 file `06 Giao diện/` | Dialog dùng chung, thao tác lâu ở FE | [[Review giao diện]] |
+| `Coding - Thiết kế trước khi làm` | Việc nào cần use case, luồng, ERD, giao diện, API; mỗi loại ghi gì | `02/Thiết kế trước khi làm` | — | [[Công cụ AI - Quy tắc cho AI]] (plan) |
+| `Coding giải pháp/Coding giải pháp.md` | Bản đồ | — | — | — |
+| `Coding giải pháp - Đăng nhập, phiên và phân quyền` | | `07/Đăng nhập và phiên`, `07/Phân quyền theo vai trò` | Dùng thư viện có sẵn cho auth | [[Review bảo mật - Xác thực và phiên]], [[Review bảo mật - Phân quyền]] |
+| `Coding giải pháp - Upload và kho file` | | `07/Upload file và kho file` | Upload: trạng thái chờ, quét virus | [[Review bảo mật - File và upload]] |
+| `Coding giải pháp - Xoá, thùng rác và nhật ký thay đổi` | | `07/Thùng rác và xoá`, `07/Nhật ký thay đổi` | Xoá mềm | [[Review dữ liệu - Toàn vẹn, xoá và sao lưu]] |
+| `Coding giải pháp - Tìm kiếm` | | `07/Tìm kiếm` | Tìm kiếm, văn bản tiếng Nhật | — |
+| `Coding giải pháp - Việc nền và dữ liệu dở dang` | Hàng đợi, thông báo tức thì, dọn dữ liệu khi đứt giữa chừng | `07/Việc nền và thông báo tức thì` | Dọn dữ liệu dở dang | [[Review danh mục - Tin cậy và vận hành#Việc nền và lịch chạy]] |
+| `Coding giải pháp - Cache, hiệu năng và dịch vụ ngoài` | | `07/Hiệu năng, cache và dịch vụ ngoài` | — | [[Review hiệu năng]], [[Review danh mục - Tin cậy và vận hành#Dịch vụ ngoài]] |
+| `Coding giải pháp - URL và SEO` | Slug, đổi URL, tốc độ tải trang | — | Slug URL; SEO, tốc độ trang | [[Review danh mục - SEO]], [[Review hiệu năng - Tải trang và hiển thị]] |
+
+**Các bước** (mỗi bước chờ duyệt; ghi chi tiết ở [[Playbook common - Gộp Playbook cũ]]):
+1. `Coding.md`, Quy ước viết code, Chia lớp và phần dùng chung, Dùng chung giữa FE và BE.
+2. Lỗi, log và phản hồi API; DB; Validate.
+3. Giao diện; Thiết kế trước khi làm.
+4. Bản đồ giải pháp; Đăng nhập, phiên và phân quyền; Upload và kho file; Xoá, thùng rác và nhật ký thay đổi; Tìm kiếm.
+5. Việc nền và dữ liệu dở dang; Cache, hiệu năng và dịch vụ ngoài; URL và SEO; rà soát cả phần (link gãy, trùng với Review, số từ).
 
 ## Phần tiếp theo
 
