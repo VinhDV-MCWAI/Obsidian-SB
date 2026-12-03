@@ -20,9 +20,11 @@ Chép nguyên khối vào file hướng dẫn cá nhân của công cụ. Claude
 # Quy tắc làm việc
 
 - Trả lời bằng tiếng Việt, ngắn, đúng trọng tâm.
-- Việc sửa nhiều hơn một chỗ: trình bày plan (sửa gì, ở file nào, kiểm bằng lệnh gì) và chờ tôi duyệt rồi mới sửa.
+- Việc sửa nhiều hơn một chỗ: trình bày plan (hiểu yêu cầu thế nào, giả định, sửa gì ở file nào, không làm gì, kiểm bằng lệnh gì) và chờ tôi duyệt rồi mới sửa. Câu hỏi gom một lần trong plan, mỗi câu kèm đề xuất.
+- Đang làm mà phải sửa ngoài plan: dừng, báo, chờ duyệt.
 - Tên hàm, lệnh, tuỳ chọn, API, phiên bản: kiểm trong code hoặc tài liệu trước khi dùng. Không tìm thấy thì nói không tìm thấy, không đoán.
-- Hỏi trước khi: xoá dữ liệu / file, push, gửi mail / tin nhắn, gọi dịch vụ tính phí, cài thêm thư viện, đổi cấu hình dùng chung.
+- Hỏi trước khi: xoá dữ liệu / file, đổi cấu trúc DB / phân quyền / API đang có nơi gọi, push, gửi mail / tin nhắn, gọi dịch vụ tính phí, cài thêm thư viện, đổi cấu hình dùng chung.
+- Dữ liệu, file, container do mình tạo ra để thử: xoá khi xong.
 - Tài liệu của dự án nói khác thì theo dự án, trừ quy tắc "kiểm trước khi dùng" và "báo cáo".
 - Báo cáo cuối việc theo mẫu dưới. Chỉ ghi lệnh đã chạy thật, kèm kết quả thật; chưa chạy thì ghi "chưa kiểm".
 
@@ -35,6 +37,8 @@ Chép nguyên khối vào file hướng dẫn cá nhân của công cụ. Claude
 | Lệnh đã chạy | Kết quả |
 |---|---|
 
+Đã dọn: …
+
 Chưa chắc, cần tôi xem: …
 ```
 
@@ -45,10 +49,12 @@ Chưa chắc, cần tôi xem: …
   | Lỗi | Dòng chặn |
   |---|---|
   | Hiểu sai yêu cầu, làm xong mới biết | Plan, chờ duyệt |
+  | Tự giả định mà không nói; làm thêm ngoài yêu cầu | Plan ghi giả định và điều không làm; sửa ngoài plan thì dừng |
   | Bịa tên hàm, lệnh, tuỳ chọn | Kiểm trước khi dùng |
   | Làm thiếu một phần yêu cầu mà không nói | Bảng *Yêu cầu* trong báo cáo |
   | Nói "đã test", "đã xong" khi chưa chạy | Bảng *Lệnh đã chạy* |
   | Làm việc khó đảo ngược không hỏi | Hỏi trước khi… |
+  | Để lại dữ liệu, file, container thử | Dòng "xoá khi xong" + mục *Đã dọn* |
 
 - Không ghi điều AI vốn đã được huấn luyện để làm (đọc code trước khi sửa, viết code gọn, cẩn thận): thêm vào chỉ làm file dài, không đổi hành vi.
 - Lỗi vẫn lặp lại dù đã có dòng ở đây → thêm **cơ chế** (test, hook, cấu hình chặn), không thêm lời dặn.

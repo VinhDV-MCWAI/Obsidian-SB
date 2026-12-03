@@ -53,14 +53,14 @@ Link từ ngoài `Playbook/`:
 
 ## Bước 2 — Quy trình một việc, áp dụng vào dự án
 
-- [ ] `02/Quy trình một việc.md` → [[Công cụ AI - Quy tắc cho AI]] (theo quyết định ở trên)
-- [ ] `02/Nhận và làm rõ yêu cầu.md` → [[Công cụ AI - Quy tắc cho AI]] (phần plan)
-- [ ] `08/Mẫu - Kế hoạch việc.md` → [[Công cụ AI - Quy tắc cho AI]] (phần plan)
-- [ ] `02/Đối chiếu checklist và minh chứng.md`, `08/Mẫu - Minh chứng.md` → [[Công cụ AI - Quy tắc cho AI]] (mẫu báo cáo)
-- [ ] `04/Môi trường phát triển và dọn dẹp.md` (Dọn dẹp, Không bao giờ khi chưa hỏi) → [[Công cụ AI - Quy tắc cho AI]]
-- [ ] `01/Bộ quy tắc và tài liệu tối thiểu.md` → [[Playbook common - Áp dụng vào dự án]]
-- [ ] `08/Mẫu - Quy tắc dự án.md` → [[Công cụ AI - Thiết lập dự án cho AI]] (`AGENTS.md`)
-- [ ] `08/Mẫu - Bản đồ dự án.md`, `04/Tài liệu dự án.md` → [[Review danh mục - Tài liệu]], [[Công cụ AI - Thiết lập dự án cho AI]]
+Kết quả 2026-12-04, chờ duyệt. Chỉ thêm ý chặn được một lỗi thật mà v2 chưa có. Không đưa lại cỡ việc, 12 bước, 3 cổng duyệt, mẫu kế hoạch, ký hiệu ✅ ➖ ⏭ ❌, `.me/`: v2 đã bỏ có chủ ý.
+
+- [ ] `02/Quy trình một việc.md`, `02/Nhận và làm rõ yêu cầu.md`, `08/Mẫu - Kế hoạch việc.md` → [[Công cụ AI - Quy tắc cho AI]]: plan ghi thêm cách hiểu yêu cầu, giả định, điều không làm, câu hỏi gom một lần kèm đề xuất; dòng mới "sửa ngoài plan thì dừng, báo"; "hỏi trước" thêm đổi cấu trúc DB / phân quyền / API đang có nơi gọi; bảng "Vì sao" thêm dòng tương ứng. — chờ duyệt
+- [ ] `02/Đối chiếu checklist và minh chứng.md`, `08/Mẫu - Minh chứng.md` → [[Công cụ AI - Quy tắc cho AI]] (mẫu báo cáo): thêm dòng *Đã dọn*. Phần còn lại (đạt từng yêu cầu, lệnh thật, chưa kiểm) đã có. — chờ duyệt
+- [ ] `04/Môi trường phát triển và dọn dẹp.md` → [[Công cụ AI - Quy tắc cho AI]]: dòng mới "dữ liệu, file, container tự tạo để thử thì xoá khi xong". Đã có sẵn ở nơi khác: `.env.example` ([[Git - Khởi tạo repo]]), kiểm cấu hình khi khởi động ([[Deploy - Cấu hình và bí mật]]), DB test riêng ([[Test - Dữ liệu test]]). Container dev, file lệnh chung → bước 5 (Coding). — chờ duyệt
+- [ ] `01/Bộ quy tắc và tài liệu tối thiểu.md` → [[Playbook common - Áp dụng vào dự án]] (tầng ưu tiên, dự án thắng). Không thêm. — chờ duyệt
+- [ ] `08/Mẫu - Quy tắc dự án.md`, `08/Mẫu - Bản đồ dự án.md` → [[Công cụ AI - Thiết lập dự án cho AI]]: `AGENTS.md` ghi thêm thành phần dùng chung đã có (để AI không viết lại), ngôn ngữ code / chữ người dùng thấy, vùng không được sửa; mẫu `AGENTS.md` có ví dụ tương ứng. — chờ duyệt
+- [ ] `04/Tài liệu dự án.md` → [[Git - Khởi tạo repo#File nền]]: thêm dòng `docs/` (cấu trúc gợi ý) và dòng `AGENTS.md`; bảng "code đổi thì tài liệu nào đổi" đã có ở [[Review danh mục - Tài liệu]]. — chờ duyệt
 
 ## Bước 3 — Test, Review, Deploy, Vận hành
 

@@ -21,6 +21,8 @@ cap_nhat: 2026-12-02
 | File | Để làm gì | Nội dung chi tiết |
 |---|---|---|
 | `README.md` | Người mới cài và chạy được từ đầu | [[#README]] |
+| `AGENTS.md`, `CLAUDE.md` | Lệnh, bản đồ, quy ước riêng cho công cụ AI | [[Công cụ AI - Thiết lập dự án cho AI]] |
+| `docs/` | Tài liệu chi tiết, mỗi file trả lời một câu hỏi: `architecture/` (tổng quan, luồng chính), `adr/` (quyết định kiến trúc, không sửa, chỉ thay bằng bản mới), `features/` (một tính năng một file), `api/` (đặc tả, sinh từ code nếu được), `runbooks/` (vận hành, sự cố) | Cập nhật khi code đổi: [[Review danh mục - Tài liệu]] |
 | `.gitignore` | Không commit rác, file sinh ra, bí mật | [[#.gitignore]] |
 | `.gitattributes` | Thống nhất xuống dòng, đánh dấu file nhị phân / file sinh ra | [[#.gitattributes]] |
 | `.env.example` | Danh sách biến môi trường cần có, không chứa giá trị thật | [[#.env.example và file cấu hình có bí mật]] |

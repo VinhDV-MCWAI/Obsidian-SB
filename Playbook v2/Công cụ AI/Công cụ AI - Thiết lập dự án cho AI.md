@@ -16,7 +16,9 @@ cap_nhat: 2026-12-04
 - `AGENTS.md` chỉ ghi điều AI sẽ làm sai nếu không biết:
   - Lệnh đúng tên: cài, chạy, test, lint, build, migrate.
   - Bản đồ thư mục chính, mỗi dòng "chứa gì".
-  - Quy ước khác mặc định, không suy ra được từ code.
+  - Thành phần dùng chung đã có (xử lý lỗi, validate, dialog, gọi API…) nằm ở đâu, để AI dùng lại thay vì viết mới.
+  - Quy ước khác mặc định, không suy ra được từ code; ngôn ngữ cho code / comment / commit và cho chữ người dùng thấy.
+  - Vùng không được sửa.
   - Việc nào đọc tài liệu nào.
 - Không ghi: điều README đã có (link tới), điều lint / type check đã bắt, hướng dẫn chung ("viết code sạch"), bí mật. Giữ dưới khoảng 200 dòng.
 - Đổi lệnh, thư mục, quy ước → sửa `AGENTS.md` trong cùng PR. CI chạy [[#Script kiểm lệch]].
@@ -57,9 +59,14 @@ Hệ thống đặt lịch khám. Laravel 12 (PHP 8.4), Vue 3 + TypeScript, Post
 - Test: `php artisan test`; e2e: `npm run test:e2e`
 - Lint, type: `composer lint`, `npm run lint`, `npm run typecheck`
 
+## Dùng chung đã có
+- Lỗi API: `app/Exceptions/Handler.php`; mã lỗi: `app/Enums/ErrorCode.php`
+- Hộp xác nhận: `resources/js/components/ConfirmDialog.vue`
+
 ## Quy ước riêng
 - Tiền lưu bằng số nguyên (đồng), không dùng float.
 - Controller không gọi Eloquent trực tiếp; đi qua `app/Domain/*/Actions`.
+- Code, comment, commit: tiếng Anh. Chữ người dùng thấy: `lang/vi`, `lang/en`, không viết thẳng trong code.
 
 ## Tài liệu theo việc
 - Review: `docs/review.md`
@@ -69,6 +76,7 @@ Hệ thống đặt lịch khám. Laravel 12 (PHP 8.4), Vue 3 + TypeScript, Post
 ## AI trong dự án
 - Mức quyền git: 1 (commit ở máy, không push).
 - Hỏi trước khi sửa migration đã chạy.
+- Không sửa `app/Legacy/` (sắp bỏ).
 ```
 
 `CLAUDE.md`:
