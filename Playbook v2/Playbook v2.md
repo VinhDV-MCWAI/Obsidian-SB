@@ -23,6 +23,7 @@ Tri thức cá nhân về quy trình phát triển phần mềm. Là bản mặc
 | Phần | Làm gì |
 |---|---|
 | [[Git]] | Git và GitHub: cấu hình máy, repo, nhánh, commit, hook, PR, review, merge, CI, bảo mật, dependency, phát hành |
+| [[Coding]] | Viết code: quy ước, chia lớp và phần dùng chung, giá trị dùng chung FE / BE, lỗi / log / phản hồi API, DB, validate, giao diện, thiết kế trước khi làm; giải pháp cho đăng nhập và phân quyền, upload, xoá và nhật ký, tìm kiếm, việc nền, cache và dịch vụ ngoài, URL và SEO |
 | [[Review]] | Sách về kiểm tra một thay đổi: phân loại kiểm tra, mức tin cậy, lớp tích hợp (editor, hook, CI…), vòng đời không chạy trùng; chọn kiểm tra theo hồ sơ dự án, công cụ, cấu hình review của dự án; review trước commit / PR, review PR, checklist, báo cáo; thuật ngữ |
 | [[Test]] | Viết và chạy test: chọn mức test, lập ca kiểm cho một việc |
 | [[Công cụ AI]] | Làm việc với công cụ AI viết code: quy tắc cho AI, câu giao việc, đọc báo cáo; thiết lập AI cho dự án (`AGENTS.md`, chặn đọc bí mật) |

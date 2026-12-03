@@ -117,15 +117,18 @@ Kết quả 2026-12-04, đã duyệt. Thư mục `Coding/Coding giải pháp/`. 
 
 ## Bước 9 — Coding giải pháp (2), rà soát
 
-- [ ] `Coding giải pháp - Việc nền và dữ liệu dở dang` ← `07/Việc nền và thông báo tức thì.md`
-- [ ] `Coding giải pháp - Cache, hiệu năng và dịch vụ ngoài` ← `07/Hiệu năng, cache và dịch vụ ngoài.md`
-- [ ] `Coding giải pháp - URL và SEO` ← chỉ ý ở [[Playbook common - Tiến độ#Coding]]
-- [ ] Rà soát phần Coding: link gãy, trùng với Review, tổng số từ ≤ 8 nghìn; thêm Coding vào [[Playbook v2]]
+- [x] `Coding giải pháp - Việc nền và dữ liệu dở dang` ← `07/Việc nền và thông báo tức thì.md`
+- [x] `Coding giải pháp - Cache, hiệu năng và dịch vụ ngoài` ← `07/Hiệu năng, cache và dịch vụ ngoài.md`
+- [x] `Coding giải pháp - URL và SEO` ← chỉ ý ở [[Playbook common - Tiến độ#Coding]]
+- [x] Rà soát phần Coding: link gãy, trùng với Review, tổng số từ ≤ 8 nghìn; thêm Coding vào [[Playbook v2]]
+
+Kết quả 2026-12-04, đã duyệt. 3 file mới ~3.050 từ (không tính code). Rà soát: mọi link trong `Coding/` trỏ đúng file và mục; dòng trùng chữ với Review chỉ còn link Nguồn chung; Coding đã thêm vào bản đồ `Playbook v2`. Tổng phần Coding ~19.000 từ (17 file, không tính code), ~83% nguồn cũ (~23.000 từ): vượt đích ban đầu 8 nghìn, gần mức ~18 nghìn đã sửa ở bước 6.
 
 ## Bước 10 — Dọn
 
 - [ ] Tìm trong `Playbook v2/` và cả kho mọi link còn trỏ tới tên file cũ; sửa hết
 - [ ] [[Playbook common - Tiến độ]]: Coding → ✅, bỏ ý Coding đã dùng ở "Phần tiếp theo", bỏ mục "Đối chiếu Playbook cũ"
+- [ ] Hỏi người dùng: ý "container dev" (Playbook cũ) đưa thành một dòng tuỳ chọn hay bỏ, trước khi xoá
 - [ ] Xoá `Playbook/`
 - [ ] Xoá file này và dòng của nó ở [[Playbook common]]
 - [ ] Commit

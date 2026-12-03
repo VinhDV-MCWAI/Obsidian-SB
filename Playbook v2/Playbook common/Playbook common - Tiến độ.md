@@ -205,6 +205,7 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | Tên API auth / quyền theo framework (Fortify `limiters.login`, django-axes, CASL `accessibleBy`, `logoutOtherDevices`) | [[Coding giải pháp - Đăng nhập, phiên và phân quyền#Thiết lập]] |
 | Link ký POST `content-length-range`, luật `AbortIncompleteMultipartUpload` trên MinIO / R2 | [[Coding giải pháp - Upload và kho file#Thiết lập]] |
 | `pg_bigm`, parser `ngram` của MySQL với tiếng Nhật; `unaccent` trong index | [[Coding giải pháp - Tìm kiếm#Thiết lập]] |
+| Tên API việc nền theo framework (`withoutOverlapping()->onOneServer()`, `UnrecoverableError` của BullMQ, `autoretry_for`); `Cache::flexible`, `Http::retry` | [[Coding giải pháp - Việc nền và dữ liệu dở dang#Thiết lập]], [[Coding giải pháp - Cache, hiệu năng và dịch vụ ngoài#Thiết lập]] |
 | `php artisan scramble:export`; tên plugin zod của `@hey-api/openapi-ts`; bước CI `git diff --exit-code` sau khi sinh | [[Coding - Dùng chung giữa FE và BE#Thiết lập]] |
 
 ## Đối chiếu Playbook cũ
