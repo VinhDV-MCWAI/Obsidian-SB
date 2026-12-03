@@ -11,3 +11,6 @@ Chuẩn và cách làm khi viết code: quy ước, chia lớp, phần dùng chu
 | [[Coding - Quy ước viết code]] | Đặt tên, ngôn ngữ trong code, thứ tự trong file, hàm, kiểu, comment, ngưỡng độ dài / độ phức tạp |
 | [[Coding - Chia lớp và phần dùng chung]] | Đặt code vào lớp nào, khi nào tách phần dùng chung, danh mục thành phần nên định nghĩa một lần, lớp cấu hình, dùng thư viện có sẵn |
 | [[Coding - Dùng chung giữa FE và BE]] | Hằng số, enum, thông báo, đa ngôn ngữ; sinh kiểu / enum / schema validate từ đặc tả API cho client |
+| [[Coding - Lỗi, log và phản hồi API]] | Khung phản hồi, mã HTTP, phân loại lỗi, giao dịch theo request, log có cấu trúc và mã request |
+| [[Coding - DB]] | Đặt tên bảng / cột, ràng buộc và kiểu, xoá mềm, migration, truy vấn |
+| [[Coding - Validate]] | Nguyên tắc, chuẩn hoá, luật theo loại trường, tham số danh sách, kiểm địa chỉ ngoài |

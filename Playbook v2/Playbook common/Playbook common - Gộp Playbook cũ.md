@@ -92,9 +92,11 @@ Kết quả 2026-12-04, đã duyệt. ~3.600 từ (không tính code), ~60% ngu�
 
 ## Bước 6 — Coding: lỗi, DB, validate
 
-- [ ] `Coding - Lỗi, log và phản hồi API` ← `04/Giao dịch, lỗi và phản hồi API.md`, `04/Log và theo dõi.md` (mức, trường, đặt tên sự kiện), `00/Bản nháp 1` mục 5–6
-- [ ] `Coding - DB` ← phần còn lại của `04/Dữ liệu và DB.md`
-- [ ] `Coding - Validate` ← 10 file `05 Validate/`: quy tắc chung, Chữ, Email, Mật khẩu, Số và tiền, Ngày giờ, Điện thoại / URL / mã, Lựa chọn / ID / danh sách, Tham số danh sách, File và ảnh
+- [x] `Coding - Lỗi, log và phản hồi API` ← `04/Giao dịch, lỗi và phản hồi API.md`, `04/Log và theo dõi.md` (mức, trường, đặt tên sự kiện), `00/Bản nháp 1` mục 5–6
+- [x] `Coding - DB` ← phần còn lại của `04/Dữ liệu và DB.md`
+- [x] `Coding - Validate` ← 10 file `05 Validate/`: quy tắc chung, Chữ, Email, Mật khẩu, Số và tiền, Ngày giờ, Điện thoại / URL / mã, Lựa chọn / ID / danh sách, Tham số danh sách, File và ảnh
+
+Kết quả 2026-12-04, đã duyệt. ~4.600 từ (không tính code), ~65% nguồn cũ (~7.000 từ). Ý mới từ Tiến độ: kiểm địa chỉ ngoài (MX, email gửi đi, webhook), NFKC cho dữ liệu tiếng Nhật, index một phần cho xoá mềm. Phần kiểm file chuyển sang `Coding giải pháp - Upload và kho file` (bước 8); ca kiểm chỉ link sang Test / Review, không chép.
 
 ## Bước 7 — Coding: giao diện, thiết kế
 

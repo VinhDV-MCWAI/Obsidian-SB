@@ -48,7 +48,7 @@ Mỗi lần AI bịa, làm thiếu, báo sai → thêm một dòng. Cuối đợ
 
 Kế hoạch 2026-12-04, chờ duyệt. Viết để gộp `Playbook/` cũ ([[Playbook common - Gộp Playbook cũ]]) và các ý ở [[#Coding]].
 
-**Phạm vi:** chuẩn và cách làm khi viết code. Phần Review chỉ *soi* những chuẩn này: dòng kiểm đã có ở Review thì Coding link tới, không chép lại. Đích: tổng ≤ 40% số từ của các file cũ (~20 nghìn → ≤ 8 nghìn từ).
+**Phạm vi:** chuẩn và cách làm khi viết code. Phần Review chỉ *soi* những chuẩn này: dòng kiểm đã có ở Review thì Coding link tới, không chép lại. Đích ban đầu ≤ 40% số từ file cũ (~8 nghìn); sau bước 6 chấp nhận cách viết có tuỳ chọn, cấu hình mẫu, bảng thư viện → ước ~18 nghìn từ, vẫn bỏ phần trùng Review.
 
 **Cách viết:**
 - Theo [[Playbook common - Quy ước viết]]: bộ tiêu đề chuẩn; có mục *Tuỳ chọn áp dụng* khi có lựa chọn.
@@ -198,6 +198,9 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | `compose.sandbox.yaml` dựng được (Moto, Mailpit; ghim phiên bản image) | [[Deploy - Môi trường và sandbox#compose.sandbox.yaml]] |
 | `tf-plan.sh` chạy với Terraform thật: lọc đúng hành động `delete` / tạo lại; `terraform_wrapper: false` | [[Deploy - Hạ tầng bằng Terraform#Script plan]] |
 | Cấu hình ngưỡng ESLint + `@typescript-eslint/naming-convention`, Ruff (`max-args`, `max-complexity`), PHPStan level 6 chạy được, không báo nhầm trên code hiện có | [[Coding - Quy ước viết code#Thiết lập]] |
+| Chỗ gắn bộ xử lý lỗi, chạy sau commit, log JSON, `trace_id` theo từng framework (`withExceptions`, `Context::add`, `EXCEPTION_HANDLER`, `pino-http`) | [[Coding - Lỗi, log và phản hồi API#Thiết lập]] |
+| Unique bỏ qua xoá mềm trên MySQL bằng cột sinh ra; `Model::preventLazyLoading` | [[Coding - DB#Thiết lập]] |
+| Tên API thư viện validate (`email:rfc,dns`, `check_deliverability`, `z.email()`, `Password::uncompromised`) | [[Coding - Validate#Thiết lập]] |
 | `php artisan scramble:export`; tên plugin zod của `@hey-api/openapi-ts`; bước CI `git diff --exit-code` sau khi sinh | [[Coding - Dùng chung giữa FE và BE#Thiết lập]] |
 
 ## Đối chiếu Playbook cũ
