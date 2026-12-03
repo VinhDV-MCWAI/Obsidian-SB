@@ -15,14 +15,14 @@ cap_nhat: 2026-12-02
 ### Thứ tự trước khi người review
 
 1. CI xanh ([[Git - CI]]).
-2. Tác giả **tự review** theo [[Review - Quy trình]]; đọc diff trên GitHub như người lạ; bình luận trước ở chỗ cần giải thích.
+2. Tác giả **tự review** theo [[Review quy trình - Các bước review]]; đọc diff trên GitHub như người lạ; bình luận trước ở chỗ cần giải thích.
 3. AI review xong, tác giả đã xử lý góp ý của AI ([[#AI review]]).
 4. Chuyển *Ready for review* ([[Git - Pull request#Cách dùng]]).
 
 ### Người review
 
 - Người duyệt bắt buộc: theo `CODEOWNERS` và số lượng trong ruleset ([[Git - Bảo vệ nhánh và quyền#Ai được làm gì trên nhánh nào]]).
-- Phản hồi trong **1 ngày làm việc** (tuỳ chọn #2). Không kịp → nói thời điểm sẽ xem, hoặc chuyển người khác.
+- Phản hồi trong **1 ngày làm việc** (tuỳ chọn *Thời gian phản hồi review*). Không kịp → nói thời điểm sẽ xem, hoặc chuyển người khác.
 - Phạm vi: **thay đổi trong diff và ảnh hưởng của nó**. Vấn đề có sẵn ngoài diff → tạo issue riêng, không chặn PR.
 - Không bắt bẻ thứ formatter / linter đã lo.
 - Thay đổi giao diện hoặc luồng phức tạp → chạy thử ở máy: `gh pr checkout <số>`.
@@ -60,7 +60,7 @@ const total = applyCoupon(subtotal, coupon) + tax(subtotal);
 ### Tác giả xử lý góp ý
 
 - Trả lời **mọi** góp ý: sửa (commit mới, trả lời "Đã sửa ở `<sha>`"), hoặc giải thích vì sao không sửa.
-- Người mở hội thoại bấm *Resolve*. Tác giả chỉ tự resolve khi sửa **đúng** như đề xuất (tuỳ chọn #4). Ruleset bắt buộc resolve hết trước khi merge.
+- Người mở hội thoại bấm *Resolve*. Tác giả chỉ tự resolve khi sửa **đúng** như đề xuất (tuỳ chọn *Ai resolve hội thoại*). Ruleset bắt buộc resolve hết trước khi merge.
 - Sửa xong → yêu cầu review lại: `gh pr edit <số> --add-reviewer <user>` hoặc nút re-request.
 
 ### Điều kiện để duyệt
@@ -77,11 +77,11 @@ const total = applyCoupon(subtotal, coupon) + tax(subtotal);
 - Chạy **sau khi tác giả tự review, trước khi người review**. Tác giả đọc kết quả, sửa hoặc ghi lý do bỏ qua; không chuyển nguyên kết quả AI cho người review.
 - AI review là **góp ý**, không phải duyệt: không tính vào số người duyệt bắt buộc.
 - Cho AI đủ ngữ cảnh: ticket / yêu cầu, tài liệu liên quan, phạm vi diff, rủi ro đã biết; yêu cầu nêu kịch bản kiểm tra thực tế, không chỉ lỗi cú pháp.
-- **Code công ty chỉ gửi cho công cụ AI công ty cho phép.** Không rõ → hỏi trước (tuỳ chọn #6).
+- **Code công ty chỉ gửi cho công cụ AI công ty cho phép.** Không rõ → hỏi trước (tuỳ chọn *Được gửi code cho dịch vụ AI nào*).
 
 | Cách | Chạy ở | Ghi chú |
 |---|---|---|
-| Lệnh review của dự án trên máy (skill `project-review`: [[Review - Quy trình#3. Lệnh review cho công cụ AI]]); thêm lệnh có sẵn như Claude Code `/code-review`, `/security-review` | Máy, trước khi push / mở PR | Lệnh có sẵn không cần cấu hình repo |
+| Lệnh review của dự án trên máy (skill `project-review`: [[Review áp dụng - Cấu hình review của dự án#Lệnh review cho công cụ AI]]); thêm lệnh có sẵn như Claude Code `/code-review`, `/security-review` | Máy, trước khi push / mở PR | Lệnh có sẵn không cần cấu hình repo |
 | GitHub Copilot code review | PR trên GitHub | Gán Copilot làm reviewer; có thể tự gán qua ruleset. Cần gói Copilot |
 | GitHub Action của công cụ AI (ví dụ `anthropics/claude-code-action`) | CI, mỗi PR | Cần secret API key: [[Git - CI]] |
 
@@ -89,16 +89,16 @@ const total = applyCoupon(subtotal, coupon) + tax(subtotal);
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Số người duyệt, CODEOWNERS | Theo [[Git - Bảo vệ nhánh và quyền#Tuỳ chọn áp dụng]] | — | GitHub |
-| 2 | Thời gian phản hồi review | 1 ngày làm việc | — | Quy ước nhóm |
-| 3 | Nhãn mức độ góp ý | Như [[#Cách góp ý]] | Nhóm có quy ước riêng | Quy ước nhóm |
-| 4 | Ai resolve hội thoại | Người mở hội thoại | Nhóm cho tác giả tự resolve | Quy ước nhóm |
-| 5 | AI review | Có, lệnh review trên máy | Thêm Copilot / Action khi nhóm dùng | Máy / GitHub |
-| 6 | Được gửi code cho dịch vụ AI nào | Hỏi trước với code công ty | Repo cá nhân → tự quyết | Quy ước công ty |
-| 7 | AI review tự động trên mọi PR | Không | Nhóm muốn mọi PR có AI review | GitHub |
-| 8 | Bắt buộc chạy thử ở máy với thay đổi giao diện | Có | — | Quy ước nhóm |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Số người duyệt, CODEOWNERS | Theo [[Git - Bảo vệ nhánh và quyền#Tuỳ chọn áp dụng]] | — | GitHub |
+| Thời gian phản hồi review | 1 ngày làm việc | — | Quy ước nhóm |
+| Nhãn mức độ góp ý | Như [[#Cách góp ý]] | Nhóm có quy ước riêng | Quy ước nhóm |
+| Ai resolve hội thoại | Người mở hội thoại | Nhóm cho tác giả tự resolve | Quy ước nhóm |
+| AI review | Có, lệnh review trên máy | Thêm Copilot / Action khi nhóm dùng | Máy / GitHub |
+| Được gửi code cho dịch vụ AI nào | Hỏi trước với code công ty | Repo cá nhân → tự quyết | Quy ước công ty |
+| AI review tự động trên mọi PR | Không | Nhóm muốn mọi PR có AI review | GitHub |
+| Bắt buộc chạy thử ở máy với thay đổi giao diện | Có | — | Quy ước nhóm |
 
 ## Cách dùng
 

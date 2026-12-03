@@ -41,23 +41,23 @@ Git đọc cấu hình theo thứ tự dưới đây. **Tầng sau đè tầng t
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Tất cả nằm trên máy của tôi.
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi |
-|---|---|---|---|
-| 1 | Bản git tối thiểu | ≥ 2.36 | — |
-| 2 | Nhánh mặc định khi `git init` | `main` | Nhóm dùng tên khác |
-| 3 | `pull.rebase` | `true` | Nhóm muốn giữ merge commit khi pull → `false` |
-| 4 | `fetch.prune` | `true` | Muốn tự kiểm soát → không đặt, chạy tay `git fetch --prune` (xem ghi chú ở [[#1. Cấu hình chung]]) |
-| 5 | `push.autoSetupRemote`, `rebase.autoStash`, `rerere.enabled` | Bật | — |
+| Tuỳ chọn | Mặc định | Chọn khác khi |
+|---|---|---|
+| Bản git tối thiểu | ≥ 2.36 | — |
+| Nhánh mặc định khi `git init` | `main` | Nhóm dùng tên khác |
+| `pull.rebase` | `true` | Nhóm muốn giữ merge commit khi pull → `false` |
+| `fetch.prune` | `true` | Muốn tự kiểm soát → không đặt, chạy tay `git fetch --prune` (xem ghi chú ở [[#1. Cấu hình chung]]) |
+| `push.autoSetupRemote`, `rebase.autoStash`, `rerere.enabled` | Bật | — |
 | 5b | `merge.conflictStyle` | `zdiff3` (git ≥ 2.35) | Quen kiểu cũ hai phía → `merge` | 
-| 6 | `core.autocrlf` | `input` | — (xuống dòng do `.gitattributes` của repo quyết định) |
-| 7 | gitignore global | Có | — |
-| 8 | Danh sách tài khoản trên máy | Liệt kê lúc áp dụng | — |
-| 9 | Cách tách tài khoản | Theo thư mục `~/work/<tài-khoản>/` | Repo không đặt theo thư mục được → theo remote (`hasconfig`) hoặc local của repo |
-| 10 | Email từng tài khoản | Cá nhân: noreply; công ty: email công ty | — |
-| 11 | Ký commit / tag | Bật, bằng SSH | Công ty bắt dùng GPG → `gpg.format openpgp` |
-| 12 | Passphrase cho SSH key | Có (laptop) | Máy dùng một mình, ổ đĩa đã mã hoá → có thể không |
-| 13 | Cài đặt bảo mật tài khoản GitHub (ẩn email, chặn push lộ email, Vigilant mode, 2FA) | Bật hết | Tài khoản công ty do công ty quản lý → theo công ty |
-| 14 | Tài khoản mặc định của GitHub CLI | Tài khoản dùng nhiều nhất | — |
+| `core.autocrlf` | `input` | — (xuống dòng do `.gitattributes` của repo quyết định) |
+| gitignore global | Có | — |
+| Danh sách tài khoản trên máy | Liệt kê lúc áp dụng | — |
+| Cách tách tài khoản | Theo thư mục `~/work/<tài-khoản>/` | Repo không đặt theo thư mục được → theo remote (`hasconfig`) hoặc local của repo |
+| Email từng tài khoản | Cá nhân: noreply; công ty: email công ty | — |
+| Ký commit / tag | Bật, bằng SSH | Công ty bắt dùng GPG → `gpg.format openpgp` |
+| Passphrase cho SSH key | Có (laptop) | Máy dùng một mình, ổ đĩa đã mã hoá → có thể không |
+| Cài đặt bảo mật tài khoản GitHub (ẩn email, chặn push lộ email, Vigilant mode, 2FA) | Bật hết | Tài khoản công ty do công ty quản lý → theo công ty |
+| Tài khoản mặc định của GitHub CLI | Tài khoản dùng nhiều nhất | — |
 
 ## Thiết lập
 

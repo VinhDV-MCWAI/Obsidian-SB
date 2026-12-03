@@ -25,7 +25,7 @@ Theo mô hình nhánh của dự án ([[Git - Nhánh#Nhánh dài hạn]]); khôn
 | `production` | Người dùng thật | Thật | CI, team `release` duyệt |
 
 - Mọi môi trường chạy **cùng một bản build**, chỉ khác giá trị cấu hình ([[Deploy - Quy trình triển khai#Nguyên tắc]]).
-- Mỗi môi trường có bí mật, tài khoản dịch vụ, bucket riêng; dùng chung thì lộ ở `stg` là lộ cả `production`. Nên tách tài khoản AWS riêng cho `production` (tuỳ chọn #2).
+- Mỗi môi trường có bí mật, tài khoản dịch vụ, bucket riêng; dùng chung thì lộ ở `stg` là lộ cả `production`. Nên tách tài khoản AWS riêng cho `production` (tuỳ chọn *Tách tài khoản cloud*).
 - Dữ liệu production chỉ xuống môi trường thấp hơn sau khi ẩn danh (tên, mail, số điện thoại, địa chỉ, thông tin thanh toán).
 - Môi trường thấp không gửi mail / tin nhắn thật cho người ngoài: mail đi vào Mailpit, hoặc chỉ cho phép địa chỉ của nhóm.
 
@@ -56,13 +56,13 @@ Người chưa từng deploy dự án làm theo README được trên sandbox m�
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Các môi trường | Theo mô hình nhánh của dự án | — | Hạ tầng |
-| 2 | Tách tài khoản cloud | Tài khoản riêng cho `production` | Dự án nhỏ, một tài khoản → tách bằng tiền tố tên + IAM theo môi trường | Cloud |
-| 3 | Dữ liệu `stg` | Seed giả | Cần dữ liệu giống thật để nghiệm thu → bản sao đã ẩn danh | Môi trường |
-| 4 | Giả lập AWS | Moto (không cần tài khoản) | Nhóm đã có tài khoản LocalStack, cần dịch vụ Moto không có → LocalStack | Repo |
-| 5 | Mail ở môi trường thấp | Mailpit | `stg` cần mail thật để khách kiểm → chỉ cho phép địa chỉ trong danh sách | Môi trường |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Các môi trường | Theo mô hình nhánh của dự án | — | Hạ tầng |
+| Tách tài khoản cloud | Tài khoản riêng cho `production` | Dự án nhỏ, một tài khoản → tách bằng tiền tố tên + IAM theo môi trường | Cloud |
+| Dữ liệu `stg` | Seed giả | Cần dữ liệu giống thật để nghiệm thu → bản sao đã ẩn danh | Môi trường |
+| Giả lập AWS | Moto (không cần tài khoản) | Nhóm đã có tài khoản LocalStack, cần dịch vụ Moto không có → LocalStack | Repo |
+| Mail ở môi trường thấp | Mailpit | `stg` cần mail thật để khách kiểm → chỉ cho phép địa chỉ trong danh sách | Môi trường |
 
 ## Thiết lập
 

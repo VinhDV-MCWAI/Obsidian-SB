@@ -14,7 +14,7 @@ cap_nhat: 2026-12-02
 
 ### Nhánh dài hạn
 
-Chọn **một** mô hình cho dự án (tuỳ chọn #1):
+Chọn **một** mô hình cho dự án (tuỳ chọn *Mô hình nhánh*):
 
 | Mô hình | Nhánh dài hạn | Dùng khi |
 |---|---|---|
@@ -73,20 +73,20 @@ Chặn tên sai: trên GitHub bằng ruleset R4 ([[Git - Bảo vệ nhánh và q
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Mô hình nhánh | C (theo môi trường) | Dự án nhỏ → A; một môi trường thử → B | Quy ước nhóm |
-| 2 | Danh sách nhánh dài hạn thật của dự án | Theo mô hình | Bỏ `trial` khi không có môi trường thử cho khách | Quy ước nhóm + GitHub |
-| 3 | Nhánh đóng vai production | `main` | Nhóm đã dùng `prod` | Quy ước nhóm |
-| 4 | Tiền tố nhánh việc | Theo loại commit (`feat/`, `fix/`…) | Nhóm đã quen `feature/`, `bugfix/` → giữ của nhóm, sửa regex | Quy ước nhóm |
-| 5 | Bắt buộc mã ticket trong tên | Không bắt buộc | Nhóm dùng hệ thống ticket cho mọi việc | Quy ước nhóm |
-| 6 | Định dạng mã ticket | `ABC-123` | Hệ thống khác (ví dụ `#123`) → sửa regex | Quy ước nhóm |
-| 7 | Cách cập nhật nhánh việc từ nhánh tích hợp | rebase | Nhánh có nhiều người cùng làm → merge | Máy |
-| 8 | Thời gian sống tối đa của nhánh việc | ~1 tuần | — | Quy ước nhóm |
-| 9 | Hotfix đưa ngược về nhánh dài hạn bằng | PR `main` → từng nhánh | Nhóm dùng cherry-pick | Quy ước nhóm |
-| 10 | Dọn nhánh remote cũ chưa merge | Hỏi chủ nhánh sau ~4 tuần | — | GitHub |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Mô hình nhánh | C (theo môi trường) | Dự án nhỏ → A; một môi trường thử → B | Quy ước nhóm |
+| Danh sách nhánh dài hạn thật của dự án | Theo mô hình | Bỏ `trial` khi không có môi trường thử cho khách | Quy ước nhóm + GitHub |
+| Nhánh đóng vai production | `main` | Nhóm đã dùng `prod` | Quy ước nhóm |
+| Tiền tố nhánh việc | Theo loại commit (`feat/`, `fix/`…) | Nhóm đã quen `feature/`, `bugfix/` → giữ của nhóm, sửa regex | Quy ước nhóm |
+| Bắt buộc mã ticket trong tên | Không bắt buộc | Nhóm dùng hệ thống ticket cho mọi việc | Quy ước nhóm |
+| Định dạng mã ticket | `ABC-123` | Hệ thống khác (ví dụ `#123`) → sửa regex | Quy ước nhóm |
+| Cách cập nhật nhánh việc từ nhánh tích hợp | rebase | Nhánh có nhiều người cùng làm → merge | Máy |
+| Thời gian sống tối đa của nhánh việc | ~1 tuần | — | Quy ước nhóm |
+| Hotfix đưa ngược về nhánh dài hạn bằng | PR `main` → từng nhánh | Nhóm dùng cherry-pick | Quy ước nhóm |
+| Dọn nhánh remote cũ chưa merge | Hỏi chủ nhánh sau ~4 tuần | — | GitHub |
 
-Tuỳ chọn #2–#6 phải khớp với ruleset ([[Git - Bảo vệ nhánh và quyền]]) và hook ([[Git - Hook local]]).
+Các tuỳ chọn từ *Danh sách nhánh dài hạn thật của dự án* tới *Định dạng mã ticket* phải khớp với ruleset ([[Git - Bảo vệ nhánh và quyền]]) và hook ([[Git - Hook local]]).
 
 ## Cách dùng
 
@@ -108,7 +108,7 @@ Làm khi nhánh tích hợp có thay đổi liên quan, và trước khi nhờ r
 
 ```bash
 git fetch origin
-git rebase origin/dev                 # nhánh chỉ mình dùng (tuỳ chọn #7)
+git rebase origin/dev                 # nhánh chỉ mình dùng (tuỳ chọn "Cách cập nhật nhánh việc từ nhánh tích hợp")
 git push --force-with-lease           # chỉ trên nhánh việc của mình
 
 # hoặc, nhánh có người khác cùng làm:

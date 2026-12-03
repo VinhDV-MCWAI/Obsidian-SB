@@ -62,18 +62,18 @@ Dự án cần duy trì phiên bản cũ (thư viện, app cài trên máy khác
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Quy tắc phiên bản | SemVer, tiền tố `v` | Ứng dụng nội bộ phát hành theo ngày → CalVer (`v2026.12.02`) | Quy ước nhóm |
-| 2 | Cách phát hành | Tag tay + GitHub Release ghi chú tự sinh | Muốn `CHANGELOG.md` trong repo + tự tính phiên bản → release-please (mô hình A, B) | Repo |
-| 3 | Ai tạo tag | Team `release`, bot CI | — | GitHub |
-| 4 | Ký tag | Có | — | Máy |
-| 5 | Bản thử `-rc.N` | Có, trước bản MINOR / MAJOR | Dự án nhỏ → bỏ | Quy ước nhóm |
-| 6 | Theo dõi bản trên production | GitHub Deployments / Environments | Nhóm muốn con trỏ trong git → tag `deployed/<môi-trường>` | GitHub |
-| 7 | Nhánh duy trì bản cũ `release/N.x` | Không | Thư viện / app cài trên máy khách | Repo |
-| 8 | Phiên bản nằm trong file (`package.json`…) | Không, lấy từ tag | Gói được xuất bản (npm, PyPI), app di động | Repo |
-| 9 | Phân loại ghi chú phát hành | Theo nhãn như `.github/release.yml` bên dưới | — | Repo |
-| 10 | Kiểm git trước triển khai | Có, script [[#Kiểm git trước triển khai]] | — | Repo / máy triển khai |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Quy tắc phiên bản | SemVer, tiền tố `v` | Ứng dụng nội bộ phát hành theo ngày → CalVer (`v2026.12.02`) | Quy ước nhóm |
+| Cách phát hành | Tag tay + GitHub Release ghi chú tự sinh | Muốn `CHANGELOG.md` trong repo + tự tính phiên bản → release-please (mô hình A, B) | Repo |
+| Ai tạo tag | Team `release`, bot CI | — | GitHub |
+| Ký tag | Có | — | Máy |
+| Bản thử `-rc.N` | Có, trước bản MINOR / MAJOR | Dự án nhỏ → bỏ | Quy ước nhóm |
+| Theo dõi bản trên production | GitHub Deployments / Environments | Nhóm muốn con trỏ trong git → tag `deployed/<môi-trường>` | GitHub |
+| Nhánh duy trì bản cũ `release/N.x` | Không | Thư viện / app cài trên máy khách | Repo |
+| Phiên bản nằm trong file (`package.json`…) | Không, lấy từ tag | Gói được xuất bản (npm, PyPI), app di động | Repo |
+| Phân loại ghi chú phát hành | Theo nhãn như `.github/release.yml` bên dưới | — | Repo |
+| Kiểm git trước triển khai | Có, script [[#Kiểm git trước triển khai]] | — | Repo / máy triển khai |
 
 ## Thiết lập
 
@@ -98,7 +98,9 @@ changelog:
       labels: ["*"]
 ```
 
-### Release-please (tuỳ chọn #2)
+### Release-please
+
+Theo tuỳ chọn *Cách phát hành*.
 
 Chỉ khi chọn: bot mở và cập nhật một PR phát hành trên `main` (đổi phiên bản + `CHANGELOG.md`), merge PR đó → tag + Release. Cần thêm:
 

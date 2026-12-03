@@ -79,7 +79,6 @@ Dự án cho AI commit local → quy tắc dự án ghi: qua lệnh nào, chỉ 
 
 - [ ] Mỗi commit một mục đích, build được; lỗi thấy trong lúc refactor → commit riêng.
 - [ ] Không commit bí mật, `.env`, dump DB, file build, file cá nhân (`.me/`).
-- [ ] Không dòng ghi công AI nếu nhóm không muốn.
 - [ ] Phá tương thích: `feat(api)!:` + `BREAKING CHANGE:`.
 
 ## Pull request

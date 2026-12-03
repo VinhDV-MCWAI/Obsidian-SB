@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** tự chạy kiểm tra nhanh trên máy ở các mốc commit, push, pull để bắt lỗi trước khi code rời máy, và nhắc việc dễ quên (thiếu biến môi trường, lockfile đổi). Hook là **lớp phụ**, tắt được; lớp bắt buộc là CI và luật repo: [[Playbook common - Các lớp kiểm tra]].
+**Tác dụng:** tự chạy kiểm tra nhanh trên máy ở các mốc commit, push, pull để bắt lỗi trước khi code rời máy, và nhắc việc dễ quên (thiếu biến môi trường, lockfile đổi). Hook là **lớp phụ**, tắt được; lớp bắt buộc là CI và luật repo: [[Review nền tảng - Lớp tích hợp#Các lớp]].
 
 **Dùng khi:** repo mới; thêm / bỏ một kiểm tra; repo đã có hook của nhóm; máy mới clone repo về.
 
@@ -33,7 +33,7 @@ Thứ tự đọc cấu hình: `lefthook.yml` → `lefthook-local.yml` (sau đè
 | `pre-push` | `git push` | Chặn push thẳng nhánh dài hạn; kiểm tên nhánh; type check; test phần bị ảnh hưởng | Có |
 | `post-merge`, `post-rewrite` | Sau `git pull` (merge / rebase) | Cảnh báo `.env` thiếu khoá so với `.env.example`; nhắc cài lại dependency khi lockfile đổi | **Không**, chỉ in cảnh báo |
 
-- Mọi lệnh kiểm tra gọi **script của dự án** (ví dụ `npm run lint`), cùng lệnh CI gọi: [[Playbook common - Các lớp kiểm tra#Không chạy trùng]].
+- Mọi lệnh kiểm tra gọi **script của dự án** (ví dụ `npm run lint`), cùng lệnh CI gọi: [[Review nền tảng - Vòng đời kiểm tra#Không chạy trùng]].
 - `pre-commit` mục tiêu vài giây. Bước chậm (test, build) để `pre-push` hoặc chỉ ở CI.
 - Hook lỗi do chính nó (công cụ chưa cài, cấu hình hỏng) → in hướng dẫn cài; hook `post-*` không bao giờ chặn.
 - Có cách bỏ qua một lần cho lúc khẩn cấp ([[#Cách dùng]]); CI vẫn chặn những gì hook bỏ qua.
@@ -56,23 +56,23 @@ Cài lefthook trên máy, đặt `lefthook.yml` trong repo nhưng **không commi
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Trình quản lý hook | lefthook | Nhóm đã dùng husky / pre-commit → dùng của nhóm | Repo |
-| 2 | Chế độ | Chung (commit `lefthook.yml`) | Là thành viên, nhóm không dùng hook → cá nhân | Repo / máy |
-| 3 | Cách cài lefthook | Dự án Node → gói npm; còn lại → bản cài trên máy | — | Repo / máy |
-| 4 | `pre-commit`: format | Bật, tự stage lại file đã sửa | Dự án không có formatter | Repo |
-| 5 | `pre-commit`: lint file đã stage | Bật | — | Repo |
-| 6 | `pre-commit`: quét bí mật (gitleaks) | Bật | — ([[Git - Bảo mật và lộ bí mật]]) | Repo |
-| 7 | `commit-msg`: kiểm commit message | Bật | — ([[Git - Commit#Tuỳ chọn áp dụng]] #7) | Repo |
-| 8 | `pre-push`: chặn push nhánh dài hạn | Bật | — (vẫn bật dù có ruleset: báo sớm, đỡ một lượt chờ server) | Repo |
-| 9 | `pre-push`: kiểm tên nhánh | Bật | Nhóm không quy định tên nhánh | Repo |
-| 10 | `pre-push`: type check | Bật nếu ngôn ngữ có | — | Repo |
-| 11 | `pre-push`: test | Bật, chỉ phần bị ảnh hưởng nếu công cụ test hỗ trợ | Test quá chậm → chỉ ở CI | Repo |
-| 12 | `post-merge` / `post-rewrite`: so `.env` với `.env.example` | Bật | Dự án không có `.env` | Repo |
-| 13 | `post-merge` / `post-rewrite`: nhắc cài dependency khi lockfile đổi | Bật | — | Repo |
-| 14 | Ghi đè cá nhân bằng `lefthook-local.yml` | Cho phép, có trong `.gitignore` | — | Repo / máy |
-| 15 | Tắt lefthook trên CI | `LEFTHOOK=0` trong môi trường CI | — ([[Git - CI]]) | CI |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Trình quản lý hook | lefthook | Nhóm đã dùng husky / pre-commit → dùng của nhóm | Repo |
+| Chế độ | Chung (commit `lefthook.yml`) | Là thành viên, nhóm không dùng hook → cá nhân | Repo / máy |
+| Cách cài lefthook | Dự án Node → gói npm; còn lại → bản cài trên máy | — | Repo / máy |
+| `pre-commit`: format | Bật, tự stage lại file đã sửa | Dự án không có formatter | Repo |
+| `pre-commit`: lint file đã stage | Bật | — | Repo |
+| `pre-commit`: quét bí mật (gitleaks) | Bật | — ([[Git - Bảo mật và lộ bí mật]]) | Repo |
+| `commit-msg`: kiểm commit message | Bật | — ([[Git - Commit#Tuỳ chọn áp dụng]]: *Công cụ kiểm commit message*) | Repo |
+| `pre-push`: chặn push nhánh dài hạn | Bật | — (vẫn bật dù có ruleset: báo sớm, đỡ một lượt chờ server) | Repo |
+| `pre-push`: kiểm tên nhánh | Bật | Nhóm không quy định tên nhánh | Repo |
+| `pre-push`: type check | Bật nếu ngôn ngữ có | — | Repo |
+| `pre-push`: test | Bật, chỉ phần bị ảnh hưởng nếu công cụ test hỗ trợ | Test quá chậm → chỉ ở CI | Repo |
+| `post-merge` / `post-rewrite`: so `.env` với `.env.example` | Bật | Dự án không có `.env` | Repo |
+| `post-merge` / `post-rewrite`: nhắc cài dependency khi lockfile đổi | Bật | — | Repo |
+| Ghi đè cá nhân bằng `lefthook-local.yml` | Cho phép, có trong `.gitignore` | — | Repo / máy |
+| Tắt lefthook trên CI | `LEFTHOOK=0` trong môi trường CI | — ([[Git - CI]]) | CI |
 
 ## Thiết lập
 

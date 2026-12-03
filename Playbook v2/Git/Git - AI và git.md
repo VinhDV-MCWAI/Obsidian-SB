@@ -14,7 +14,7 @@ cap_nhat: 2026-12-02
 
 ### Mức quyền
 
-Mỗi dự án chọn **một** mức (tuỳ chọn #1), ghi vào bản ghi thiết lập ([[Playbook common - Áp dụng vào dự án#Bản ghi thiết lập]]). Không ghi → **mức 0**. Lời dặn lúc giao việc có thể nâng mức **cho riêng việc đó**.
+Mỗi dự án chọn **một** mức (tuỳ chọn *Mức quyền của AI*), ghi vào bản ghi thiết lập ([[Playbook common - Áp dụng vào dự án#Bản ghi thiết lập]]). Không ghi → **mức 0**. Lời dặn lúc giao việc có thể nâng mức **cho riêng việc đó**.
 
 | Mức | AI được làm thêm | Mặc định cho |
 |---|---|---|
@@ -38,8 +38,8 @@ Mỗi dự án chọn **một** mức (tuỳ chọn #1), ghi vào bản ghi thi�
 2. Stage **từng file cụ thể**; không `git add -A` / `git add .`.
 3. Chạy kiểm tra của dự án trên phần đã đổi, để hook chạy bình thường; hook báo lỗi → sửa, không bỏ qua.
 4. Review trước khi commit ([[Git - Review và duyệt#AI review]]).
-5. Dự án dùng extension editor để quét (SonarQube for IDE…): mở các file sắp commit, chờ extension quét xong, đọc kết quả rồi mới commit ([[Playbook common - Các lớp kiểm tra#Quét editor]]).
-6. Commit message theo [[Git - Commit#Định dạng]]; dòng ghi công AI theo tuỳ chọn #4.
+5. Dự án dùng extension editor để quét (SonarQube for IDE…): mở các file sắp commit, chờ extension quét xong, đọc kết quả rồi mới commit ([[Review nền tảng - Lớp tích hợp#Quét editor]]).
+6. Commit message theo [[Git - Commit#Định dạng]].
 7. Báo lại: commit nào, file nào, kiểm tra nào đã chạy và kết quả.
 
 ### Mỗi việc một phiên, một nhánh, một thư mục
@@ -63,18 +63,19 @@ AI dùng `gh` bằng tài khoản đang đăng nhập → trước khi push / m�
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Mức quyền của AI | Công ty: 0; cá nhân: 1 | Tôi cho phép cao hơn | Bản ghi thiết lập |
-| 2 | Chặn lệnh nguy hiểm bằng cấu hình công cụ AI | Có | Công cụ AI không hỗ trợ → chỉ dựa vào quy ước | Máy / repo |
-| 3 | Mỗi phiên song song một worktree | Có | Chỉ chạy một phiên mỗi lúc | Máy |
-| 4 | Dòng ghi công AI (`Co-authored-by`) | Theo quy ước nhóm; không có quy ước → tắt | Nhóm muốn ghi nhận AI | Cấu hình công cụ AI ([[Git - Commit#Tuỳ chọn áp dụng]] #6) |
-| 5 | AI tự chạy review trước commit | Có | — | Quy ước |
-| 6 | Công cụ AI được dùng với code dự án | Theo [[Git - Review và duyệt#Tuỳ chọn áp dụng]] #6 | — | Quy ước công ty |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Mức quyền của AI | Công ty: 0; cá nhân: 1 | Tôi cho phép cao hơn | Bản ghi thiết lập |
+| Chặn lệnh nguy hiểm bằng cấu hình công cụ AI | Có | Công cụ AI không hỗ trợ → chỉ dựa vào quy ước | Máy / repo |
+| Mỗi phiên song song một worktree | Có | Chỉ chạy một phiên mỗi lúc | Máy |
+| AI tự chạy review trước commit | Có | — | Quy ước |
+| Công cụ AI được dùng với code dự án | Theo [[Git - Review và duyệt#Tuỳ chọn áp dụng]]: *Được gửi code cho dịch vụ AI nào* | — | Quy ước công ty |
 
 ## Thiết lập
 
-### Chặn lệnh bằng cấu hình công cụ AI (tuỳ chọn #2)
+### Chặn lệnh bằng cấu hình công cụ AI
+
+Theo tuỳ chọn *Chặn lệnh nguy hiểm bằng cấu hình công cụ AI*.
 
 Mỗi công cụ AI có cách riêng. Ví dụ Claude Code, file `.claude/settings.json` của dự án (hoặc `.claude/settings.local.json` nếu không commit):
 

@@ -39,22 +39,22 @@ cap_nhat: 2026-12-02
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Công cụ | Dependabot | Cần hệ sinh thái Dependabot không hỗ trợ, repo không ở GitHub, muốn bảng tổng hợp → Renovate | Repo |
-| 2 | Dependabot alerts + dependency graph | Bật | — | GitHub |
-| 3 | Dependabot security updates | Bật | — | GitHub |
-| 4 | Gom nhóm vá bảo mật | Bật | — | GitHub + repo |
-| 5 | Hệ sinh thái cần theo dõi | Mọi hệ sinh thái dự án dùng + `github-actions` (+ `docker` nếu có Dockerfile) | — | Repo |
-| 6 | Nhánh đích của cập nhật phiên bản | `dev` | Mô hình một nhánh → bỏ `target-branch` | Repo |
-| 7 | Lịch | Gói: hằng tuần; action CI: hằng tháng | Dự án ít thay đổi → hằng tháng | Repo |
-| 8 | Gom nhóm minor + patch | Có, mỗi hệ sinh thái một nhóm | — | Repo |
-| 9 | Cooldown | 7 ngày; major 30 ngày | — | Repo |
-| 10 | Số PR mở tối đa | 5 | — | Repo |
-| 11 | Nhãn, tiền tố commit | `dependencies`; `build(deps)` / `ci(deps)` | — | Repo |
-| 12 | Tự merge | Minor + patch, sau CI + người duyệt | Không tin bộ test → tắt | Repo + GitHub |
-| 13 | Ai duyệt PR dependency | Người trực theo tuần / `leads` | — | Quy ước nhóm |
-| 14 | Kiểm dependency mới trong PR (dependency review) | Bật nếu có (repo public, hoặc private có Code Security) | Không có gói → bỏ | Repo |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Công cụ | Dependabot | Cần hệ sinh thái Dependabot không hỗ trợ, repo không ở GitHub, muốn bảng tổng hợp → Renovate | Repo |
+| Dependabot alerts + dependency graph | Bật | — | GitHub |
+| Dependabot security updates | Bật | — | GitHub |
+| Gom nhóm vá bảo mật | Bật | — | GitHub + repo |
+| Hệ sinh thái cần theo dõi | Mọi hệ sinh thái dự án dùng + `github-actions` (+ `docker` nếu có Dockerfile) | — | Repo |
+| Nhánh đích của cập nhật phiên bản | `dev` | Mô hình một nhánh → bỏ `target-branch` | Repo |
+| Lịch | Gói: hằng tuần; action CI: hằng tháng | Dự án ít thay đổi → hằng tháng | Repo |
+| Gom nhóm minor + patch | Có, mỗi hệ sinh thái một nhóm | — | Repo |
+| Cooldown | 7 ngày; major 30 ngày | — | Repo |
+| Số PR mở tối đa | 5 | — | Repo |
+| Nhãn, tiền tố commit | `dependencies`; `build(deps)` / `ci(deps)` | — | Repo |
+| Tự merge | Minor + patch, sau CI + người duyệt | Không tin bộ test → tắt | Repo + GitHub |
+| Ai duyệt PR dependency | Người trực theo tuần / `leads` | — | Quy ước nhóm |
+| Kiểm dependency mới trong PR (dependency review) | Bật nếu có (repo public, hoặc private có Code Security) | Không có gói → bỏ | Repo |
 
 ## Thiết lập
 
@@ -116,7 +116,9 @@ Liên quan ở các file khác:
 - CI cho phép cặp `main:dependabot/*` (vá bảo mật): [[Git - CI#2. .github/workflows/ci.yml]].
 - Workflow chạy từ PR của Dependabot chỉ đọc được **Dependabot secrets** (Settings → Secrets → Dependabot), không đọc được Actions secrets → job cần secret phải thêm secret vào mục Dependabot.
 
-### 3. Tự merge (tuỳ chọn #12)
+### 3. Tự merge
+
+Theo tuỳ chọn *Tự merge*.
 
 `.github/workflows/dependabot-automerge.yml`:
 
@@ -140,7 +142,7 @@ jobs:
         run: gh pr merge --auto --squash "$PR_URL"
 ```
 
-Lệnh này chỉ **bật** auto-merge; PR merge khi đủ điều kiện ruleset (CI xanh + người duyệt). Không cho bot tự duyệt (CI tuỳ chọn #18 tắt): một người duyệt nhanh theo [[#Review PR dependency]].
+Lệnh này chỉ **bật** auto-merge; PR merge khi đủ điều kiện ruleset (CI xanh + người duyệt). Không cho bot tự duyệt ([[Git - CI#Tuỳ chọn áp dụng]]: *Cho Actions tạo / duyệt PR* tắt): một người duyệt nhanh theo [[#Review PR dependency]].
 
 ## Cách dùng
 
@@ -175,7 +177,7 @@ Sau khi merge vá bảo mật vào `main`: mở PR `main` → `trial` / `stg` / 
 
 - **Dependabot** (alerts, security updates, version updates); **dependabot/fetch-metadata**.
 - **Renovate**: thay thế, cấu hình phong phú hơn, có bảng tổng hợp.
-- **actions/dependency-review-action**: chặn PR thêm dependency có lỗ hổng (tuỳ chọn #14).
+- **actions/dependency-review-action**: chặn PR thêm dependency có lỗ hổng (tuỳ chọn *Kiểm dependency mới trong PR (dependency review)*).
 
 ## Nguồn
 

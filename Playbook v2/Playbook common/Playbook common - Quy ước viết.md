@@ -28,7 +28,13 @@ Playbook v2/
 │   └── Git common/                    ← chung trong phạm vi Git
 │       ├── Git common.md              ← bản đồ
 │       └── Git common - <chủ đề>.md
-└── Deploy/                            ← phần sau này, cùng cấu trúc
+├── Review/                            ← phần viết như sách
+│   ├── Review.md                      ← mục lục
+│   ├── Review nền tảng/               ← một chương
+│   │   ├── Review nền tảng.md         ← bản đồ chương
+│   │   └── Review nền tảng - <chủ đề>.md
+│   └── Review common/                 ← tra cứu chung của sách
+└── Deploy/                            ← phần khác, cùng cấu trúc
 ```
 
 - **Tên thư mục = tên bản đồ = tiền tố tên file** bên trong (`Git/` → `Git.md` → `Git - …`).
@@ -38,7 +44,8 @@ Playbook v2/
 
 Mỗi thư mục có **một bản đồ**: note cùng tên thư mục, nằm **trong** thư mục đó (kiểu *folder note* của Obsidian, đóng vai README). Bản đồ như một đường dẫn: AI đi từ bản đồ gốc → bản đồ phần → file → mục, chỉ nạp đúng thứ cần ([[Playbook v2#Cách đọc]]).
 
-- Bản đồ chỉ có: một câu mô tả, link lên bản đồ cấp trên, bảng link tới **cấp ngay dưới**. Không mô tả nội dung của cấp sâu hơn; cấp nào tự mô tả mình.
+- Bản đồ chỉ có: một câu mô tả, bảng link tới **cấp ngay dưới**. Không mô tả nội dung của cấp sâu hơn; cấp nào tự mô tả mình.
+- Không link lên bản đồ cấp trên: AI đọc từ gốc xuống nên đã đi qua cấp trên; người xem dùng backlinks của Obsidian.
 - Mỗi dòng "làm gì" nói **dùng để làm gì** theo cách người dùng sẽ yêu cầu (ví dụ "viết / sửa / refactor tài liệu Playbook"), không nói vai trò trong cấu trúc ("dùng chung", "common"), đủ rõ để AI chọn đúng mà không phải mở thử.
 - Không thêm bảng hay mục khác vào bản đồ.
 - Thêm / đổi tên / xoá file → sửa bản đồ **trong cùng lần sửa**. Không có trong bản đồ = AI không biết tới.
@@ -52,12 +59,23 @@ cap_nhat: YYYY-MM-DD
 ---
 # <Tên thư mục>
 
-<1 câu: thư mục chứa gì.> Bản đồ cấp trên: [[<bản đồ cha>]].
+<1 câu: thư mục chứa gì.>
 
 | File | Làm gì |
 |---|---|
 | [[<file hoặc bản đồ con>]] | <một dòng> |
 ```
+
+#### Phần viết như một cuốn sách
+
+Phần lớn, có nhiều bước hoặc nhiều nhóm (ví dụ [[Review]]) viết như một cuốn sách:
+
+- Mỗi **chương** là một thư mục con có bản đồ riêng (menu con). Tên thư mục theo quy tắc chung: `Review nền tảng/` → `Review nền tảng.md` → `Review nền tảng - …`.
+- Chương chia theo nhóm (ví dụ [[Review danh mục]]): nhóm có từ hai file trở lên → thư mục con có bản đồ riêng (`Review dữ liệu/` → `Review dữ liệu.md` → `Review dữ liệu - …`); nhóm một file → file thẳng trong chương (`Review danh mục - <nhóm>.md`).
+- Bản đồ của phần là **mục lục**: các dòng xếp theo thứ tự đọc, cột đầu đặt tên *Chương*, mô tả mở đầu bằng việc của chương ("Hiểu: …", "Tra: …").
+- Không đánh số chương ("Chương 3", "chương 1") ở bất cứ đâu; thứ tự đọc là thứ tự dòng trong mục lục. Nhắc tới chương khác → link tên chương (`[[Review danh mục]]`). Đổi thứ tự / thêm chương chỉ sửa mục lục.
+- Bản đồ chương ghi "đọc theo thứ tự" khi các file nối tiếp nhau; các file tra cứu thì không cần.
+- Thuật ngữ và tra cứu dùng chung cho cả sách nằm trong thư mục chung của phần (`Review common/`), đặt dòng cuối mục lục.
 
 Riêng bản đồ gốc [[Playbook v2]] có thêm mục *Cách đọc*: quy tắc đọc đệ quy dùng cho mọi yêu cầu. Sửa cấu trúc bản đồ / tiêu đề mục → kiểm lại mục đó còn đúng.
 
@@ -74,6 +92,7 @@ Riêng bản đồ gốc [[Playbook v2]] có thêm mục *Cách đọc*: quy t�
 
 - **Link viết ngay tại chỗ cần**, trong câu hoặc dòng đang nói tới; không gom thành mục "Liên quan" cuối file.
 - Link tới mục cụ thể khi có thể: `[[File#Heading]]`, chữ của heading phải khớp.
+- Không tham chiếu bằng số thứ tự kiểu `#4`, "tuỳ chọn #5". Link tới mục (`[[File#Mục]]`) hoặc gọi đúng tên dòng / tuỳ chọn, để người đọc không phải mở file khác rồi đếm dòng.
 - Tên mục (heading) **không dùng định dạng** (backtick, in đậm, link) để link tới được và không gãy.
 - Link trong khối code không bấm được → đặt link ở dòng chữ ngay trên / dưới khối code.
 - Nguồn tham khảo bên ngoài (tài liệu chính thức) để cuối file, mục **Nguồn**.
@@ -133,8 +152,8 @@ Playbook được mang vào từng dự án / máy / tài khoản theo quy trìn
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
 ```
 
 ### Quy tắc viết

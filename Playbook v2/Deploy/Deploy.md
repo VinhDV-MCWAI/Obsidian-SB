@@ -4,7 +4,7 @@ cap_nhat: 2026-12-03
 ---
 # Deploy
 
-Đưa một bản đã qua CI lên một môi trường. Bản đồ cấp trên: [[Playbook v2]].
+Đưa một bản đã qua CI lên một môi trường.
 
 | File | Làm gì |
 |---|---|

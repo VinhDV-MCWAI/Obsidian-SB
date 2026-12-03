@@ -36,24 +36,24 @@ cap_nhat: 2026-12-02
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Cột "Ở đâu": Repo = commit vào repo; GitHub = cài đặt cần quyền admin.
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Tạo từ repo mẫu | Có, nếu đã có repo mẫu | Chưa có mẫu → tạo trống, sau đó cân nhắc biến repo này thành mẫu | GitHub |
-| 2 | Chế độ hiển thị | Private | Mã nguồn mở → Public | GitHub |
-| 3 | Nhánh mặc định | `main` | Nhóm đã dùng tên khác | GitHub |
-| 4 | Kiểu merge được bật | Theo [[Git - Merge và xung đột]] | — | GitHub |
-| 5 | Allow auto-merge | Bật | Không dùng bot / auto-merge | GitHub |
-| 6 | Tự xoá nhánh sau merge | Bật | — | GitHub |
-| 7 | Gợi ý cập nhật nhánh PR | Bật | — | GitHub |
-| 8 | Wiki / Projects / Discussions | Tắt | Nhóm dùng thật | GitHub |
-| 9 | `README.md` theo [[#README]] | Có | — | Repo |
-| 10 | `.gitignore` theo [[#.gitignore]] | Có | — | Repo |
-| 11 | Commit cấu hình editor dùng chung (`.vscode/`) | Chỉ `extensions.json`, `settings.json` | Nhóm không thống nhất editor → không commit | Repo |
-| 12 | `.gitattributes` theo [[#.gitattributes]] | Có | — | Repo |
-| 13 | Git LFS | Không | Repo bắt buộc chứa file lớn / nhị phân hay đổi | Repo |
-| 14 | `.env.example` (và `.example` cho mọi file cấu hình có bí mật) | Có | Dự án không có biến môi trường | Repo |
-| 15 | `CODEOWNERS` | Có | Repo một người → không cần | Repo |
-| 16 | Mẫu PR, mẫu issue | Có | — | Repo ([[Git - Pull request]]) |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Tạo từ repo mẫu | Có, nếu đã có repo mẫu | Chưa có mẫu → tạo trống, sau đó cân nhắc biến repo này thành mẫu | GitHub |
+| Chế độ hiển thị | Private | Mã nguồn mở → Public | GitHub |
+| Nhánh mặc định | `main` | Nhóm đã dùng tên khác | GitHub |
+| Kiểu merge được bật | Theo [[Git - Merge và xung đột]] | — | GitHub |
+| Allow auto-merge | Bật | Không dùng bot / auto-merge | GitHub |
+| Tự xoá nhánh sau merge | Bật | — | GitHub |
+| Gợi ý cập nhật nhánh PR | Bật | — | GitHub |
+| Wiki / Projects / Discussions | Tắt | Nhóm dùng thật | GitHub |
+| `README.md` theo [[#README]] | Có | — | Repo |
+| `.gitignore` theo [[#.gitignore]] | Có | — | Repo |
+| Commit cấu hình editor dùng chung (`.vscode/`) | Chỉ `extensions.json`, `settings.json` | Nhóm không thống nhất editor → không commit | Repo |
+| `.gitattributes` theo [[#.gitattributes]] | Có | — | Repo |
+| Git LFS | Không | Repo bắt buộc chứa file lớn / nhị phân hay đổi | Repo |
+| `.env.example` (và `.example` cho mọi file cấu hình có bí mật) | Có | Dự án không có biến môi trường | Repo |
+| `CODEOWNERS` | Có | Repo một người → không cần | Repo |
+| Mẫu PR, mẫu issue | Có | — | Repo ([[Git - Pull request]]) |
 
 Các file nền còn lại (hook, CI, Dependabot) có bảng tuỳ chọn riêng trong file của chúng, xem cột "Nội dung chi tiết" ở [[#File nền]].
 

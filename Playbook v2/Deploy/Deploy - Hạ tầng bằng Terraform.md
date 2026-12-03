@@ -22,7 +22,7 @@ cap_nhat: 2026-12-03
 ### Plan và apply
 
 - Luôn `plan -out=tfplan` rồi `apply tfplan`: áp dụng đúng thứ đã xem. State đổi sau khi plan thì Terraform từ chối plan cũ.
-- Plan có xoá / tạo lại thì dừng, người duyệt xác nhận rồi mới chạy với `ALLOW_DESTROY=1` ([[#Script plan]]). Cách soi plan: [[Review - Hạ tầng và cấu hình]].
+- Plan có xoá / tạo lại thì dừng, người duyệt xác nhận rồi mới chạy với `ALLOW_DESTROY=1` ([[#Script plan]]). Cách soi plan: [[Review danh mục - Hạ tầng và triển khai#IaC]].
 - Apply qua CI sau khi PR merge; `production` chờ team `release` duyệt, cùng khoá `concurrency` với deploy ứng dụng ([[Deploy - Quy trình triển khai#Khoá deploy]]).
 - Thay đổi vừa hạ tầng vừa ứng dụng: apply hạ tầng trước, deploy ứng dụng sau, và hạ tầng mới phải chạy được với bản ứng dụng đang chạy.
 
@@ -57,14 +57,14 @@ DB, bucket có dữ liệu, cấu hình gửi mail, DNS:
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Công cụ | Terraform | Cần giấy phép mã nguồn mở (MPL) → OpenTofu, cú pháp gần như giống | Repo |
-| 2 | Nơi lưu state | S3 + `use_lockfile` | Không dùng AWS → backend của cloud đó (GCS, azurerm); nhóm dùng HCP Terraform → backend `cloud` | Cloud |
-| 3 | Tách môi trường | Mỗi môi trường một thư mục `infra/envs/<môi trường>/`, dùng chung `infra/modules/` | Các môi trường giống hệt nhau, chỉ khác biến → workspaces | Repo |
-| 4 | Nơi apply | CI, sau khi merge | Dự án cá nhân → apply ở máy, cùng script | Repo |
-| 5 | Chặn plan có xoá | Chặn, cần `ALLOW_DESTROY=1` | — | Repo |
-| 6 | Kiểm lệch | Mỗi ngày | Hạ tầng ít đổi → mỗi tuần | Repo |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Công cụ | Terraform | Cần giấy phép mã nguồn mở (MPL) → OpenTofu, cú pháp gần như giống | Repo |
+| Nơi lưu state | S3 + `use_lockfile` | Không dùng AWS → backend của cloud đó (GCS, azurerm); nhóm dùng HCP Terraform → backend `cloud` | Cloud |
+| Tách môi trường | Mỗi môi trường một thư mục `infra/envs/<môi trường>/`, dùng chung `infra/modules/` | Các môi trường giống hệt nhau, chỉ khác biến → workspaces | Repo |
+| Nơi apply | CI, sau khi merge | Dự án cá nhân → apply ở máy, cùng script | Repo |
+| Chặn plan có xoá | Chặn, cần `ALLOW_DESTROY=1` | — | Repo |
+| Kiểm lệch | Mỗi ngày | Hạ tầng ít đổi → mỗi tuần | Repo |
 
 ## Thiết lập
 
@@ -148,7 +148,7 @@ echo "✔ Plan lưu ở $1/tfplan. Áp dụng: terraform -chdir=$1 apply -input=
 ## Công cụ
 
 - Terraform ≥ 1.11 (hoặc OpenTofu), `jq`.
-- Lint: [[Playbook common - Các lớp kiểm tra#Danh mục kiểm tra]].
+- Lint: [[Review danh mục - Hạ tầng và triển khai#IaC]].
 
 ## Nguồn
 

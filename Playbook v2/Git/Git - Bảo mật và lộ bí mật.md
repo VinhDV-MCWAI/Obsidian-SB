@@ -44,17 +44,17 @@ Mỗi thứ có nơi gốc riêng, ở đây chỉ để thấy đủ bức tran
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Secret scanning của GitHub | Bật | Repo private không mua Secret Protection → không có; dựa vào gitleaks | GitHub |
-| 2 | Push protection của repo | Bật | Như #1 | GitHub |
-| 3 | Push protection cho tài khoản cá nhân | Bật | — | Tài khoản GitHub |
-| 4 | gitleaks ở hook `pre-commit` | Bật | — ([[Git - Hook local#Tuỳ chọn áp dụng]] #6) | Repo |
-| 5 | gitleaks ở CI | Bật | — ([[Git - CI#Tuỳ chọn áp dụng]] #11) | Repo |
-| 6 | File cấu hình gitleaks dùng chung | `.gitleaks.toml` mở rộng bộ luật mặc định | Không có dương tính giả → chưa cần | Repo |
-| 7 | Quét lỗ hổng code (CodeQL) | Bật (default setup) | Repo private không mua Code Security → bỏ, hoặc dùng công cụ khác | GitHub |
-| 8 | Người xử lý khi lộ bí mật | Chủ dự án + người quản lý dịch vụ bị lộ | — | Quy ước nhóm |
-| 9 | Nơi ghi lại sự cố | Bản ghi thiết lập / tài liệu sự cố của dự án | — | Repo / riêng |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Secret scanning của GitHub | Bật | Repo private không mua Secret Protection → không có; dựa vào gitleaks | GitHub |
+| Push protection của repo | Bật | Như *Secret scanning của GitHub* | GitHub |
+| Push protection cho tài khoản cá nhân | Bật | — | Tài khoản GitHub |
+| gitleaks ở hook `pre-commit` | Bật | — ([[Git - Hook local#Tuỳ chọn áp dụng]]: *`pre-commit`: quét bí mật (gitleaks)*) | Repo |
+| gitleaks ở CI | Bật | — ([[Git - CI#Tuỳ chọn áp dụng]]: *Quét bí mật trong CI*) | Repo |
+| File cấu hình gitleaks dùng chung | `.gitleaks.toml` mở rộng bộ luật mặc định | Không có dương tính giả → chưa cần | Repo |
+| Quét lỗ hổng code (CodeQL) | Bật (default setup) | Repo private không mua Code Security → bỏ, hoặc dùng công cụ khác | GitHub |
+| Người xử lý khi lộ bí mật | Chủ dự án + người quản lý dịch vụ bị lộ | — | Quy ước nhóm |
+| Nơi ghi lại sự cố | Bản ghi thiết lập / tài liệu sự cố của dự án | — | Repo / riêng |
 
 Gói: secret scanning, push protection, CodeQL **miễn phí cho repo public**. Repo **private** cần mua *GitHub Secret Protection* (bí mật) và *GitHub Code Security* (CodeQL); gói Team mua được từ 04/2025, tính theo số người commit. Kiểm giá hiện hành trước khi đề xuất.
 
@@ -64,12 +64,12 @@ Gói: secret scanning, push protection, CodeQL **miễn phí cho repo public**. 
 
 Settings → Advanced Security (tên cũ: Code security and analysis):
 
-- [x] Secret Protection → Secret scanning (tuỳ chọn #1)
-  - [x] Push protection (tuỳ chọn #2)
-- [x] Code scanning → CodeQL analysis → **Default** (tuỳ chọn #7)
+- [x] Secret Protection → Secret scanning (tuỳ chọn *Secret scanning của GitHub*)
+  - [x] Push protection (tuỳ chọn *Push protection của repo*)
+- [x] Code scanning → CodeQL analysis → **Default** (tuỳ chọn *Quét lỗ hổng code (CodeQL)*)
 - Dependabot: [[Git - Cập nhật dependency tự động]].
 
-Tài khoản cá nhân (tuỳ chọn #3): Settings → Code security → *Push protection for yourself* → bật.
+Tài khoản cá nhân (tuỳ chọn *Push protection cho tài khoản cá nhân*): Settings → Code security → *Push protection for yourself* → bật.
 
 ### 2. gitleaks
 
@@ -83,7 +83,7 @@ Cài trên máy:
 
 Lệnh dùng ở hook: [[Git - Hook local#2. lefthook.yml]]; ở CI: [[Git - CI#2. .github/workflows/ci.yml]].
 
-`.gitleaks.toml` (tuỳ chọn #6), giữ bộ luật mặc định, chỉ thêm phần riêng:
+`.gitleaks.toml` (tuỳ chọn *File cấu hình gitleaks dùng chung*), giữ bộ luật mặc định, chỉ thêm phần riêng:
 
 ```toml
 [extend]
@@ -132,7 +132,7 @@ Làm **theo thứ tự**:
 5. **Quyết định có viết lại lịch sử không:**
    - Đã thu hồi và bí mật vô hiệu → **thường không cần**; đóng cảnh báo secret scanning với lý do *Revoked*.
    - Thứ **không thu hồi được** (dữ liệu cá nhân, dữ liệu khách hàng, file nội bộ) → viết lại lịch sử ([[#Viết lại lịch sử]]).
-6. **Ghi lại sự cố** (tuỳ chọn #9): lộ gì, lúc nào, đã làm gì; thêm luật / mẫu để lần sau chặn được sớm hơn.
+6. **Ghi lại sự cố** (tuỳ chọn *Nơi ghi lại sự cố*): lộ gì, lúc nào, đã làm gì; thêm luật / mẫu để lần sau chặn được sớm hơn.
 
 ### Viết lại lịch sử
 

@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** quy định rõ **ai, bằng tài khoản nào, được làm gì, trên nhánh / tag nào**, rồi cài luật trên GitHub để chỉ đúng những việc đó được phép. Đây là lớp **không bỏ qua được**: [[Playbook common - Các lớp kiểm tra]].
+**Tác dụng:** quy định rõ **ai, bằng tài khoản nào, được làm gì, trên nhánh / tag nào**, rồi cài luật trên GitHub để chỉ đúng những việc đó được phép. Đây là lớp **không bỏ qua được**: [[Review nền tảng - Lớp tích hợp#Các lớp]].
 
 **Dùng khi:** repo mới (sau [[Git - Khởi tạo repo]]); thêm nhánh dài hạn; thêm / bớt người; đổi luật.
 
@@ -59,28 +59,28 @@ Cột "Thay đổi vào bằng" phải khớp job `branch-pair` trong CI ([[Git 
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]]. Cột "Ở đâu": GitHub = cần quyền admin repo / organization.
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Chủ sở hữu repo | Organization | Dự án cá nhân → tài khoản cá nhân | GitHub |
-| 2 | Gói GitHub đủ cho ruleset (repo private) | Team / Pro | Không có → chỉ có hook chặn ở máy ([[Git - Hook local]]), ghi rõ là **không có bảo vệ trên server** | GitHub |
-| 3 | Danh sách nhánh dài hạn được bảo vệ | Theo mô hình nhánh đã chọn ở [[Git - Nhánh#Tuỳ chọn áp dụng]] | — | GitHub |
-| 4 | Các team và vai trò | 4 team như bảng | Nhóm nhỏ → gộp team | GitHub |
-| 5 | Số người duyệt `dev` / `stg`·`trial` / `main` | 1 / 1 / 2 | Nhóm 2 người → 1 / 1 / 1; repo một người → 0 (vẫn bắt PR + CI) | GitHub |
-| 6 | Bắt buộc CODEOWNERS duyệt | Bật khi repo có `CODEOWNERS` | Chưa có file → tắt | GitHub |
-| 7 | Huỷ duyệt cũ khi có commit mới | Bật | — | GitHub |
-| 8 | Người push cuối không tự duyệt | Bật | Repo một người → tắt | GitHub |
-| 9 | Phải giải quyết hết hội thoại review | Bật | — | GitHub |
-| 10 | Kiểu merge cho phép | Theo [[Git - Merge và xung đột]] | — | GitHub |
-| 11 | Required status checks (tên job) | Job CI chính | — ([[Git - CI]]) | GitHub |
-| 12 | Nhánh phải cập nhật với nhánh đích trước khi merge | Bật | Repo đông PR → tắt, dùng merge queue (#13) | GitHub |
-| 13 | Merge queue | Tắt | Nhiều PR merge mỗi ngày | GitHub |
-| 14 | Lịch sử thẳng (linear history) | Tắt | Mọi nhánh chỉ nhận squash / rebase | GitHub |
-| 15 | Bắt buộc commit có chữ ký | Tắt | Mọi người đã cấu hình ký commit | GitHub |
-| 16 | Chỉ `release` merge vào `main` (R2) | Bật | Nhóm nhỏ, ai cũng phát hành → tắt | GitHub |
-| 17 | Chỉ `leads` / `release` merge vào `stg`, `trial` (R3) | Bật | Nhóm nhỏ → tắt | GitHub |
-| 18 | Bắt tên nhánh theo mẫu (R4) | Bật | — | GitHub |
-| 19 | Bảo vệ tag `v*` (R5, R6) | Bật | Dự án không đánh tag | GitHub |
-| 20 | Danh sách bypass | Chỉ như bảng Thiết lập | — | GitHub |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Chủ sở hữu repo | Organization | Dự án cá nhân → tài khoản cá nhân | GitHub |
+| Gói GitHub đủ cho ruleset (repo private) | Team / Pro | Không có → chỉ có hook chặn ở máy ([[Git - Hook local]]), ghi rõ là **không có bảo vệ trên server** | GitHub |
+| Danh sách nhánh dài hạn được bảo vệ | Theo mô hình nhánh đã chọn ở [[Git - Nhánh#Tuỳ chọn áp dụng]] | — | GitHub |
+| Các team và vai trò | 4 team như bảng | Nhóm nhỏ → gộp team | GitHub |
+| Số người duyệt `dev` / `stg`·`trial` / `main` | 1 / 1 / 2 | Nhóm 2 người → 1 / 1 / 1; repo một người → 0 (vẫn bắt PR + CI) | GitHub |
+| Bắt buộc CODEOWNERS duyệt | Bật khi repo có `CODEOWNERS` | Chưa có file → tắt | GitHub |
+| Huỷ duyệt cũ khi có commit mới | Bật | — | GitHub |
+| Người push cuối không tự duyệt | Bật | Repo một người → tắt | GitHub |
+| Phải giải quyết hết hội thoại review | Bật | — | GitHub |
+| Kiểu merge cho phép | Theo [[Git - Merge và xung đột]] | — | GitHub |
+| Required status checks (tên job) | Job CI chính | — ([[Git - CI]]) | GitHub |
+| Nhánh phải cập nhật với nhánh đích trước khi merge | Bật | Repo đông PR → tắt, dùng *Merge queue* | GitHub |
+| Merge queue | Tắt | Nhiều PR merge mỗi ngày | GitHub |
+| Lịch sử thẳng (linear history) | Tắt | Mọi nhánh chỉ nhận squash / rebase | GitHub |
+| Bắt buộc commit có chữ ký | Tắt | Mọi người đã cấu hình ký commit | GitHub |
+| Chỉ `release` merge vào `main` (R2) | Bật | Nhóm nhỏ, ai cũng phát hành → tắt | GitHub |
+| Chỉ `leads` / `release` merge vào `stg`, `trial` (R3) | Bật | Nhóm nhỏ → tắt | GitHub |
+| Bắt tên nhánh theo mẫu (R4) | Bật | — | GitHub |
+| Bảo vệ tag `v*` (R5, R6) | Bật | Dự án không đánh tag | GitHub |
+| Danh sách bypass | Chỉ như bảng Thiết lập | — | GitHub |
 
 ## Thiết lập
 
@@ -93,17 +93,17 @@ Target: mọi nhánh dài hạn. Bypass: **không ai**.
 - [x] Restrict deletions
 - [x] Block force pushes
 - [x] Require a pull request before merging
-  - Required approvals: `1` (tuỳ chọn #5)
+  - Required approvals: `1` (tuỳ chọn *Số người duyệt `dev` / `stg`·`trial` / `main`*)
   - [x] Dismiss stale pull request approvals when new commits are pushed
-  - [x] Require review from Code Owners (tuỳ chọn #6)
+  - [x] Require review from Code Owners (tuỳ chọn *Bắt buộc CODEOWNERS duyệt*)
   - [x] Require approval of the most recent reviewable push
   - [x] Require conversation resolution before merging
-  - Allowed merge methods: tuỳ chọn #10
+  - Allowed merge methods: tuỳ chọn *Kiểu merge cho phép*
 - [x] Require status checks to pass: thêm `ci-ok` và `pr-title` ([[Git - CI#5. Required check]]; chỉ chọn được sau khi job đã chạy ít nhất một lần)
-  - [x] Require branches to be up to date before merging (tuỳ chọn #12)
-- [ ] Require linear history (tuỳ chọn #14)
-- [ ] Require signed commits (tuỳ chọn #15)
-- [ ] Require merge queue (tuỳ chọn #13; CI phải chạy với sự kiện `merge_group`)
+  - [x] Require branches to be up to date before merging (tuỳ chọn *Nhánh phải cập nhật với nhánh đích trước khi merge*)
+- [ ] Require linear history (tuỳ chọn *Lịch sử thẳng (linear history)*)
+- [ ] Require signed commits (tuỳ chọn *Bắt buộc commit có chữ ký*)
+- [ ] Require merge queue (tuỳ chọn *Merge queue*; CI phải chạy với sự kiện `merge_group`)
 
 ### R2 — Chỉ release merge vào main
 

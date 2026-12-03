@@ -4,7 +4,7 @@ cap_nhat: 2026-12-02
 ---
 # Git
 
-Git và GitHub. Bản đồ cấp trên: [[Playbook v2]]. Thiết lập cả phần cho một dự án → đi theo thứ tự bảng.
+Git và GitHub. Thiết lập cả phần cho một dự án → đi theo thứ tự bảng.
 
 | File | Làm gì |
 |---|---|

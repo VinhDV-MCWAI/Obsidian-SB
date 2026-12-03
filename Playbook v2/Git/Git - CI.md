@@ -6,7 +6,7 @@ cap_nhat: 2026-12-02
 
 ## Mô tả
 
-**Tác dụng:** mỗi push / PR được kiểm trong **môi trường sạch từ đầu** (cài, migrate, build, chạy) bằng đúng các lệnh dự án đã định nghĩa; kết quả là điều kiện bắt buộc để merge. CI là **nguồn sự thật** của các lớp kiểm tra: [[Playbook common - Các lớp kiểm tra]].
+**Tác dụng:** mỗi push / PR được kiểm trong **môi trường sạch từ đầu** (cài, migrate, build, chạy) bằng đúng các lệnh dự án đã định nghĩa; kết quả là điều kiện bắt buộc để merge. CI là **nguồn sự thật** của các lớp kiểm tra: [[Review nền tảng - Lớp tích hợp#Các lớp]].
 
 **Dùng khi:** viết / sửa workflow GitHub Actions; thêm job kiểm tra; CI tốn nhiều phút chạy; thiết lập quyền, secrets, môi trường triển khai cho Actions. Workflow **triển khai** (deploy) thuộc phần deploy riêng của Playbook v2, viết sau.
 
@@ -22,7 +22,7 @@ cap_nhat: 2026-12-02
 | `ci-ok` | Job tổng: xanh khi mọi job trên xanh hoặc được bỏ qua hợp lệ | Luôn chạy |
 
 - **Môi trường sạch**: runner mới mỗi lần; cài bằng lệnh theo lockfile (`npm ci`, `composer install`, `poetry install --sync`…); DB là service mới, migrate từ đầu. Không dựa vào cache để đúng, cache chỉ để nhanh.
-- **Cùng lệnh với máy**: mỗi bước gọi script của dự án ([[Playbook common - Các lớp kiểm tra#Không chạy trùng]]). Thêm script tổng `ci` chạy đúng các bước của job `check` để chạy ở máy trước khi push.
+- **Cùng lệnh với máy**: mỗi bước gọi script của dự án ([[Review nền tảng - Vòng đời kiểm tra#Không chạy trùng]]). Thêm script tổng `ci` chạy đúng các bước của job `check` để chạy ở máy trước khi push.
 - **Một required check duy nhất là `ci-ok`** (+ `pr-title`): ruleset chỉ cần trỏ tên này, thêm / bớt job không phải sửa ruleset ([[Git - Bảo vệ nhánh và quyền#R1 — Bảo vệ nhánh dài hạn]]).
 - **Đỡ tốn phút chạy**: huỷ lượt cũ khi có commit mới; PR Draft không chạy job nặng; đặt thời gian tối đa cho job; cache dependency; bỏ job nặng khi chỉ đổi tài liệu; chạy ở máy trước ([[#Chạy CI ở máy]]).
 - Đặt `LEFTHOOK=0` trong CI để không cài hook: [[Git - Hook local#Tuỳ chọn áp dụng]].
@@ -52,29 +52,29 @@ Settings → Environments, mỗi môi trường (`dev`, `stg`, `trial`, `product
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Sự kiện chạy CI | PR + push nhánh dài hạn + `merge_group` | Không dùng merge queue → bỏ `merge_group` | Repo |
-| 2 | Bỏ job nặng khi PR là Draft | Có | — | Repo |
-| 3 | Huỷ lượt chạy cũ (`concurrency`) | Có | — | Repo |
-| 4 | Các bước của `check` | Lint, type, test, migrate + seed, build, smoke | Bỏ bước dự án không có | Repo |
-| 5 | Service DB trong CI | Có, cùng loại và phiên bản với production | Dự án không có DB | Repo |
-| 6 | Hệ điều hành runner | `ubuntu-latest` | Thư viện / app chạy trên nhiều hệ điều hành → thêm ma trận `windows-latest`, `macos-latest` | Repo |
-| 7 | Thời gian tối đa mỗi job | 20 phút | — | Repo |
-| 8 | Bỏ job nặng khi chỉ đổi tài liệu | Có | — | Repo |
-| 9 | Kiểm title PR | Có, bằng commitlint ([[Git - Commit#Thiết lập]]) | — | Repo |
-| 10 | Kiểm cặp nhánh nguồn → đích | Có | Mô hình một nhánh → bỏ | Repo |
-| 11 | Quét bí mật trong CI | Có, gitleaks CLI | — ([[Git - Bảo mật và lộ bí mật]]) | Repo |
-| 12 | Phân tích chất lượng (SonarQube Cloud) | Không | Nhóm dùng Sonar | Repo + dịch vụ ngoài |
-| 13 | AI review bằng Action | Không | Theo [[Git - Review và duyệt#Tuỳ chọn áp dụng]] #5, #7 | Repo |
-| 14 | Chạy CI ở máy | Script `ci` của dự án; `act` để thử workflow | — | Máy |
-| 15 | Ghim action theo SHA | Có | — | Repo |
-| 16 | Action được phép dùng | Của GitHub + nhà cung cấp đã xác minh + danh sách chọn | Repo cá nhân → cho phép tất cả | GitHub |
-| 17 | Quyền mặc định của `GITHUB_TOKEN` | Chỉ đọc | — | GitHub |
-| 18 | Cho Actions tạo / duyệt PR | Tắt | — | GitHub |
-| 19 | Environments và người duyệt triển khai | Như [[#Môi trường triển khai (Environments)]] | Dự án không triển khai từ Actions | GitHub |
-| 20 | Truy cập cloud | OIDC | Nhà cung cấp không hỗ trợ OIDC → secret, xoay vòng định kỳ | GitHub + cloud |
-| 21 | Thời gian giữ log / artifact | 30 ngày | — | GitHub |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Sự kiện chạy CI | PR + push nhánh dài hạn + `merge_group` | Không dùng merge queue → bỏ `merge_group` | Repo |
+| Bỏ job nặng khi PR là Draft | Có | — | Repo |
+| Huỷ lượt chạy cũ (`concurrency`) | Có | — | Repo |
+| Các bước của `check` | Lint, type, test, migrate + seed, build, smoke | Bỏ bước dự án không có | Repo |
+| Service DB trong CI | Có, cùng loại và phiên bản với production | Dự án không có DB | Repo |
+| Hệ điều hành runner | `ubuntu-latest` | Thư viện / app chạy trên nhiều hệ điều hành → thêm ma trận `windows-latest`, `macos-latest` | Repo |
+| Thời gian tối đa mỗi job | 20 phút | — | Repo |
+| Bỏ job nặng khi chỉ đổi tài liệu | Có | — | Repo |
+| Kiểm title PR | Có, bằng commitlint ([[Git - Commit#Thiết lập]]) | — | Repo |
+| Kiểm cặp nhánh nguồn → đích | Có | Mô hình một nhánh → bỏ | Repo |
+| Quét bí mật trong CI | Có, gitleaks CLI | — ([[Git - Bảo mật và lộ bí mật]]) | Repo |
+| Phân tích chất lượng (SonarQube Cloud) | Không | Nhóm dùng Sonar | Repo + dịch vụ ngoài |
+| AI review bằng Action | Không | Theo [[Git - Review và duyệt#Tuỳ chọn áp dụng]]: *AI review*, *AI review tự động trên mọi PR* | Repo |
+| Chạy CI ở máy | Script `ci` của dự án; `act` để thử workflow | — | Máy |
+| Ghim action theo SHA | Có | — | Repo |
+| Action được phép dùng | Của GitHub + nhà cung cấp đã xác minh + danh sách chọn | Repo cá nhân → cho phép tất cả | GitHub |
+| Quyền mặc định của `GITHUB_TOKEN` | Chỉ đọc | — | GitHub |
+| Cho Actions tạo / duyệt PR | Tắt | — | GitHub |
+| Environments và người duyệt triển khai | Như [[#Môi trường triển khai (Environments)]] | Dự án không triển khai từ Actions | GitHub |
+| Truy cập cloud | OIDC | Nhà cung cấp không hỗ trợ OIDC → secret, xoay vòng định kỳ | GitHub + cloud |
+| Thời gian giữ log / artifact | 30 ngày | — | GitHub |
 
 ## Thiết lập
 
@@ -82,10 +82,10 @@ Settings → Environments, mỗi môi trường (`dev`, `stg`, `trial`, `product
 
 Settings → Actions → General:
 
-- Actions permissions: *Allow \<owner\>, and select non-\<owner\>, actions and reusable workflows* → bật *Allow actions created by GitHub* và *Allow actions by Marketplace verified creators*; thêm action khác vào danh sách khi cần (tuỳ chọn #16).
-- Workflow permissions: **Read repository contents and packages permissions** (tuỳ chọn #17).
-- [ ] Allow GitHub Actions to create and approve pull requests (tuỳ chọn #18).
-- Artifact and log retention: 30 ngày (tuỳ chọn #21).
+- Actions permissions: *Allow \<owner\>, and select non-\<owner\>, actions and reusable workflows* → bật *Allow actions created by GitHub* và *Allow actions by Marketplace verified creators*; thêm action khác vào danh sách khi cần (tuỳ chọn *Action được phép dùng*).
+- Workflow permissions: **Read repository contents and packages permissions** (tuỳ chọn *Quyền mặc định của `GITHUB_TOKEN`*).
+- [ ] Allow GitHub Actions to create and approve pull requests (tuỳ chọn *Cho Actions tạo / duyệt PR*).
+- Artifact and log retention: 30 ngày (tuỳ chọn *Thời gian giữ log / artifact*).
 
 ### 2. .github/workflows/ci.yml
 
@@ -215,7 +215,9 @@ jobs:
         run: printf '%s\n' "$TITLE" | npx commitlint
 ```
 
-### 4. Bỏ job nặng khi chỉ đổi tài liệu (tuỳ chọn #8)
+### 4. Bỏ job nặng khi chỉ đổi tài liệu
+
+Theo tuỳ chọn *Bỏ job nặng khi chỉ đổi tài liệu*.
 
 Không dùng `paths-ignore` ở cấp workflow: workflow không chạy → `ci-ok` không có → PR treo ở "Expected — Waiting for status". Lọc ở **cấp job** để `ci-ok` vẫn chạy:
 

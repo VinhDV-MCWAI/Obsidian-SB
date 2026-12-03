@@ -28,7 +28,7 @@ cap_nhat: 2026-12-03
 | 3 | Không lùi phiên bản: tag cũ hơn bản đang chạy chỉ được deploy khi chủ động quay lui | Dừng |
 | 4 | Kiểm cấu hình đủ và còn dùng được ([[Deploy - Cấu hình và bí mật]]) | Dừng |
 | 5 | Sao lưu dữ liệu, khi lần này có migration / đổi dữ liệu | Dừng |
-| 6 | Migrate, rồi seed dữ liệu danh mục (chạy lại an toàn). Migration phải chạy được với code đang chạy ([[Review - Dữ liệu và migration#Quy ước]]) | Dừng, xem có cần khôi phục bản sao lưu không |
+| 6 | Migrate, rồi seed dữ liệu danh mục (chạy lại an toàn). Migration phải chạy được với code đang chạy ([[Review dữ liệu - Migration và seeder#Quy ước]]) | Dừng, xem có cần khôi phục bản sao lưu không |
 | 7 | Đẩy bản theo kiểu triển khai của dự án | Quay lui |
 | 8 | Smoke test: endpoint sức khoẻ trả đúng tag vừa deploy; luồng chính tối thiểu | Quay lui |
 | 9 | Xoá cache bị ảnh hưởng: HTML trên CDN; cache dữ liệu đổi cấu trúc (đổi tiền tố khoá theo phiên bản) | Chỉ báo |
@@ -49,15 +49,15 @@ cap_nhat: 2026-12-03
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Cách kích hoạt | Push tag `v*` → tự deploy `stg`; `production` chạy tay, cần team `release` duyệt | Chỉ có một môi trường → tag deploy thẳng, vẫn cần duyệt | Repo, GitHub |
-| 2 | Deploy tay | Chỉ khi CI không dùng được | Không có CI → đây là cách chính | Máy chủ |
-| 3 | Bản build | Image container trên GHCR, gắn SHA | Không dùng container → file nén build gắn SHA (S3, GitHub Release asset) | Repo, registry |
-| 4 | Sao lưu trước deploy | Khi có migration / đổi dữ liệu | Dữ liệu nhỏ, sao lưu nhanh → mọi lần | Môi trường |
-| 5 | Smoke test | Endpoint sức khoẻ trả `version` | Dự án có test đầu cuối nhẹ → chạy thêm luồng chính | Repo |
-| 6 | Thời gian theo dõi | 30 phút | Thay đổi lớn → lâu hơn | Người deploy |
-| 7 | Kênh báo kết quả | Slack webhook | Nhóm dùng kênh khác | Repo |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Cách kích hoạt | Push tag `v*` → tự deploy `stg`; `production` chạy tay, cần team `release` duyệt | Chỉ có một môi trường → tag deploy thẳng, vẫn cần duyệt | Repo, GitHub |
+| Deploy tay | Chỉ khi CI không dùng được | Không có CI → đây là cách chính | Máy chủ |
+| Bản build | Image container trên GHCR, gắn SHA | Không dùng container → file nén build gắn SHA (S3, GitHub Release asset) | Repo, registry |
+| Sao lưu trước deploy | Khi có migration / đổi dữ liệu | Dữ liệu nhỏ, sao lưu nhanh → mọi lần | Môi trường |
+| Smoke test | Endpoint sức khoẻ trả `version` | Dự án có test đầu cuối nhẹ → chạy thêm luồng chính | Repo |
+| Thời gian theo dõi | 30 phút | Thay đổi lớn → lâu hơn | Người deploy |
+| Kênh báo kết quả | Slack webhook | Nhóm dùng kênh khác | Repo |
 
 ## Thiết lập
 
@@ -203,7 +203,7 @@ body=$(curl -fsS --retry 10 --retry-delay 6 --retry-all-errors "$APP_URL/health"
 printf '%s' "$body" | jq -e --arg t "$TAG" '.version == $t' >/dev/null \
   || { echo "✖ Bản đang chạy không phải $TAG: $body" >&2; exit 1; }
 echo "✔ $APP_URL chạy $TAG"
-# Thêm lệnh kiểm luồng chính của dự án ở đây (tuỳ chọn #5)
+# Thêm lệnh kiểm luồng chính của dự án ở đây (tuỳ chọn "Smoke test")
 ```
 
 ## Cách dùng

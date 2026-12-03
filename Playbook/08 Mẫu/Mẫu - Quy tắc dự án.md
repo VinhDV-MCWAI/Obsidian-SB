@@ -55,7 +55,7 @@ Không mở Playbook trong lúc làm việc; bộ này đã đủ. Mâu thuẫn:
 ## Git, test và minh chứng
 
 - Nhánh: <mô hình nhánh, nhánh làm việc, nhánh dài hạn được bảo vệ>. Merge: <…>.
-- Commit: <quy ước, tiếng Anh>; <có / không> dòng ghi công AI; AI <không commit / được commit local qua …>; **không bao giờ** push thẳng / force push nhánh dài hạn ([[Git và quy trình]]).
+- Commit: <quy ước, tiếng Anh>; AI <không commit / được commit local qua …>; **không bao giờ** push thẳng / force push nhánh dài hạn ([[Git và quy trình]]).
 - Trước commit: chạy lệnh review ([[Review code - quy trình]]); checklist từng mặt ở <thư mục review của dự án>, chỉ mở lúc này.
 - Pull request: AI soạn mô tả theo <mẫu nhóm / [[Mẫu - Mô tả pull request]]>; mình mở.
 - Test: <loại test, lệnh, khi nào bắt buộc>; test tốn kém / có tác dụng phụ → xin xác nhận ([[Kế hoạch test cho một việc]]). Minh chứng: <nộp gì, cho ai>.

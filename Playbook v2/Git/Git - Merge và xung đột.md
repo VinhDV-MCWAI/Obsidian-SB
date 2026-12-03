@@ -21,7 +21,7 @@ cap_nhat: 2026-12-02
 | `dev` → `stg` → `trial` → `main` | **Merge commit** | Giữ nguyên commit giữa các nhánh dài hạn; squash ở đây làm các nhánh **lệch nhau**, lần sau xung đột lại chính những thay đổi cũ |
 | `main` → `trial` / `stg` / `dev` (đưa ngược hotfix) | **Merge commit** | Như trên |
 
-- Rebase merge: tắt (tuỳ chọn #2). Chỉ bật khi nhóm muốn giữ từng commit của nhánh việc và ai cũng viết commit sạch.
+- Rebase merge: tắt (tuỳ chọn *Cho phép rebase merge*). Chỉ bật khi nhóm muốn giữ từng commit của nhánh việc và ai cũng viết commit sạch.
 - Vì có merge commit giữa nhánh dài hạn → **không bật linear history** cho các nhánh đó: [[Git - Bảo vệ nhánh và quyền#R1 — Bảo vệ nhánh dài hạn]].
 
 ### Khi nào merge
@@ -38,24 +38,24 @@ cap_nhat: 2026-12-02
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Kiểu merge theo từng chiều | Bảng [[#Kiểu merge]] | Mô hình một nhánh → chỉ squash | Quy ước nhóm + GitHub |
-| 2 | Cho phép rebase merge | Tắt | Nhóm muốn giữ từng commit | GitHub |
-| 3 | Message mặc định khi squash | *Pull request title and commit details* | Muốn thân commit là mô tả PR → *title and description* | GitHub |
-| 4 | Message mặc định khi merge commit | *Pull request title* | — | GitHub |
-| 5 | Dùng auto-merge | Có | — | GitHub |
-| 6 | Merge queue | Theo [[Git - Bảo vệ nhánh và quyền#Tuỳ chọn áp dụng]] #13 | — | GitHub |
-| 7 | Ai giải xung đột ở PR đưa lên nhánh kế tiếp | Người tạo PR (thường `leads`) | — | Quy ước nhóm |
-| 8 | Kiểu hiển thị xung đột, nhớ cách giải | `zdiff3`, `rerere` ([[Git - Cấu hình máy cá nhân#1. Cấu hình chung]]) | — | Máy |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Kiểu merge theo từng chiều | Bảng [[#Kiểu merge]] | Mô hình một nhánh → chỉ squash | Quy ước nhóm + GitHub |
+| Cho phép rebase merge | Tắt | Nhóm muốn giữ từng commit | GitHub |
+| Message mặc định khi squash | *Pull request title and commit details* | Muốn thân commit là mô tả PR → *title and description* | GitHub |
+| Message mặc định khi merge commit | *Pull request title* | — | GitHub |
+| Dùng auto-merge | Có | — | GitHub |
+| Merge queue | Theo [[Git - Bảo vệ nhánh và quyền#Tuỳ chọn áp dụng]]: *Merge queue* | — | GitHub |
+| Ai giải xung đột ở PR đưa lên nhánh kế tiếp | Người tạo PR (thường `leads`) | — | Quy ước nhóm |
+| Kiểu hiển thị xung đột, nhớ cách giải | `zdiff3`, `rerere` ([[Git - Cấu hình máy cá nhân#1. Cấu hình chung]]) | — | Máy |
 
 ## Thiết lập
 
 Settings → General → Pull Requests (cùng chỗ với [[Git - Khởi tạo repo#Cài đặt chung của repo]]):
 
-- [x] Allow merge commits → Default commit message: *Pull request title* (tuỳ chọn #4)
-- [x] Allow squash merging → Default commit message: *Pull request title and commit details* (tuỳ chọn #3)
-- [ ] Allow rebase merging (tuỳ chọn #2)
+- [x] Allow merge commits → Default commit message: *Pull request title* (tuỳ chọn *Message mặc định khi merge commit*)
+- [x] Allow squash merging → Default commit message: *Pull request title and commit details* (tuỳ chọn *Message mặc định khi squash*)
+- [ ] Allow rebase merging (tuỳ chọn *Cho phép rebase merge*)
 - [x] Allow auto-merge
 
 Cài đặt trên là chung cho cả repo. Giới hạn kiểu merge theo **nhánh đích** bằng luật *Allowed merge methods* trong ruleset:

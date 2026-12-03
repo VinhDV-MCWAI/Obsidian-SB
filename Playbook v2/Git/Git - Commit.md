@@ -24,14 +24,14 @@ Theo **Conventional Commits 1.0.0**:
 <chân: Refs / Closes / BREAKING CHANGE / Co-authored-by>
 ```
 
-- **Tóm tắt**: tiếng Anh (tuỳ chọn #1), thể mệnh lệnh (`add`, không `added`), chữ đầu viết thường, không dấu chấm cuối; cả dòng đầu ≤ 72 ký tự.
-- **Phạm vi**: tên module / thư mục bị ảnh hưởng (`api`, `web`, `db`, `auth`…). Danh sách phạm vi của dự án: tuỳ chọn #3.
+- **Tóm tắt**: tiếng Anh (tuỳ chọn *Ngôn ngữ commit message*), thể mệnh lệnh (`add`, không `added`), chữ đầu viết thường, không dấu chấm cuối; cả dòng đầu ≤ 72 ký tự.
+- **Phạm vi**: tên module / thư mục bị ảnh hưởng (`api`, `web`, `db`, `auth`…). Danh sách phạm vi của dự án: tuỳ chọn *Danh sách phạm vi*.
 - **Thân**: cách dòng đầu một dòng trống; nói lý do, bối cảnh, hệ quả.
 - **Chân**:
   - `Refs: SHOP-123`: liên kết ticket.
   - `Closes #12`: đóng issue khi merge vào nhánh mặc định.
   - `BREAKING CHANGE: <mô tả + cách nâng cấp>`: thay đổi phá tương thích.
-  - `Co-authored-by: Tên <email>`: làm chung (gồm AI, theo tuỳ chọn #6).
+  - `Co-authored-by: Tên <email>`: làm chung.
 
 ### Loại commit
 
@@ -88,17 +88,16 @@ Lỡ commit bí mật → xoá ở commit sau **không đủ**, nó vẫn nằm 
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Ngôn ngữ commit message | Tiếng Anh (cả tóm tắt và thân) | Nhóm cho phép thân tiếng Việt → tóm tắt vẫn tiếng Anh | Quy ước nhóm |
-| 2 | Danh sách loại | Bảng [[#Loại commit]] | Nhóm có loại riêng → thêm vào commitlint và regex tên nhánh | Repo |
-| 3 | Danh sách phạm vi | Không giới hạn | Dự án lớn, nhiều module → bắt buộc trong danh sách (`scope-enum`) | Repo |
-| 4 | Độ dài dòng đầu | ≤ 72 | — | Repo |
-| 5 | Bắt buộc mã ticket ở chân | Không | Nhóm bắt mọi commit gắn ticket | Repo |
-| 6 | Dòng `Co-authored-by` cho AI | Theo nhóm; không quy định → không thêm | Nhóm muốn ghi nhận AI | Quy ước nhóm ([[Git - AI và git]]) |
-| 7 | Công cụ kiểm commit message | commitlint | Dự án không có Node → cocogitto hoặc commitizen | Repo |
-| 8 | Kiểm ở đâu | Hook `commit-msg` + CI kiểm title PR | — ([[Playbook common - Các lớp kiểm tra]]) | Repo |
-| 9 | Mẫu commit message trong editor | Không | Muốn có gợi ý khi `git commit` → `commit.template` | Máy |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Ngôn ngữ commit message | Tiếng Anh (cả tóm tắt và thân) | Nhóm cho phép thân tiếng Việt → tóm tắt vẫn tiếng Anh | Quy ước nhóm |
+| Danh sách loại | Bảng [[#Loại commit]] | Nhóm có loại riêng → thêm vào commitlint và regex tên nhánh | Repo |
+| Danh sách phạm vi | Không giới hạn | Dự án lớn, nhiều module → bắt buộc trong danh sách (`scope-enum`) | Repo |
+| Độ dài dòng đầu | ≤ 72 | — | Repo |
+| Bắt buộc mã ticket ở chân | Không | Nhóm bắt mọi commit gắn ticket | Repo |
+| Công cụ kiểm commit message | commitlint | Dự án không có Node → cocogitto hoặc commitizen | Repo |
+| Kiểm ở đâu | Hook `commit-msg` + CI kiểm title PR | — ([[Review nền tảng - Lớp tích hợp#Các lớp]]) | Repo |
+| Mẫu commit message trong editor | Không | Muốn có gợi ý khi `git commit` → `commit.template` | Máy |
 
 ## Thiết lập
 
@@ -115,7 +114,7 @@ export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
     'header-max-length': [2, 'always', 72],
-    // Tuỳ chọn #3: bắt phạm vi nằm trong danh sách
+    // Tuỳ chọn "Danh sách phạm vi": bắt phạm vi nằm trong danh sách
     // 'scope-enum': [2, 'always', ['api', 'web', 'db', 'auth']],
   },
 };
@@ -130,7 +129,9 @@ Thử: `echo "feat: add x" | npx commitlint`. Gắn vào hook `commit-msg`: [[Gi
 | cocogitto (Rust, một file chạy) | `cargo install cocogitto`, hoặc tải bản build sẵn | `cog verify "<message>"` |
 | commitizen (Python) | `pipx install commitizen` | `cz check --message "<message>"` |
 
-### Mẫu commit message (tuỳ chọn #9)
+### Mẫu commit message
+
+Theo tuỳ chọn *Mẫu commit message trong editor*.
 
 ```bash
 git config commit.template .gitmessage   # file .gitmessage commit trong repo

@@ -25,7 +25,7 @@ Khi cần giảm rủi ro hơn:
 
 - **Blue-green**: dựng đủ bản mới song song bản cũ, kiểm xong mới chuyển toàn bộ lưu lượng ở load balancer. Quay lui là chuyển lại. Tốn gấp đôi tài nguyên trong lúc chuyển.
 - **Canary**: chuyển một phần lưu lượng (10%) sang bản mới, theo dõi rồi tăng dần. Lambda làm bằng trọng số của alias; ECS dùng CodeDeploy.
-- Cả hai đều dùng chung DB, nên migration vẫn phải chạy được với cả hai bản ([[Review - Dữ liệu và migration#Quy ước]]).
+- Cả hai đều dùng chung DB, nên migration vẫn phải chạy được với cả hai bản ([[Review dữ liệu - Migration và seeder#Quy ước]]).
 
 ### Quay lui theo loại thay đổi
 
@@ -33,7 +33,7 @@ Khi cần giảm rủi ro hơn:
 |---|---|
 | Chỉ code | Trỏ về bản trước theo kiểu triển khai; hoặc deploy lại tag trước với `rollback=true` ([[Deploy - Quy trình triển khai#Deploy qua CI]]) |
 | Migration thêm (cột, bảng) | Chỉ quay code. Code cũ vẫn chạy với cấu trúc mới |
-| Migration xoá / đổi | Không quay được dễ dàng → phải làm hai bước qua nhiều lần deploy ([[Review - Dữ liệu và migration#Quy ước]]) |
+| Migration xoá / đổi | Không quay được dễ dàng → phải làm hai bước qua nhiều lần deploy ([[Review dữ liệu - Migration và seeder#Quy ước]]) |
 | Tính năng sau cờ | Tắt cờ, không cần deploy |
 | Cấu hình | Đặt lại giá trị cũ. SSM giữ lịch sử: `aws ssm get-parameter-history --name <tên>` |
 | Dữ liệu đã hỏng | Khôi phục từ bản sao lưu của bước 5 |
@@ -56,13 +56,13 @@ Khi cần giảm rủi ro hơn:
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Kiểu triển khai | Theo hạ tầng, bảng [[#Chọn kiểu triển khai]] | Không được phép gián đoạn, có ngân sách → blue-green / canary | Hạ tầng |
-| 2 | Số bản cũ giữ lại | 5 | Ổ đĩa nhỏ → 3 (tối thiểu 2) | Máy chủ |
-| 3 | Canary | Không | Lưu lượng lớn, lỗi ảnh hưởng nhiều người → 10% trong 10 phút rồi 100% | Hạ tầng |
-| 4 | Cờ tính năng | Cờ trong cấu hình của ứng dụng | Cần bật theo % người dùng / nhóm người dùng → Unleash, GrowthBook, AWS AppConfig | Repo |
-| 5 | Diễn tập khôi phục sao lưu | Mỗi quý | Dữ liệu quan trọng → mỗi tháng | Môi trường |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Kiểu triển khai | Theo hạ tầng, bảng [[#Chọn kiểu triển khai]] | Không được phép gián đoạn, có ngân sách → blue-green / canary | Hạ tầng |
+| Số bản cũ giữ lại | 5 | Ổ đĩa nhỏ → 3 (tối thiểu 2) | Máy chủ |
+| Canary | Không | Lưu lượng lớn, lỗi ảnh hưởng nhiều người → 10% trong 10 phút rồi 100% | Hạ tầng |
+| Cờ tính năng | Cờ trong cấu hình của ứng dụng | Cần bật theo % người dùng / nhóm người dùng → Unleash, GrowthBook, AWS AppConfig | Repo |
+| Diễn tập khôi phục sao lưu | Mỗi quý | Dữ liệu quan trọng → mỗi tháng | Môi trường |
 
 ## Thiết lập
 

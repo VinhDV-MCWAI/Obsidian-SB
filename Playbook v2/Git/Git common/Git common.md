@@ -4,7 +4,7 @@ cap_nhat: 2026-12-02
 ---
 # Git common
 
-Thuật ngữ, khác biệt hệ điều hành khi dùng git. Bản đồ cấp trên: [[Git]].
+Thuật ngữ, khác biệt hệ điều hành khi dùng git.
 
 | File | Làm gì |
 |---|---|

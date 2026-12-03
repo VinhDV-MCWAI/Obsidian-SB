@@ -150,18 +150,18 @@ body:
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Giới hạn kích thước PR | ~400 dòng | — | Quy ước nhóm |
-| 2 | Mở Draft trước | Có | — | Quy ước nhóm |
-| 3 | Kiểm title PR ở CI | Có | — ([[Git - CI]]) | Repo |
-| 4 | Kiểm cặp nhánh nguồn → đích ở CI | Có | — ([[Git - CI]]) | Repo |
-| 5 | Mẫu mô tả PR | Như [[#Mẫu mô tả PR]] | Nhóm có mẫu riêng → dùng mẫu nhóm | Repo |
-| 6 | Mẫu issue, tắt issue trống | Có | Repo không dùng issue GitHub (dùng hệ thống ticket khác) | Repo |
-| 7 | Bộ nhãn | Như [[#Nhãn]] | Nhóm có bộ nhãn riêng | GitHub |
-| 8 | Bắt buộc liên kết ticket / issue | Có | Repo cá nhân | Quy ước nhóm |
-| 9 | Định dạng title PR đưa lên nhánh kế tiếp | `chore(release): <nguồn> → <đích> <ngày>` | — | Quy ước nhóm |
-| 10 | Bật auto-merge cho PR khi đủ điều kiện | Cho phép, tác giả tự bật | — ([[Git - Merge và xung đột]]) | GitHub |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Giới hạn kích thước PR | ~400 dòng | — | Quy ước nhóm |
+| Mở Draft trước | Có | — | Quy ước nhóm |
+| Kiểm title PR ở CI | Có | — ([[Git - CI]]) | Repo |
+| Kiểm cặp nhánh nguồn → đích ở CI | Có | — ([[Git - CI]]) | Repo |
+| Mẫu mô tả PR | Như [[#Mẫu mô tả PR]] | Nhóm có mẫu riêng → dùng mẫu nhóm | Repo |
+| Mẫu issue, tắt issue trống | Có | Repo không dùng issue GitHub (dùng hệ thống ticket khác) | Repo |
+| Bộ nhãn | Như [[#Nhãn]] | Nhóm có bộ nhãn riêng | GitHub |
+| Bắt buộc liên kết ticket / issue | Có | Repo cá nhân | Quy ước nhóm |
+| Định dạng title PR đưa lên nhánh kế tiếp | `chore(release): <nguồn> → <đích> <ngày>` | — | Quy ước nhóm |
+| Bật auto-merge cho PR khi đủ điều kiện | Cho phép, tác giả tự bật | — ([[Git - Merge và xung đột]]) | GitHub |
 
 ## Thiết lập
 
@@ -211,7 +211,7 @@ Sau đó: trả lời góp ý theo [[Git - Review và duyệt]]; merge theo [[Gi
 
 ## Bẫy
 
-- Nhánh mặc định của repo là `main` → `gh pr create` / nút "Compare & pull request" **mặc định nhắm `main`**. Quên `--base dev` → PR nhắm production. CI kiểm cặp nhánh để chặn (tuỳ chọn #4).
+- Nhánh mặc định của repo là `main` → `gh pr create` / nút "Compare & pull request" **mặc định nhắm `main`**. Quên `--base dev` → PR nhắm production. CI kiểm cặp nhánh để chặn (tuỳ chọn *Kiểm cặp nhánh nguồn → đích ở CI*).
 - `Closes #12` trong PR vào `dev` → issue không tự đóng.
 - Force push giữa lúc review → người duyệt mất dấu chỗ đã xem.
 - PR kèm nâng dependency hoặc format lại cả file → diff lớn, che mất thay đổi thật, khó quay lui.

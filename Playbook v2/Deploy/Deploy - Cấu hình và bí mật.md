@@ -58,13 +58,13 @@ Có khoá không có nghĩa là khoá còn dùng được: key bị thu hồi, A
 
 Áp dụng theo [[Playbook common - Áp dụng vào dự án]].
 
-| # | Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
-|---|---|---|---|---|
-| 1 | Nơi lưu bí mật lúc chạy | Theo bảng [[#Nơi lưu]] | Công ty đã có kho bí mật (Vault, Doppler) → dùng kho đó | Cloud / máy chủ |
-| 2 | Nguồn để kiểm cấu hình lúc deploy | GitHub secrets + variables | Bí mật ở SSM → kiểm theo SSM; deploy tay → kiểm file `.env` trên máy chủ | Repo |
-| 3 | Kiểm còn dùng được | Khoá đổi trong lần deploy | Dịch vụ ngoài hay đổi → mọi lần | Người deploy |
-| 4 | Lambda đọc bí mật | SDK lúc cold start | Nhiều hàm, cần làm mới theo thời gian → AWS Parameters and Secrets Lambda Extension | Repo |
-| 5 | Kênh gửi giá trị bí mật | Bitwarden Send | Nhóm dùng trình quản lý mật khẩu khác | Nhóm |
+| Tuỳ chọn | Mặc định | Chọn khác khi | Ở đâu |
+|---|---|---|---|
+| Nơi lưu bí mật lúc chạy | Theo bảng [[#Nơi lưu]] | Công ty đã có kho bí mật (Vault, Doppler) → dùng kho đó | Cloud / máy chủ |
+| Nguồn để kiểm cấu hình lúc deploy | GitHub secrets + variables | Bí mật ở SSM → kiểm theo SSM; deploy tay → kiểm file `.env` trên máy chủ | Repo |
+| Kiểm còn dùng được | Khoá đổi trong lần deploy | Dịch vụ ngoài hay đổi → mọi lần | Người deploy |
+| Lambda đọc bí mật | SDK lúc cold start | Nhiều hàm, cần làm mới theo thời gian → AWS Parameters and Secrets Lambda Extension | Repo |
+| Kênh gửi giá trị bí mật | Bitwarden Send | Nhóm dùng trình quản lý mật khẩu khác | Nhóm |
 
 ## Thiết lập
 
@@ -109,7 +109,7 @@ echo "✔ Đủ $(printf '%s\n' $required | grep -c .) khoá bắt buộc."
 
 Đã chạy thử (2026-12-03): báo đúng khoá rỗng, khoá `""` / `''`, file CRLF, đọc tên khoá từ stdin; bỏ qua khoá `@optional`; báo khi không có file.
 
-Gọi theo nguồn (tuỳ chọn #2):
+Gọi theo nguồn (tuỳ chọn *Nguồn để kiểm cấu hình lúc deploy*):
 
 - GitHub secrets + variables: bước *Kiểm cấu hình* trong [[Deploy - Quy trình triển khai#2. .github/workflows/deploy.yml]].
 - File trên máy chủ: `sh scripts/deploy/check-config.sh .env.example /srv/app/shared/.env`.
