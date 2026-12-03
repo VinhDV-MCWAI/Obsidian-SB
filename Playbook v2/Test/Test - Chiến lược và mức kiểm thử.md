@@ -57,6 +57,7 @@ Không ép một tỉ lệ cố định giữa các mức (kim tự tháp, testi
 - Đo **độ phủ phần thay đổi** (patch coverage) trên PR, tính theo nhánh, **chỉ cảnh báo**, không chặn merge.
 - Không đặt ngưỡng độ phủ của cả dự án làm điều kiện merge.
 - Mutation testing cho biết test có bắt được lỗi không. Tốn thời gian, nên chạy định kỳ cho module quan trọng (tiền, quyền), không chạy mỗi PR.
+- Cấu hình đo và báo trên CI: [[Test - Chạy test ở máy và CI#Báo cáo và độ phủ trên CI]].
 
 ## Tuỳ chọn áp dụng
 

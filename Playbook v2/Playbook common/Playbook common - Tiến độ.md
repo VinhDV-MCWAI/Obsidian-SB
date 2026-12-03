@@ -17,14 +17,14 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm.
 | [[Git]] | ✅ 2026-12-02 | |
 | [[Review]] | ✅ 2026-12-03 | Viết lại thành sách: nền tảng, áp dụng, danh mục (14 nhóm), quy trình, thuật ngữ |
 | [[Deploy]] | ✅ 2026-12-03 | |
-| [[Test]] | 🔄 bước 2 xong, chờ duyệt | [[#Phần test]] |
+| [[Test]] | 🔄 bước 3 xong, chờ duyệt | [[#Phần test]] |
 | Công cụ AI | ⬜ | Ý ở [[#Công cụ AI]] |
 | Coding | ⬜ | Ý ở [[#Coding]] |
 | Vận hành | ⬜ | Theo dõi lâu dài, cảnh báo, xử lý và báo cáo sự cố. Chưa có ý |
 
 ## Phần test
 
-🔄 Kế hoạch đã duyệt 2026-12-04. Bước 1 ✅ (commit `fb600c4`). Bước 2 xong, chờ duyệt.
+🔄 Kế hoạch đã duyệt 2026-12-04. Bước 1 ✅ (commit `fb600c4`). Bước 2 ✅ (commit `9402947`). Bước 3 xong, chờ duyệt.
 
 Phạm vi: **viết và chạy test** — chọn mức test, lập ca kiểm cho một việc, dữ liệu test, giả lập dịch vụ ngoài, test đầu-cuối, chạy ở máy và CI.
 
@@ -55,8 +55,8 @@ Mỗi bước 2–3 file, chờ xác nhận rồi mới làm bước sau. Mỗi 
 | 1 | [[Test - Ca kiểm cho một việc]] | Từ yêu cầu ra ca kiểm: phân vùng tương đương, giá trị biên, bảng quyết định, chuyển trạng thái; ca lỗi, không quyền; lấy ca từ [[Review danh mục]]; test tốn kém / có tác dụng phụ xin xác nhận; mẫu kế hoạch test | ✅ chờ duyệt |
 | 2 | [[Test - Dữ liệu test]] | Factory, fixture, seed riêng cho test; DB test (service CI, Testcontainers, rollback giao dịch / làm sạch); test độc lập, chạy song song; cố định thời gian, ngẫu nhiên | ✅ chờ duyệt |
 | 2 | [[Test - Giả lập dịch vụ ngoài]] | Mock / stub / fake / máy chủ giả: chọn khi nào; MSW, WireMock, Moto, Mailpit, Toxiproxy; giả lập lỗi, chậm, dữ liệu bất thường; webhook; không mock thứ đang kiểm | ✅ chờ duyệt |
-| 3 | `Test - Test đầu-cuối và trình duyệt` | Playwright: cấu trúc, locator, đăng nhập dùng lại, trace khi fail; ca trình duyệt (tải lại, đóng tab, back / forward, URL sâu, mất mạng, nhiều tab); nhiều trình duyệt; so ảnh chụp | ⬜ |
-| 3 | `Test - Chạy test ở máy và CI` | Script `test` / phần bị ảnh hưởng; chạy song song, chia shard, thứ tự ngẫu nhiên; báo cáo, độ phủ trên CI; test chập chờn (ghi nhận, cách ly, sửa) | ⬜ |
+| 3 | [[Test - Test đầu-cuối và trình duyệt]] | Playwright: cấu trúc, locator, đăng nhập dùng lại, trace khi fail; ca trình duyệt (tải lại, đóng tab, back / forward, URL sâu, mất mạng, nhiều tab); nhiều trình duyệt; so ảnh chụp | ✅ chờ duyệt |
+| 3 | [[Test - Chạy test ở máy và CI]] | Script `test` / phần bị ảnh hưởng; chạy song song, chia shard, thứ tự ngẫu nhiên; báo cáo, độ phủ trên CI; test chập chờn (ghi nhận, cách ly, sửa) | ✅ chờ duyệt |
 | 4 | Rà soát | Link gãy; trùng với Review / Git / Deploy; sửa [[Review danh mục - Test]]; thêm phần vào [[Playbook v2]] | ⬜ |
 
 Ghi chú bước 1 (2026-12-04):
@@ -68,6 +68,13 @@ Ghi chú bước 2 (2026-12-04):
 - Thuật ngữ: Mock, Fixture trỏ sang file Test; thêm Fake, Máy chủ giả, Test double.
 - Không viết lại ở Test: điều code phải làm với dịch vụ ngoài (timeout, thử lại, webhook) giữ ở [[Review danh mục - Tin cậy và vận hành#Dịch vụ ngoài]]; compose Moto / Mailpit giữ ở [[Deploy - Môi trường và sandbox#compose.sandbox.yaml]]; kiểm seed giữ ở [[Review dữ liệu - Migration và seeder#Seeder]].
 - Đã đối chiếu tài liệu: `Http::fake` / `preventStrayRequests` / `failedConnection` / `sequence`, Laravel `--parallel` (`_test_N`), Moto `mock_aws` + cổng 5000, Testcontainers Node, Vitest `setSystemTime`, MSW `setupServer` / `use` / `resetHandlers` / `HttpResponse.error`.
+
+Ghi chú bước 3 (2026-12-04):
+- Chuyển cấu hình projects của Playwright từ [[Review danh mục - Trình duyệt và thiết bị]] sang [[Test - Test đầu-cuối và trình duyệt#playwright.config.ts]]; Review chỉ còn browserslist + link.
+- Sửa nơi khác: [[Git - Hook local#2. lefthook.yml]] pre-push gọi `test:changed`; [[Git - CI#Nội dung CI]] thêm job `e2e`; [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] link sang cấu hình CI.
+- Thuật ngữ: thêm nhóm *Chạy test* (chia máy, thứ tự ngẫu nhiên, trace); So ảnh chụp, Test chập chờn trỏ sang file Test.
+- Quyết định trong file (chờ duyệt): CI chạy lại test fail 1 lần để phát hiện test chập chờn; test chập chờn → issue + `test.fixme`, sửa trong một sprint; PR chạy Chromium, hằng đêm đủ trình duyệt; diff-cover ghi vào tóm tắt job thay vì dịch vụ ngoài.
+- Đã đối chiếu tài liệu: cấu hình Playwright (`forbidOnly`, `retries`, `trace`, `webServer`, setup project + `storageState`, `--shard`, `merge-reports`, `toHaveScreenshot`, `--only-changed`), Vitest `--changed` / `related` / `--sequence.shuffle.files|tests` / `--sequence.seed` / coverage, pytest-randomly, pytest-testmon, diff-cover (đọc lcov), PHPUnit `--order-by=random`. Pest không có `--dirty` → không ghi.
 
 Ý đã có từ ghi chú cũ: chiến lược, mức kiểm thử → bước 1; ca giao diện (reload, đóng tab / trình duyệt, mạng chậm / mất, back / next, vào thẳng URL) → bước 3; giả lập lỗi bên thứ ba (AWS, mail, API: lỗi, chậm, trả dữ liệu bất thường) → bước 2.
 
@@ -179,6 +186,9 @@ Ghi lại để AI nhắc khi áp dụng vào dự án đầu tiên; thử xong 
 | MSW: tên tuỳ chọn chặn request không khai báo (2.x `onUnhandledRequest`; tài liệu bản mới ghi `onUnhandledFrame`) và đường import `delay` | [[Test - Giả lập dịch vụ ngoài#Node (MSW + Vitest)]] |
 | Đường dẫn API Mailpit (tìm theo người nhận, xoá hộp thư); cổng SMTP 1025 | [[Test - Giả lập dịch vụ ngoài#Mail, file, hàng đợi, AWS]] |
 | pytest-django + pytest-xdist tạo DB riêng mỗi worker (trang tài liệu bị chặn) | [[Test - Dữ liệu test#Chạy song song]] |
+| Job CI mẫu `e2e` và bước diff-cover chạy trên GitHub thật (`pipx run diff-cover`, `fetch-depth: 0`, `$GITHUB_STEP_SUMMARY`) | [[Test - Chạy test ở máy và CI#Job CI]] |
+| Playwright: hộp thoại `beforeunload` bắt được bằng `page.close({ runBeforeUnload: true })`; tên thiết bị `Desktop Safari` | [[Test - Test đầu-cuối và trình duyệt#Ca trình duyệt]] |
+| `pytest --cov-branch` / `branch = true` trong `pyproject.toml` | [[Test - Chạy test ở máy và CI#Script]] |
 | Bài Fowler (test pyramid), Kent C. Dodds (testing trophy) chưa đọc được (bị chặn); file chỉ dẫn làm nguồn cho ý "không ép tỉ lệ" | [[Test - Chiến lược và mức kiểm thử#Chọn mức theo việc của code]] |
 | Từ điển tiếng Việt cho cspell | [[Review mã nguồn - Định dạng và chính tả]] |
 | Tên luật lint theo bản công cụ đang dùng: ESLint, Ruff, hadolint, `@vitest/eslint-plugin`, luật cấm `v-html` / `dangerouslySetInnerHTML`, eslint-plugin-i18next / `@intlify/eslint-plugin-vue-i18n`, Stylelint | [[Review mã nguồn - Lint và kiểu]], [[Review danh mục - Tin cậy và vận hành]], [[Review danh mục - Hạ tầng và triển khai]], [[Review danh mục - Test]], [[Review bảo mật - Đầu vào và đầu ra]], [[Review giao diện - Đa ngôn ngữ và văn bản]] |

@@ -36,7 +36,7 @@ cap_nhat: 2026-12-04
 | Kiểm thử xác nhận (confirmation testing) | Chạy lại ca từng fail sau khi sửa lỗi, để xác nhận lỗi đã hết | [[Review quy trình - Các bước review#Bước 5. Sửa]] |
 | Kiểm tra động (dynamic testing) | Kiểm bằng cách chạy phần mềm rồi xem kết quả | [[Review nền tảng - Phân loại kiểm tra#Cách kiểm]] |
 | Kiểm tra tĩnh (static testing) | Kiểm code hoặc tài liệu mà không chạy: phân tích tĩnh và review | [[Review nền tảng - Phân loại kiểm tra#Cách kiểm]] |
-| So ảnh chụp (visual regression test) | Test chụp màn hình rồi so với ảnh mẫu đã duyệt, báo khi giao diện đổi | [[Review giao diện - Hiển thị và thao tác#Hiển thị]] |
+| So ảnh chụp (visual regression test) | Test chụp màn hình rồi so với ảnh mẫu đã duyệt, báo khi giao diện đổi | [[Test - Test đầu-cuối và trình duyệt#So ảnh chụp]] |
 | Snapshot test | Test so kết quả với bản đã lưu trước; dễ bị chấp nhận thay đổi mà không đọc | [[Review danh mục - Test#Test kiểm đúng]] |
 
 ### Ca kiểm
@@ -61,6 +61,14 @@ cap_nhat: 2026-12-04
 | Mock | Đối tượng giả thay phần ở ngoài, ghi lại lời gọi để test kiểm | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
 | Test double | Tên chung cho mọi thứ thay thứ thật trong test: fake, stub, mock, máy chủ giả | [[Test - Giả lập dịch vụ ngoài#Chọn cách giả lập]] |
 
+### Chạy test
+
+| Thuật ngữ | Nghĩa | Chi tiết ở |
+|---|---|---|
+| Chia máy (sharding) | Chia bộ test cho nhiều máy chạy cùng lúc, mỗi máy một phần, gộp báo cáo sau | [[Test - Chạy test ở máy và CI#Chạy song song và chia máy]] |
+| Thứ tự ngẫu nhiên (random order) | Chạy test theo thứ tự xáo trộn để lộ test phụ thuộc nhau; seed cho phép chạy lại đúng thứ tự đó | [[Test - Chạy test ở máy và CI#Thứ tự ngẫu nhiên]] |
+| Trace | Bản ghi một lần chạy test đầu-cuối: từng bước, ảnh DOM, request mạng, log | [[Test - Test đầu-cuối và trình duyệt#Viết test]] |
+
 ### Đo chất lượng test
 
 | Thuật ngữ | Nghĩa | Chi tiết ở |
@@ -68,7 +76,7 @@ cap_nhat: 2026-12-04
 | Độ phủ (coverage) | Tỉ lệ dòng / nhánh code được test chạy tới; không cho biết test có kiểm đúng hay không | [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] |
 | Độ phủ phần thay đổi (patch coverage) | Độ phủ chỉ tính trên các dòng PR thêm / sửa | [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] |
 | Mutation testing | Công cụ cố ý sửa nhỏ code (đổi `<` thành `<=`, bỏ một dòng) rồi chạy test; test vẫn qua nghĩa là test chưa kiểm tới chỗ đó | [[Test - Chiến lược và mức kiểm thử#Độ phủ và mutation testing]] |
-| Test chập chờn (flaky test) | Test lúc qua lúc fail với cùng code | [[Review danh mục - Test#Test ổn định]] |
+| Test chập chờn (flaky test) | Test lúc qua lúc fail với cùng code | [[Test - Chạy test ở máy và CI#Test chập chờn]] |
 
 ## Nguồn
 

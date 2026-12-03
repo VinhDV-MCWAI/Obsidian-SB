@@ -76,20 +76,7 @@ Danh sách trình duyệt hỗ trợ, dùng chung cho eslint-plugin-compat, Auto
 }
 ```
 
-Chạy test đầu-cuối trên nhiều trình duyệt, trích `playwright.config.ts`:
-
-```ts
-import { defineConfig, devices } from '@playwright/test';
-
-export default defineConfig({
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-    { name: 'mobile-safari', use: { ...devices['iPhone 13'] } },
-  ],
-});
-```
+Chạy test đầu-cuối trên nhiều trình duyệt (projects của Playwright): [[Test - Test đầu-cuối và trình duyệt#playwright.config.ts]]. Cách viết từng ca trình duyệt: [[Test - Test đầu-cuối và trình duyệt#Ca trình duyệt]].
 
 ## Cách dùng
 

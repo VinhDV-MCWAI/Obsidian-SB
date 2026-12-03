@@ -116,7 +116,7 @@ pre-push:
     typecheck:
       run: npm run typecheck
     test:
-      run: npm test
+      run: npm run test:changed   # chỉ test bị ảnh hưởng
 
 post-merge: &after-pull
   commands:
@@ -129,6 +129,7 @@ post-rewrite: *after-pull
 ```
 
 - Dự án không phải Node: thay `npm run …` bằng lệnh tương ứng của dự án (`composer`, `make`, `poetry run`…), giữ nguyên cấu trúc.
+- Script `test:changed` (và lệnh tương ứng cho PHP, Python): [[Test - Chạy test ở máy và CI#Script]].
 - Lệnh kiểm commit message thay thế khi không có Node: [[Git - Commit#Dự án không có Node]].
 - Lệnh gitleaks và cấu hình bỏ qua dương tính giả: [[Git - Bảo mật và lộ bí mật]].
 

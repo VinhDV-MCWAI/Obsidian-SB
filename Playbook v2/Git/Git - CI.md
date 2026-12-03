@@ -18,6 +18,7 @@ cap_nhat: 2026-12-02
 |---|---|---|
 | `pr-meta` | Title PR đúng định dạng commit; cặp nhánh nguồn → đích hợp lệ | Mở / sửa PR |
 | `check` | Cài sạch theo lockfile → lint → type check → test → migrate từ DB trống + seed → build → chạy thử (smoke) | Mọi PR, push vào nhánh dài hạn, merge queue |
+| `e2e` | Test đầu-cuối (Playwright): [[Test - Chạy test ở máy và CI#Job CI]] | Mọi PR, khi dự án có giao diện |
 | `secrets` | Quét bí mật trong các commit của PR | Mọi PR |
 | `ci-ok` | Job tổng: xanh khi mọi job trên xanh hoặc được bỏ qua hợp lệ | Luôn chạy |
 
